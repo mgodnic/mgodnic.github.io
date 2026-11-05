@@ -748,8 +748,8 @@
     // build.py; setting them again here would only make Google and the link
     // previews disagree.
     meta({
-      title: p.title + " — " + S.profile.name,
-      description: p.premise || (p.role + ", " + p.client + ", " + p.year + "."),
+      title: (p.pageTitle || p.title) + " — " + S.profile.name,
+      description: p.pageDescription || p.premise || (p.role + ", " + p.client + ", " + p.year + "."),
       url: location.href.split("#")[0].split("?")[0]
     });
 
@@ -764,7 +764,7 @@
     var film = p.video
       ? '<div class="embed facade" data-yt="' + esc(p.video) + '" data-title="' + esc(p.title) + '">' +
         '<img ' + imgSrc(p.poster || (p.images && p.images[0]) ||
-          ("https://i.ytimg.com/vi/" + p.video + "/maxresdefault.jpg"), SZ.wide) + ' alt="" loading="lazy">' +
+          ("https://i.ytimg.com/vi/" + p.video + "/maxresdefault.jpg"), SZ.wide) + ' alt="' + esc(p.title) + '" loading="lazy">' +
         '<button class="playbtn" type="button" aria-label="Play film: ' + esc(p.title) + '">' +
         'Play film</button></div>' : "";
 

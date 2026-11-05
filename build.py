@@ -94,7 +94,7 @@ DRIVER = r"""
   page("index.html", "home"); page("work.html", "work");
   page("video.html", "video"); page("profile.html", "profile");
   S.projects.filter(function (p) { return p.visible !== false; }).forEach(function (p) {
-    out.projects.push({ id: p.id, title: p.title, premise: p.premise || "", client: p.client || "",
+    out.projects.push({ id: p.id, title: p.title, premise: p.premise || "", client: p.client || "", year: p.year || "",
       image: p.homeImage || (p.images && p.images[0]) || null, fit: p.fit || "",
       bg: p.plateBg || "", hasHome: !!p.homeImage });
     page("work-" + p.id + ".html", "project", p.id);
@@ -152,6 +152,53 @@ def share_cards(projects):
     print("  share cards: %d written" % made)
 
 
+# ---------------------------------------------------------------- 3a. structured data
+# What Google reads to know who this is. Names and links a search should connect
+# to the person live here; the spelling with the č is how most other sites write it.
+PERSON = {
+    "alternateName": "Mitja Godnič",
+    "jobTitle": ["Art Director", "Executive Producer"],
+    "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Ljubljana"},
+    "address": {"@type": "PostalAddress", "addressLocality": "Ljubljana", "addressCountry": "SI"},
+    "knowsLanguage": ["sl", "it", "en"],
+    "knowsAbout": ["Art direction", "Executive production", "Brand systems", "Campaigns",
+                   "Film production", "Live events", "Content strategy"],
+    "sameAs": ["https://www.linkedin.com/in/mitjagodnic/", "https://www.instagram.com/mitjagodnic/",
+               "https://bsf.si/en/name/mitja-godnic/"],
+}
+LD = re.compile(r'\s*<script type="application/ld\+json">.*?</script>', re.S)
+
+
+def description_of(doc):
+    m = re.search(r'<meta name="description" content="([^"]*)"', doc)
+    return html.unescape(m.group(1)) if m else ""
+
+
+def set_ld(doc, *nodes):
+    data = json.dumps({"@context": "https://schema.org", "@graph": list(nodes)}, ensure_ascii=False, indent=1)
+    block = '<script type="application/ld+json">\n%s\n</script>' % data.replace("</", "<\\/")
+    return LD.sub("", doc).replace("</head>", block + "\n</head>", 1)
+
+
+def person_ld(base, description):
+    return dict({"@type": "Person", "@id": base + "/#person", "name": "Mitja Godnic", "url": base + "/",
+                 "description": description, "image": base + "/assets/meta/og.jpg",
+                 "email": "mitja.godnic@gmail.com"}, **PERSON)
+
+
+def project_ld(base, url, p, desc, img):
+    work = {"@type": "CreativeWork", "@id": url + "#work", "url": url, "name": p["title"], "description": desc,
+            "contributor": {"@type": "Person", "@id": base + "/#person", "name": "Mitja Godnic", "url": base + "/"}}
+    if img:
+        work["image"] = img
+    if re.fullmatch(r"\d{4}", str(p["year"])):
+        work["dateCreated"] = str(p["year"])
+    trail = [("Mitja Godnic", base + "/"), ("Work", base + "/work.html"), (p["title"], url)]
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(trail)]}
+    return work, crumbs
+
+
 # ---------------------------------------------------------------- 3b. write pages
 APP = re.compile(r'<div id="app">(?:<!-- built -->.*?<!-- /built -->)?</div>', re.S)
 EARLY_JS = '<script>document.documentElement.className += " js";</script>'
@@ -182,10 +229,31 @@ def clamp(t, n=155):
     return cut[:cut.rfind(" ")].rstrip(",;:—- ") + "…"
 
 
+CHANGED = set()   # pages whose content differs from the last build, for the sitemap
+
+
+def write_page(f, doc):
+    plain = lambda s: re.sub(r"\?v=[0-9a-f]+", "", s)
+    if not os.path.exists(P(f)) or plain(read(f)) != plain(doc):
+        CHANGED.add(f)
+    write(f, doc)
+
+
 def write_pages(data, base):
     for pg in data["pages"]:
         if pg["view"] != "project":
-            write(pg["file"], inject(read(pg["file"]), pg["html"]))
+            doc = inject(read(pg["file"]), pg["html"])
+            if pg["view"] == "home":
+                person = person_ld(base, description_of(doc))
+                doc = set_ld(doc, {"@type": "WebSite", "@id": base + "/#website", "url": base + "/",
+                                   "name": "Mitja Godnic", "alternateName": PERSON["alternateName"],
+                                   "inLanguage": "en-GB", "publisher": {"@id": base + "/#person"}}, person)
+            elif pg["view"] == "profile":
+                person = person_ld(base, description_of(read("index.html")))
+                doc = set_ld(doc, {"@type": "ProfilePage", "@id": base + "/profile.html#page",
+                                   "url": base + "/profile.html", "name": "Mitja Godnic",
+                                   "mainEntity": {"@id": base + "/#person"}}, person)
+            write_page(pg["file"], doc)
     template = read("work.html")
     cards = {p["id"]: os.path.exists(P("assets", "opt", "og", p["id"] + ".jpg")) for p in data["projects"]}
     info = {p["id"]: p for p in data["projects"]}
@@ -202,6 +270,7 @@ def write_pages(data, base):
                         ("property", "og:type", "article"), ("name", "twitter:title", title),
                         ("name", "twitter:description", desc)]:
             doc = set_meta(doc, a, k, v)
+        img = None
         if cards.get(p["id"]):
             img = "%s/assets/opt/og/%s.jpg" % (base, p["id"])
             alt = p["title"] + (", " + p["client"] if p["client"] and p["client"] not in p["title"] else "")
@@ -210,7 +279,8 @@ def write_pages(data, base):
                             ("property", "og:image:type", "image/jpeg"), ("property", "og:image:alt", alt),
                             ("name", "twitter:image:alt", alt)]:
                 doc = set_meta(doc, a, k, v)
-        write(pg["file"], inject(doc, pg["html"]))
+        doc = set_ld(doc, *project_ld(base, url, p, desc, img))
+        write_page(pg["file"], inject(doc, pg["html"]))
     # retired project files — a project removed from data.js loses its page
     keep = {pg["file"] for pg in data["pages"]}
     for f in os.listdir(ROOT):
@@ -238,16 +308,20 @@ def stamp_versions():
 
 # ---------------------------------------------------------------- 5. sitemap
 def sitemap(data, base):
+    # A page's date moves only when its content changed. Google stops trusting
+    # these dates if every page claims to change on every build.
     today = datetime.date.today().isoformat()
-    rows = [("", "1.0"), ("work.html", "0.9"), ("video.html", "0.8"), ("profile.html", "0.8")]
-    rows += [(pg["file"], "0.7") for pg in data["pages"] if pg["view"] == "project"]
+    old = read("sitemap.xml") if os.path.exists(P("sitemap.xml")) else ""
+    dates = dict(re.findall(r"<loc>%s/([^<]*)</loc>\s*<lastmod>([^<]+)</lastmod>" % re.escape(base), old))
+    pages = [("", "index.html"), ("work.html", "work.html"), ("video.html", "video.html"), ("profile.html", "profile.html")]
+    pages += [(pg["file"], pg["file"]) for pg in data["pages"] if pg["view"] == "project"]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for u, pr in rows:
-        out.append("  <url>\n    <loc>%s/%s</loc>\n    <lastmod>%s</lastmod>\n    <priority>%s</priority>\n  </url>"
-                   % (base, u, today, pr))
+    for u, f in pages:
+        when = today if f in CHANGED or u not in dates else dates[u]
+        out.append("  <url>\n    <loc>%s/%s</loc>\n    <lastmod>%s</lastmod>\n  </url>" % (base, u, when))
     write("sitemap.xml", "\n".join(out + ["</urlset>"]) + "\n")
-    print("  sitemap: %d pages" % len(rows))
+    print("  sitemap: %d pages, %d changed" % (len(pages), len(CHANGED)))
 
 
 def main():

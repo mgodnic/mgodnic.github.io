@@ -248,3 +248,7 @@ Outside this folder, never published:
   ../site-archive/     ← retired files and unused images, kept not deleted
   ../_backups/         ← dated archives of the site
 ```
+
+## Search (Google)
+
+Each project in `content/data.js` can carry `pageTitle` and `pageDescription`. They are what a Google result shows and never appear on the page. Who Mitja is to Google (the č spelling, LinkedIn and other profiles) is set in `PERSON` at the top of the structured-data part of `build.py`.
