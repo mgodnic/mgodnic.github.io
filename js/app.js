@@ -295,80 +295,6 @@
         p.byline || p.clientEn || p.client, p.plateBg, p.fit === "contain", p.homeFocus) + "</a>";
   }
 
-  /* ---------- Work: a picture beside the pointer ----------
-     On a device that can hover, pointing at a project in the list brings up its
-     picture beside the pointer, following it gently down the list. Touchscreens
-     have no hover, so they keep the plain list. The picture is decoration — the
-     list says everything — so it is hidden from assistive technology. */
-  function wirePeek() {
-    var list = document.getElementById("worklist");
-    if (!list || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var box = document.createElement("div");
-    box.className = "wpeek"; box.setAttribute("aria-hidden", "true");
-    var img = document.createElement("img"); img.alt = ""; box.appendChild(img);
-    document.body.appendChild(box);
-
-    var LONG = 380, EDGE = 16;
-    var w = 0, h = 0, tx = 0, ty = 0, x = 0, y = 0, on = false, raf = 0, warmed = false;
-
-    function size(row) {
-      var r = parseFloat(row.getAttribute("data-r")) || 1.5;
-      w = r >= 1 ? LONG : Math.round(LONG * r);
-      h = r >= 1 ? Math.round(LONG / r) : LONG;
-      box.style.width = w + "px"; box.style.height = h + "px";
-      box.style.background = row.getAttribute("data-bg") || "";
-      img.style.objectFit = row.getAttribute("data-bg") ? "contain" : "cover";
-    }
-    var row0 = null;
-    function aim(px) {
-      // Never over the row being pointed at: its title and line stay readable.
-      // The picture sits just below that row — or above it near the bottom of
-      // the window — and follows the pointer sideways, inside the window.
-      var W = window.innerWidth, H = window.innerHeight;
-      var b = row0.getBoundingClientRect();
-      tx = Math.min(Math.max(px - w * 0.3, EDGE), W - EDGE - w);
-      ty = b.bottom + 10 + h <= H - EDGE ? b.bottom + 10 : Math.max(EDGE, b.top - 10 - h);
-    }
-    function frame() {
-      x += (tx - x) * (still ? 1 : 0.22);
-      y += (ty - y) * (still ? 1 : 0.22);
-      box.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
-      raf = on && (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) ? requestAnimationFrame(frame) : 0;
-    }
-    function nudge() { if (!raf) raf = requestAnimationFrame(frame); }
-    function show(row, px, py, jump) {
-      var url = row.getAttribute("data-peek");
-      // a narrow window has no room beside the list: the picture would sit on it
-      if (!url || window.innerWidth < 900) { hide(); return; }
-      if (img.getAttribute("src") !== url) img.src = url;
-      row0 = row; size(row); aim(px);
-      if (!on || jump) { x = tx; y = ty; }   // appear where it belongs, then follow
-      on = true; box.classList.add("on"); nudge();
-    }
-    function hide() { on = false; box.classList.remove("on"); }
-
-    list.addEventListener("pointerenter", function () {
-      if (warmed) return; warmed = true;      // fetch every picture once, so none arrive late
-      [].forEach.call(list.querySelectorAll("[data-peek]"), function (a) {
-        var i = new Image(); i.src = a.getAttribute("data-peek");
-      });
-    });
-    [].forEach.call(list.querySelectorAll(".wentry"), function (row) {
-      row.addEventListener("pointerenter", function (e) { show(row, e.clientX, e.clientY); });
-      row.addEventListener("pointermove", function (e) { if (on && row0 === row) { aim(e.clientX); nudge(); } });
-      // keyboard: the picture sits at the row's right, level with it
-      row.addEventListener("focus", function () {
-        if (!row.matches(":focus-visible")) return;
-        var b = row.getBoundingClientRect();
-        show(row, b.left + b.width * 0.55, b.top + b.height / 2, true);
-      });
-      row.addEventListener("blur", hide);
-    });
-    list.addEventListener("pointerleave", hide);
-    window.addEventListener("scroll", function () { if (on && !list.matches(":hover")) hide(); }, { passive: true });
-  }
-
   /* ---------- the living thesis ----------
      Two words in the opening line change every few seconds. The heading keeps
      a fixed accessible name, so assistive technology reads one stable sentence
@@ -628,6 +554,28 @@
     }).join("");
   }
 
+  /* ---------- the spread ----------
+     Pages that introduce something are set as two halves: who or what it is
+     stays in view on the left while the work scrolls past on the right. On a
+     narrow screen the halves stack, left first. */
+  function spread(left, right, cls, tag) {
+    tag = tag || "main";
+    var open = tag === "main" ? '<main id="main" class="shell spread ' + cls + '">'
+      : '<main id="main"><' + tag + ' class="shell spread ' + cls + '">';
+    var close = tag === "main" ? "</main>" : "</" + tag + "></main>";
+    return open + '<div class="sp-l"><div class="sp-stick">' + left + "</div></div>" +
+      '<div class="sp-r">' + right + "</div>" + close;
+  }
+
+  // Home plates are cropped, so a project may nominate a different image for
+  // the home page — a key image composed to be fitted rarely survives a crop.
+  function homePlate(p) {
+    var src = p.homeImage || ((p.images && p.images.length) ? p.images[0] : null);
+    return '<a href="' + projectUrl(p.id) + '" class="rise">' +
+      plateFig(src, p.title, "3 / 2", (p.headline || p.title) + (p.year ? ", " + p.year : ""),
+        p.byline || p.clientEn || p.client, p.plateBg, p.fit === "contain", p.homeFocus) + "</a>";
+  }
+
   function home() {
     var pr = S.profile, H = pr.home || {};
     var feat = visible().filter(function (p) { return p.home; }).slice(0, 4);
@@ -642,13 +590,14 @@
       '<span class="gap">' + esc((H.capabilities || []).map(function (c) { return c.title; }).join(", ")) +
       " — brand systems, campaigns, film, production</span></div>";
 
-    return nav("index.html") + '<main id="main" class="shell">' +
-      '<header class="hero">' + thesisHTML(pr) + 
-      '<div class="intro"><div><p>' + esc(H.statement || "") + "</p>" +
-      "<p>" + esc(pr.now) + "</p></div>" + aside + "</div>" +
-      radioLine(pr) + "</header>" +
+    var left = '<header class="hero">' + thesisHTML(pr) +
+      '<p class="sp-statement">' + esc(H.statement || "") + "</p>" +
+      aside + radioLine(pr) + "</header>";
 
-      ((H.results || []).length ? '<section class="band"><h2>Results</h2><div class="results">' +
+    var right =
+      '<section><h2>Highlighted Works</h2><div class="sp-plates">' + feat.map(homePlate).join("") + "</div></section>" +
+
+      ((H.results || []).length ? '<section><h2>Results</h2><div class="results">' +
         H.results.map(function (r) {
           var inner = '<span class="rf">' + esc(r.figure) + '</span><span class="rt">' + esc(r.text) + "</span>";
           return r.project && byId(r.project)
@@ -656,26 +605,22 @@
             : '<div class="result rise">' + inner + "</div>";
         }).join("") + "</div></section>" : "") +
 
-      '<section class="band"><h2>Selected work</h2>' +
-      '<div class="worklist">' + recent.map(workEntry).join("") + "</div></section>" +
+      '<section><h2>More Projects</h2><div class="worklist">' + recent.map(workEntry).join("") + "</div></section>" +
 
-      '<section class="band"><div class="figures">' +
-      feat.map(function (p, i) { return plate(p, i); }).join("") + "</div></section>" +
-
-      '<section class="band"><h2>Practice</h2><ul class="tl brief">' + careerBrief(4) + "</ul>" +
+      '<section><h2>Career Path</h2><ul class="tl brief">' + careerBrief(4) + "</ul>" +
       '<span class="go-wrap"><a class="go" href="profile.html">Full profile</a></span></section>' +
 
-      ((H.clientGroups || []).length ? '<section class="band"><h2>Clients by industry</h2>' +
+      ((H.clientGroups || []).length ? '<section><h2>Clients by industry</h2>' +
         H.clientGroups.map(function (g) {
           return '<div class="agroup"><h3>' + esc(g.sector) + '</h3><div class="alist">' +
             g.names.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div></div>";
         }).join("") +
         '<span class="go-wrap"><a class="go" href="work.html#archive">The full record</a></span></section>'
-      : (H.clients || []).length ? '<section class="band"><h2>Selected clients</h2>' +
+      : (H.clients || []).length ? '<section><h2>Selected clients</h2>' +
         '<div class="clientline">' + H.clients.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div>" +
-        '<span class="go-wrap"><a class="go" href="work.html#archive">The full record</a></span></section>' : "") +
+        '<span class="go-wrap"><a class="go" href="work.html#archive">The full record</a></span></section>' : "");
 
-      "</main>" + footer();
+    return nav("index.html") + spread(left, right, "sp-home") + footer();
   }
 
   /* ---------- work ---------- */
@@ -685,23 +630,8 @@
     return Object.keys(set).sort();
   }
 
-  // The picture a Work row shows on hover: the crop-friendly home image if the
-  // project has one, else its lead image — as a fast copy no wider than 1280.
-  function peekOf(p) {
-    var src = p.homeImage || (p.images && p.images[0]);
-    if (!src) return "";
-    var m = IMAGES[src], url = src, r = "";
-    if (m) {
-      var w = m.w.filter(function (x) { return x <= 1280; }).pop() || m.w[0];
-      url = encodeURI("assets/opt/" + src.slice(7).replace(/\.[^.\/]+$/, "") + "-" + w + ".webp");
-      r = m.r;
-    }
-    return ' data-peek="' + esc(url) + '" data-r="' + r + '"' +
-      (p.plateBg && !p.homeImage ? ' data-bg="' + esc(p.plateBg) + '"' : "");
-  }
-
   function workEntry(p) {
-    return '<a class="wentry rise" data-sectors="' + esc((p.sectors || []).join(" ")) + '"' + peekOf(p) +
+    return '<a class="wentry rise" data-sectors="' + esc((p.sectors || []).join(" ")) + '"' +
       ' href="' + projectUrl(p.id) + '">' +
       '<span class="wt"><span class="u">' + esc(p.headline || p.title) + "</span>" +
       (p.byline ? '<span class="wb">' + esc(p.byline) + "</span>" : "") + "</span>" +
@@ -709,19 +639,18 @@
       '<span class="wy">' + esc(p.years || p.year || "") + "</span></a>";
   }
 
+  // The filters stay on the left with the title; the list and the record scroll.
   function work() {
     var list = visible().slice().sort(function (a, b) {
       return (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0);
     });
-    var fs = facets(list);
-    return nav("work.html") + '<main id="main" class="shell">' +
-      '<section class="band" style="margin-top:clamp(72px,11vh,132px)"><h1 class="pagehead">Selected work</h1>' +
-      '<div class="filters" role="group" aria-label="Filter by sector">' +
+    var left = '<h1 class="pagehead">Selected work</h1>' +
+      '<div class="filters vert" role="group" aria-label="Filter by sector">' +
       '<button aria-pressed="true" data-f="all">All</button>' +
-      fs.map(function (f) { return '<button aria-pressed="false" data-f="' + esc(f) + '">' + esc(f) + "</button>"; }).join("") +
-      "</div>" +
-      '<div class="worklist" id="worklist">' + list.map(workEntry).join("") + "</div>" +
-      "</section>" + record() + "</main>" + footer();
+      facets(list).map(function (f) { return '<button aria-pressed="false" data-f="' + esc(f) + '">' + esc(f) + "</button>"; }).join("") +
+      "</div>";
+    var right = '<div class="worklist">' + list.map(workEntry).join("") + "</div>" + record();
+    return nav("work.html") + spread(left, right, "sp-work") + footer();
   }
 
   /* ---------- the record ----------
@@ -744,18 +673,9 @@
       }).join("") + "</div></section>";
   }
 
-  function writeup(p) {
-    var parts = [];
-    if (real(p.context)) parts.push(["Context", "<p>" + esc(p.context) + "</p>"]);
-    var steps = (p.approach || []).filter(real);
-    if (steps.length) parts.push(["Approach", steps.map(function (a) { return "<p>" + esc(a) + "</p>"; }).join("")]);
-    return parts.map(function (x, i) {
-      return '<section class="band"' + (i === 0 ? ' style="padding-top:clamp(30px,5vw,52px)"' : "") +
-        '><div class="cols"><p class="eyebrow">' + x[0] + "</p><div>" + x[1] + "</div></div></section>";
-    }).join("");
-  }
-
-  /* ---------- dossier ---------- */
+  /* ---------- dossier ----------
+     The title, the premise and the facts stay on the left; the films, the
+     write-up, the material and the outcome scroll on the right. */
   function project() {
     var p = byId(document.body.dataset.project || q("p")) || visible()[0];
     if (!p) return nav("work.html") + '<main class="shell band"><h2>Not found</h2></main>' + footer();
@@ -779,7 +699,7 @@
     var film = p.video
       ? '<div class="embed facade" data-yt="' + esc(p.video) + '" data-title="' + esc(p.title) + '">' +
         '<img ' + imgSrc(p.poster || (p.images && p.images[0]) ||
-          ("https://i.ytimg.com/vi/" + p.video + "/maxresdefault.jpg"), SZ.wide) + ' alt="' + esc(p.title) + '" loading="lazy">' +
+          ("https://i.ytimg.com/vi/" + p.video + "/maxresdefault.jpg"), SZ.plate) + ' alt="' + esc(p.title) + '" loading="lazy">' +
         '<button class="playbtn" type="button" aria-label="Play film: ' + esc(p.title) + '">' +
         'Play film</button></div>' : "";
 
@@ -787,45 +707,36 @@
       : (p.images && p.images.length)
       ? '<div class="plateFull' + (p.plateBg ? " field" : (p.fit === "contain" ? " contain" : "")) + '"' +
         (p.plateBg ? ' style="background:' + esc(p.plateBg) + '"' : "") + '><img ' +
-        imgSrc(p.images[0], SZ.wide) + ' alt="' + esc(p.title) + '" fetchpriority="high"></div>'
+        imgSrc(p.images[0], SZ.plate) + ' alt="' + esc(p.title) + '" fetchpriority="high"></div>'
       : (film || '<div class="plateFull" style="aspect-ratio:3/2"></div>');
 
+    // the right half is one column, so the material runs one picture under another
     var rest = (p.images || []).slice(loopFilm ? 0 : 1);
-    var extra = p.gallery || [];
-    var lone = rest.length + extra.length === 1;
     var figs = rest.map(function (src) {
-        return '<figure><img ' + imgSrc(src, lone ? SZ.wide : SZ.plate) +
-          ' alt="' + esc(p.title) + '" loading="lazy"></figure>';
+        return '<figure><img ' + imgSrc(src, SZ.plate) + ' alt="' + esc(p.title) + '" loading="lazy"></figure>';
       }).join("") +
       // captioned pictures: the stage, the system, the process
-      extra.map(function (g) {
-        return '<figure><img ' + imgSrc(g.src, lone ? SZ.wide : SZ.plate) +
+      (p.gallery || []).map(function (g) {
+        return '<figure><img ' + imgSrc(g.src, SZ.plate) +
           ' alt="' + esc(g.caption || p.title) + '" loading="lazy">' +
           (g.caption ? '<figcaption class="cap">' + esc(g.caption) + "</figcaption>" : "") + "</figure>";
       }).join("");
     var gal = figs ? '<div class="gallery">' + figs + "</div>" : "";
     if (p.images && p.images.length && film) gal = film + gal;
 
-    var credits = (p.credits || []).length
-      ? '<div class="credits"><dl>' + p.credits.map(function (c) {
-          return "<dt>" + esc(c[0]) + "</dt><dd>" + esc(c[1]) + "</dd>";
-        }).join("") + "</dl></div>" : "";
-
+    var sec = function (title, inner) { return "<section><h2>" + title + "</h2>" + inner + "</section>"; };
+    var steps = (p.approach || []).filter(real);
     var outs = (p.outcome || []).filter(real);
-    var outcome = outs.length
-      ? '<section class="band shell"><div class="cols"><p class="eyebrow">Outcome</p><div><ul class="facts">' +
-        outs.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul></div></div></section>" : "";
 
     var links = (p.links || []).length
-      ? '<p style="margin-top:18px">' + p.links.map(function (l) {
-          return '<a class="go" style="margin-right:18px" href="' + esc(l[1]) + '" rel="noopener">' + esc(l[0]) + "</a>";
+      ? '<p class="plinks">' + p.links.map(function (l) {
+          return '<a class="go" href="' + esc(l[1]) + '" rel="noopener">' + esc(l[0]) + "</a>";
         }).join("") + "</p>" : "";
 
-    return nav("work.html") + '<main id="main"><article class="dossier shell">' +
-      '<div class="dhead"><div>' +
+    var left =
       '<p class="eyebrow">' + esc(p.byline || p.category) + "</p>" +
-      '<h1 class="display" style="font-size:clamp(2rem,5vw,4.5rem);margin:var(--space-3) 0 var(--space-5)">' + esc(p.headline || p.title) + "</h1>" +
-      '<p class="premise">' + esc(p.premise) + "</p></div>" +
+      '<h1 class="display">' + esc(p.headline || p.title) + "</h1>" +
+      '<p class="premise">' + esc(p.premise) + "</p>" +
       '<div class="dmeta"><dl>' +
       "<dt>Client</dt><dd>" + esc(p.clientEn || p.client) + "</dd>" +
       (p.clientNote ? "<dt></dt><dd style='color:var(--muted)'>" + esc(p.clientNote) + "</dd>" : "") +
@@ -834,12 +745,19 @@
       (p.years || p.year ? "<dt>Year</dt><dd>" + esc(p.years || p.year) + "</dd>" : "") +
       "<dt>My role</dt><dd>" + esc(p.role) + "</dd>" +
       (p.roleDetail ? "<dt></dt><dd style='color:var(--muted)'>" + esc(p.roleDetail) + "</dd>" : "") +
-      "</dl>" + credits + links + "</div></div>" +
-      hero +
-      writeup(p) +
-      (gal ? '<section class="band"><div class="cols"><p class="eyebrow">Material</p><div>' + gal + "</div></div></section>" : "") +
-      outcome +
-      "</article></main>" + footer();
+      "</dl>" + links + "</div>";
+
+    var right = hero +
+      (real(p.context) ? sec("Context", "<p>" + esc(p.context) + "</p>") : "") +
+      (steps.length ? sec("Approach", steps.map(function (a) { return "<p>" + esc(a) + "</p>"; }).join("")) : "") +
+      (gal ? sec("Material", gal) : "") +
+      (outs.length ? sec("Outcome", '<ul class="facts">' +
+        outs.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul>") : "") +
+      ((p.credits || []).length ? sec("Credits", '<div class="credits"><dl>' + p.credits.map(function (c) {
+          return "<dt>" + esc(c[0]) + "</dt><dd>" + esc(c[1]) + "</dd>";
+        }).join("") + "</dl></div>") : "");
+
+    return nav("work.html") + spread(left, right, "sp-project", "article") + footer();
   }
 
   /* ---------- video production ---------- */
@@ -1055,7 +973,6 @@
     wireContact();
     wireThesis();
     wireRadio();
-    wirePeek();
     // The page is rendered after the browser has already handled the URL hash,
     // so an anchor arriving with the request has nothing to scroll to yet.
     if (location.hash.length > 1) {
