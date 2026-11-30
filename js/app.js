@@ -291,8 +291,8 @@
     var ratio = [ "3 / 2", "4 / 5", "4 / 5", "3 / 2" ][i % 4] || "3 / 2";
     var src = p.homeImage || ((p.images && p.images.length) ? p.images[0] : null);
     return '<a href="' + projectUrl(p.id) + '" class="rise">' +
-      plateFig(src, p.title, ratio, p.title + (p.year ? ", " + p.year : ""), p.clientEn || p.client,
-        p.plateBg, p.fit === "contain", p.homeFocus) + "</a>";
+      plateFig(src, p.title, ratio, (p.headline || p.title) + (p.year ? ", " + p.year : ""),
+        p.byline || p.clientEn || p.client, p.plateBg, p.fit === "contain", p.homeFocus) + "</a>";
   }
 
   /* ---------- Work: a picture beside the pointer ----------
@@ -648,6 +648,14 @@
       "<p>" + esc(pr.now) + "</p></div>" + aside + "</div>" +
       radioLine(pr) + "</header>" +
 
+      ((H.results || []).length ? '<section class="band"><h2>Results</h2><div class="results">' +
+        H.results.map(function (r) {
+          var inner = '<span class="rf">' + esc(r.figure) + '</span><span class="rt">' + esc(r.text) + "</span>";
+          return r.project && byId(r.project)
+            ? '<a class="result rise" href="' + projectUrl(r.project) + '">' + inner + "</a>"
+            : '<div class="result rise">' + inner + "</div>";
+        }).join("") + "</div></section>" : "") +
+
       '<section class="band"><h2>Selected work</h2>' +
       '<div class="worklist">' + recent.map(workEntry).join("") + "</div></section>" +
 
@@ -657,7 +665,13 @@
       '<section class="band"><h2>Practice</h2><ul class="tl brief">' + careerBrief(4) + "</ul>" +
       '<span class="go-wrap"><a class="go" href="profile.html">Full profile</a></span></section>' +
 
-      ((H.clients || []).length ? '<section class="band"><h2>Selected clients</h2>' +
+      ((H.clientGroups || []).length ? '<section class="band"><h2>Clients by industry</h2>' +
+        H.clientGroups.map(function (g) {
+          return '<div class="agroup"><h3>' + esc(g.sector) + '</h3><div class="alist">' +
+            g.names.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div></div>";
+        }).join("") +
+        '<span class="go-wrap"><a class="go" href="work.html#archive">The full record</a></span></section>'
+      : (H.clients || []).length ? '<section class="band"><h2>Selected clients</h2>' +
         '<div class="clientline">' + H.clients.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div>" +
         '<span class="go-wrap"><a class="go" href="work.html#archive">The full record</a></span></section>' : "") +
 
@@ -689,7 +703,8 @@
   function workEntry(p) {
     return '<a class="wentry rise" data-sectors="' + esc((p.sectors || []).join(" ")) + '"' + peekOf(p) +
       ' href="' + projectUrl(p.id) + '">' +
-      '<span class="wt"><span class="u">' + esc(p.title) + "</span></span>" +
+      '<span class="wt"><span class="u">' + esc(p.headline || p.title) + "</span>" +
+      (p.byline ? '<span class="wb">' + esc(p.byline) + "</span>" : "") + "</span>" +
       '<span class="wd">' + esc(p.premise || "") + "</span>" +
       '<span class="wy">' + esc(p.years || p.year || "") + "</span></a>";
   }
@@ -800,11 +815,13 @@
 
     return nav("work.html") + '<main id="main"><article class="dossier shell">' +
       '<div class="dhead"><div>' +
-      '<p class="eyebrow">' + esc(p.category) + "</p>" +
-      '<h1 class="display" style="font-size:clamp(2rem,5vw,4.5rem);margin:var(--space-3) 0 var(--space-5)">' + esc(p.title) + "</h1>" +
+      '<p class="eyebrow">' + esc(p.byline || p.category) + "</p>" +
+      '<h1 class="display" style="font-size:clamp(2rem,5vw,4.5rem);margin:var(--space-3) 0 var(--space-5)">' + esc(p.headline || p.title) + "</h1>" +
       '<p class="premise">' + esc(p.premise) + "</p></div>" +
       '<div class="dmeta"><dl>' +
       "<dt>Client</dt><dd>" + esc(p.clientEn || p.client) + "</dd>" +
+      (p.clientNote ? "<dt></dt><dd style='color:var(--muted)'>" + esc(p.clientNote) + "</dd>" : "") +
+      (p.byline && p.category ? "<dt>Work</dt><dd>" + esc(p.category) + "</dd>" : "") +
       (p.titleOriginal ? "<dt>Known as</dt><dd>" + esc(p.titleOriginal) + "</dd>" : "") +
       (p.years || p.year ? "<dt>Year</dt><dd>" + esc(p.years || p.year) + "</dd>" : "") +
       "<dt>My role</dt><dd>" + esc(p.role) + "</dd>" +
