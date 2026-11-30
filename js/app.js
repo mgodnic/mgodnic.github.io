@@ -791,11 +791,19 @@
       : (film || '<div class="plateFull" style="aspect-ratio:3/2"></div>');
 
     var rest = (p.images || []).slice(loopFilm ? 0 : 1);
-    var gal = rest.length
-      ? '<div class="gallery">' + rest.map(function (src) {
-          return '<figure><img ' + imgSrc(src, rest.length === 1 ? SZ.wide : SZ.plate) +
-            ' alt="' + esc(p.title) + '" loading="lazy"></figure>';
-        }).join("") + "</div>" : "";
+    var extra = p.gallery || [];
+    var lone = rest.length + extra.length === 1;
+    var figs = rest.map(function (src) {
+        return '<figure><img ' + imgSrc(src, lone ? SZ.wide : SZ.plate) +
+          ' alt="' + esc(p.title) + '" loading="lazy"></figure>';
+      }).join("") +
+      // captioned pictures: the stage, the system, the process
+      extra.map(function (g) {
+        return '<figure><img ' + imgSrc(g.src, lone ? SZ.wide : SZ.plate) +
+          ' alt="' + esc(g.caption || p.title) + '" loading="lazy">' +
+          (g.caption ? '<figcaption class="cap">' + esc(g.caption) + "</figcaption>" : "") + "</figure>";
+      }).join("");
+    var gal = figs ? '<div class="gallery">' + figs + "</div>" : "";
     if (p.images && p.images.length && film) gal = film + gal;
 
     var credits = (p.credits || []).length
@@ -841,7 +849,7 @@
     var todo = document.body.dataset.todo === "on";
 
     var list = films.map(function (f) {
-      var meta = [f.client, f.year, f.duration].filter(Boolean).join(" · ");
+      var meta = [f.client, f.year, f.duration, f.language].filter(Boolean).join(" · ");
       var missing = /^TODO/.test(f.description || "");
       return '<article class="vfilm rise">' + filmFacade(f, f.title) +
         '<div class="vmeta"><div>' +
@@ -881,7 +889,9 @@
       '<header class="band shell" style="border:0;padding-top:clamp(40px,7vw,84px)"><div class="dhead">' +
       "<div><p class='eyebrow'>Profile</p>" +
       '<h1 class="display" style="font-size:clamp(2rem,4.6vw,4rem);margin:var(--space-3) 0 var(--space-5)">' + esc(pr.name) + "</h1>" +
-      pr.intro.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div>" +
+      (pr.positioning ? '<p class="lede positioning">' + esc(pr.positioning) + "</p>" : "") +
+      pr.intro.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
+      (pr.cv ? '<p><a class="go" href="' + esc(pr.cv) + '" download>Download CV (PDF)</a></p>' : "") + "</div>" +
       '<div class="portrait"><img ' + imgSrc(pr.portrait, SZ.portrait) + ' alt="Portrait of ' + esc(pr.name) + '"></div>' +
       "</div></header>" +
 

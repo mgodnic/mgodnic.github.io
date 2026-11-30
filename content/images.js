@@ -174,6 +174,21 @@ window.IMAGES = {
    1190
   ]
  },
+ "assets/nds/identity-system.png": {
+  "r": 1.415,
+  "w": [
+   640,
+   1190
+  ]
+ },
+ "assets/nds/live-illustration.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280,
+   1920
+  ]
+ },
  "assets/photographs/01.jpg": {
   "r": 0.75,
   "w": [
@@ -235,6 +250,46 @@ window.IMAGES = {
   "w": [
    640,
    1170
+  ]
+ },
+ "assets/sap/award-animation-2024.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "assets/sap/eventee-app.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "assets/sap/partner-kickoff-2023.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "assets/sap/quality-awards-2021.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "assets/sap/quality-awards-2024.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280,
+   1920
   ]
  },
  "assets/sap_key.png": {
@@ -303,6 +358,41 @@ window.IMAGES = {
    1280,
    1920,
    2400
+  ]
+ },
+ "assets/triglav/festival-of-ideas-final.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280
+  ]
+ },
+ "assets/triglav/festival-of-ideas-finalists.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280
+  ]
+ },
+ "assets/triglav/podcast.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280
+  ]
+ },
+ "assets/triglav/recruitment-film.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280
+  ]
+ },
+ "assets/triglav/triglav-express.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280
   ]
  },
  "assets/zagovornik/disability.jpg": {

@@ -74,6 +74,10 @@ window.SITE = {
       channel: "1"
     },
     now: "Closing eight years as partner at Top Stories. Looking for the next thing, in design, art, architecture and fashion.",
+    /* The first lines of the profile page: what I do, for whom, and how. */
+    positioning: "I take an idea from concept to the finished thing — campaigns, live events, film and brand systems — and run the production that gets it made. Eight years as partner of a Ljubljana studio, for SAP, Novartis, Triglav, ministries and national cultural institutions.",
+    /* A CV to download from the profile page. Delete the line to hide the link. */
+    cv: "assets/Mitja-Godnic-CV.pdf",
     intro: [
       "Co-founder and partner of Top Stories, a design, communication and production studio in Ljubljana, 2018–2026. Work for the Ministry of Culture, the International Centre of Graphic Arts, and a long list of institutions and corporations across Slovenia and the region.",
       "Trained as a journalist. Ten years reporting on music, architecture, fashion and design before moving to the other side of it — first at the Italian Trade Agency in Ljubljana, then Expo Milano, then the EU Intellectual Property Office in Alicante, where the DesignEuropa Awards ran through my hands for a full annual cycle.",
@@ -206,7 +210,7 @@ window.SITE = {
     intro: "Films made at Top Stories, where I ran production. Documentary, brand and public-information work for ministries, institutions and companies — most of it in Slovenian, some of it half an hour long.",
     films: [
       {
-        id: "tt47xL-TKFg", provider: "youtube", visible: true,
+        id: "tt47xL-TKFg", provider: "youtube", visible: true, language: "In Slovenian",
         title: "Is there really a chance we become capitalists?",
         titleOriginal: "Je res kaj možnosti, da postanemo kapitalisti?",
         client: "Ljubljana Stock Exchange, with RTV Slovenia",
@@ -214,14 +218,14 @@ window.SITE = {
         description: "A documentary feuilleton for the thirtieth anniversary of the Ljubljana Stock Exchange and of the Slovenian capital market. Half an hour, made with the national broadcaster."
       },
       {
-        id: "Aufojr81X-4", provider: "youtube", visible: true,
+        id: "Aufojr81X-4", provider: "youtube", visible: true, language: "In Slovenian",
         title: "How a biological medicine is made",
         titleOriginal: "Novartis: Predstavitev TRD",
         client: "Novartis", year: "2025", duration: "9 min",
         description: "What it takes to develop a biological medicine, and why they are needed, told by the people who do it at the Novartis site in Mengeš."
       },
       {
-        id: "OYDd9zJnhn4", provider: "youtube", visible: true,
+        id: "OYDd9zJnhn4", provider: "youtube", visible: true, language: "In Slovenian",
         title: "Long-term care",
         titleOriginal: "Dolgotrajna oskrba",
         client: "Ministry of Solidarity-Based Future",
@@ -229,20 +233,20 @@ window.SITE = {
         description: "The Long-Term Care Act explained around the person it is written for — what it protects, and its aim of building care into the community rather than into institutions."
       },
       {
-        id: "coTs6jVElAc", provider: "youtube", visible: true,
+        id: "coTs6jVElAc", provider: "youtube", visible: true, language: "In Slovenian",
         title: "Stories of bohemian Ljubljana: Plečnik",
         titleOriginal: "Zgodbe bohemske Ljubljane — Zgodba o Plečniku",
         client: "Hotel Mrak", year: "2024", duration: "8 min",
         description: "One of a series positioning a hotel in the centre of Ljubljana for guests who come for the culture. The building is where the writer Ivan Mrak grew up; this episode takes Plečnik."
       },
       {
-        id: "lL4omAfUi3s", provider: "youtube", visible: true,
+        id: "lL4omAfUi3s", provider: "youtube", visible: true, language: "No dialogue",
         title: "Immerse yourself in nature",
         client: "Ravne pri Bohinju", year: "2023", duration: "3 min",
         description: "A day in the Bohinj valley, first light to evening, carried entirely by image and the sound of the place. No voice and no script: an art piece in which the atmosphere is the whole subject."
       },
       {
-        id: "7OSAkS0y39A", provider: "youtube", visible: true,
+        id: "7OSAkS0y39A", provider: "youtube", visible: true, language: "In Slovenian",
         title: "A country of athletes",
         titleOriginal: "Slovenija je dežela športnikov",
         client: "Government Communication Office",
@@ -250,7 +254,7 @@ window.SITE = {
         description: "Slovenia is known abroad for what its athletes win. The film argues it is known just as much for staging the events they win at — and that the teams people follow are part of how the country reads itself."
       },
       {
-        id: "umfT8fs0_98", provider: "youtube", visible: true,
+        id: "umfT8fs0_98", provider: "youtube", visible: true, language: "In Slovenian",
         title: "A light that starts a new day",
         titleOriginal: "Luč, ki prižiga nov dan",
         client: "Faculty of Arts, University of Ljubljana",
@@ -349,7 +353,10 @@ window.SITE = {
         "Each holds a single person in a plain studio. No set, no props, nothing to read except them — so the viewer meets the person first and the protected characteristic second.",
         "The films are titled plainly. The work of the campaign is done by who you are looking at, not by what the voiceover claims."
       ],
-      outcome: [],
+      outcome: [
+        "347,000+ views of the campaign's films on YouTube",
+        "2.5 million+ ad impressions across YouTube, Facebook and Instagram"
+      ],
       /* Vimeo hides its poster frames behind hashed URLs, so these three are
          saved locally. Without a poster the films would sit as black boxes. */
       videos: [
@@ -398,14 +405,24 @@ window.SITE = {
       ],
       outcome: [
         "Four consecutive Customer Success Kick-offs",
+        "Events staged in five capitals: Vienna, Budapest, Bratislava, Zagreb and Belgrade",
         "Around 450 people at the most recent, in Zagreb",
         "The Quality Awards reached beyond the room for the first time — client, partners and customers all posting the films",
         "The client kept the LinkedIn format after the pandemic ended, and reuses the films for internal best practice and for selling"
       ],
       videos: [
-        { provider: "youtube", id: "ccrP13En2GM", title: "Opening titles, Customer Success Kick-off 2024" }
+        { provider: "youtube", id: "ccrP13En2GM", title: "Opening titles, Customer Success Kick-off 2024" },
+        { provider: "youtube", id: "mAi2_clKbFs", title: "Reportage film, Partner Kick-off 2023, Bratislava" }
       ],
       images: ["assets/sap_key.png"],
+      /* Pictures with a caption, shown under Material after the images. */
+      gallery: [
+        { src: "assets/sap/partner-kickoff-2023.jpg", caption: "On stage at the Partner Kick-off, 2023" },
+        { src: "assets/sap/award-animation-2024.jpg", caption: "Award animation for the LED wall, Customer Success Kick-off 2024" },
+        { src: "assets/sap/eventee-app.jpg", caption: "Posts in the event app, before and during the kick-off" },
+        { src: "assets/sap/quality-awards-2021.jpg", caption: "Quality Awards on LinkedIn, the 2021 look" },
+        { src: "assets/sap/quality-awards-2024.jpg", caption: "Quality Awards, the 2024 look — a new one every year" }
+      ],
     },
 
     {
@@ -453,6 +470,10 @@ window.SITE = {
       video: "M1DhEM2jUIM",
       links: [["Case study", "https://dobrezgodbe.si/nacionalni-dan-stripa-kako-smo-praznemu-okvirju-dali-znacaj/"]],
       images: ["assets/nds-master.jpg"], fit: "contain",
+      gallery: [
+        { src: "assets/nds/identity-system.png", caption: "The identity system: mark, slogan, type and the comic-panel grid" },
+        { src: "assets/nds/live-illustration.jpg", caption: "Live illustration in the brand launch film" }
+      ],
     },
 
     {
@@ -641,6 +662,13 @@ window.SITE = {
       ],
       links: [["Case study", "https://capital-h.eu/triglav_case_study/Triglav%20Case%20Study.dc.html"]],
       images: ["assets/key-images/triglav.jpg"], fit: "contain", plateBg: "#434a9a",
+      gallery: [
+        { src: "assets/triglav/festival-of-ideas-final.jpg", caption: "The Festival of Ideas final, at Triglav Lab" },
+        { src: "assets/triglav/festival-of-ideas-finalists.jpg", caption: "Festival of Ideas finalists" },
+        { src: "assets/triglav/triglav-express.jpg", caption: "Triglav Ekspres, the monthly internal video newsletter" },
+        { src: "assets/triglav/podcast.jpg", caption: "A podcast with employees" },
+        { src: "assets/triglav/recruitment-film.jpg", caption: "A recruitment film, shot from the employee's point of view" }
+      ],
     },
 
     {
