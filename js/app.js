@@ -57,21 +57,10 @@
     var src = item.src || item.mediaUrl || item.media_url;
     var link = item.link || item.permalink;
     if (!src) return "";
-    var img = '<img ' + imgSrc(src, SZ.photo) + ' alt="' + esc(String(item.alt || "").slice(0, 120)) + '" loading="lazy">';
+    var img = '<img ' + imgSrc(src, SZ.photo) + ' alt="' + esc(String(item.alt || "").slice(0, 120)) + '" loading="lazy"' + (link ? "" : " data-zoom") + ">";
     return link
       ? '<a class="photo" href="' + esc(link) + '" rel="noopener" target="_blank">' + img + "</a>"
       : '<span class="photo">' + img + "</span>";
-  }
-
-  function photographs() {
-    var P = S.profile.photographs;
-    if (!P || !(P.posts || []).length) return "";
-    // every other section on the page sits in the shell; this one was escaping it
-    return '<section class="band shell"><h2>' + esc(P.title || "Photographs") + "</h2>" +
-      (P.note ? '<p class="small" style="margin:calc(var(--space-6) * -1) 0 var(--space-6)">' + esc(P.note) + "</p>" : "") +
-      '<div class="photo-grid" id="photo-grid">' +
-      (P.posts || []).slice(0, P.limit || 9).map(photoTile).join("") + "</div>" +
-      "</section>";
   }
 
   /* ---------- contact dialog ---------- */
@@ -904,70 +893,77 @@
       "</main>" + footer();
   }
 
-  /* ---------- profile ---------- */
+  /* ---------- profile ----------
+     The same frame as a project. The left card is what a recruiter came for:
+     who, what, where, which languages, the CV and the ways to get in touch,
+     with an index of the page at its foot. The right half runs the record
+     first — career, education, awards — and the person after it. */
   function profile() {
-    var pr = S.profile;
-    var endOf = function (c) { return parseInt(c.to, 10) || parseInt(c.from, 10) || 0; };
-    var tl = S.career.slice().sort(function (a, b) {
+    var pr = S.profile, c = pr.contact || {};
+    var endOf = function (x) { return parseInt(x.to, 10) || parseInt(x.from, 10) || 0; };
+    var row = function (yr, head, sub, note) {
+      return '<li><span class="yr">' + esc(yr || "—") + "</span><div>" +
+        '<div class="org">' + esc(head) + "</div>" +
+        (sub ? '<div class="rl">' + esc(sub) + "</div>" : "") +
+        (note ? '<div class="nt">' + esc(note) + "</div>" : "") + "</div></li>";
+    };
+    var list = function (rows) { return rows.length ? '<ul class="tl">' + rows.join("") + "</ul>" : ""; };
+
+    var secs = [];
+    var add = function (id, title, html) { if (html) secs.push({ id: id, title: title, html: html }); };
+    add("p-about", "About",
+      (pr.portrait ? '<figure class="cm cm-img cportrait"><div class="cm-frame"><img ' + imgSrc(pr.portrait, SZ.portrait) +
+        ' alt="Portrait of ' + esc(pr.name) + '" fetchpriority="high" data-zoom></div></figure>' : "") +
+      (pr.intro || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join(""));
+    add("p-career", "Career", list(S.career.slice().sort(function (a, b) {
       return endOf(b) - endOf(a) || (parseInt(b.from, 10) || 0) - (parseInt(a.from, 10) || 0);
-    }).map(function (c) {
-      var span = (c.from || "") + (c.to ? "–" + c.to : (c.from ? "" : ""));
-      return '<li class="' + (c.todo ? "todo-row" : "") + '"><span class="yr">' + esc(span || "—") + "</span><div>" +
-        '<div class="org">' + esc(c.org) + (c.todo ? '<span class="todo">needs dates</span>' : "") + "</div>" +
-        '<div class="rl">' + esc(c.role) + (c.place ? " · " + esc(c.place) : "") + "</div>" +
-        (c.note ? '<div class="nt">' + esc(c.note) + "</div>" : "") + "</div></li>";
+    }).map(function (x) {
+      return row((x.from || "") + (x.to ? "–" + x.to : ""), x.org, x.role + (x.place ? " · " + x.place : ""), x.note);
+    })));
+    add("p-education", "Education", list((S.education || []).map(function (e) { return row(e.year, e.award, e.org, e.note); })));
+    add("p-awards", "Awards", list((S.recognition || []).map(function (r) { return row(r.year, r.what, r.forWhat); })));
+    var m = pr.method || {};
+    add("p-method", "How I work",
+      (m.fast ? "<p><strong>Fast at.</strong> " + esc(m.fast) + "</p>" : "") +
+      (m.slow ? "<p><strong>No patience for.</strong> " + esc(m.slow) +
+        (m.wants ? " What I want instead: " + esc(m.wants).toLowerCase() : "") + "</p>" : "") +
+      (m.best ? "<p><strong>The best part.</strong> " + esc(m.best) + "</p>" : "") +
+      (pr.leading ? "<p><strong>Leading.</strong> " + esc(pr.leading) + "</p>" : ""));
+    add("p-background", "Background",
+      (pr.origin || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
+      ((pr.taste || []).length ? "<h3>Outside work</h3><ul class=\"plain\">" +
+        pr.taste.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : ""));
+    var P = pr.photographs;
+    add("p-photos", (P && P.title) || "Photographs", P && (P.posts || []).length ?
+      (P.note ? '<p class="small">' + esc(P.note) + "</p>" : "") +
+      '<div class="photo-grid" id="photo-grid">' + P.posts.slice(0, P.limit || 9).map(photoTile).join("") + "</div>" : "");
+
+    var langs = (pr.languages || []).map(function (l) {
+      return esc(l.name) + (l.level ? " (" + esc(l.level.toLowerCase()) + ")" : "");
+    }).join(", ");
+    var left =
+      '<div class="ccard">' +
+      '<p class="eyebrow">' + esc(pr.role) + "</p>" +
+      '<h1 class="display">' + esc(pr.name) + "</h1>" +
+      (pr.positioning ? '<p class="premise">' + esc(pr.positioning) + "</p>" : "") +
+      '<dl class="cfacts">' +
+      (pr.now ? "<dt>Now</dt><dd>" + esc(pr.now) + "</dd>" : "") +
+      (pr.based ? "<dt>Based</dt><dd>" + esc(pr.based) + (c.note ? '<span class="cn">' + esc(c.note) + "</span>" : "") + "</dd>" : "") +
+      (langs ? "<dt>Languages</dt><dd>" + langs + "</dd>" : "") + "</dl>" +
+      '<p class="plinks">' +
+      (pr.cv ? '<a class="go" href="' + esc(pr.cv) + '" download>Download CV (PDF)</a>' : "") +
+      '<a class="go" href="#contact">Get in touch</a>' +
+      (c.linkedin ? '<a class="go" href="' + esc(c.linkedin) + '" rel="noopener">LinkedIn</a>' : "") + "</p></div>" +
+      '<div class="cfoot"><nav class="cindex" aria-label="On this page">' +
+      secs.map(function (x, i) {
+        return '<a href="#' + x.id + '"' + (i === 0 ? ' aria-current="true"' : "") + ">" + esc(x.title) + "</a>";
+      }).join("") + "</nav></div>";
+
+    var right = secs.map(function (x, i) {
+      return '<section id="' + x.id + '" class="csec">' + (i ? "<h2>" + esc(x.title) + "</h2>" : "") + x.html + "</section>";
     }).join("");
 
-    return nav("profile.html") + '<main id="main">' +
-      '<header class="band shell" style="border:0;padding-top:clamp(40px,7vw,84px)"><div class="dhead">' +
-      "<div><p class='eyebrow'>Profile</p>" +
-      '<h1 class="display" style="font-size:clamp(2rem,4.6vw,4rem);margin:var(--space-3) 0 var(--space-5)">' + esc(pr.name) + "</h1>" +
-      (pr.positioning ? '<p class="lede positioning">' + esc(pr.positioning) + "</p>" : "") +
-      pr.intro.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
-      (pr.cv ? '<p><a class="go" href="' + esc(pr.cv) + '" download>Download CV (PDF)</a></p>' : "") + "</div>" +
-      '<div class="portrait"><img ' + imgSrc(pr.portrait, SZ.portrait) + ' alt="Portrait of ' + esc(pr.name) + '"></div>' +
-      "</div></header>" +
-
-      '<section class="band shell"><div class="cols"><p class="eyebrow">Where I\'m from</p><div>' +
-      pr.origin.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div></div></section>" +
-
-      '<section class="band shell"><div class="cols"><p class="eyebrow">How I work</p><div>' +
-      "<p><strong>Fast at.</strong> " + esc(pr.method.fast) + "</p>" +
-      "<p><strong>No patience for.</strong> " + esc(pr.method.slow) + " What I want instead: " + esc(pr.method.wants).toLowerCase() + "</p>" +
-      "<p><strong>The best part.</strong> " + esc(pr.method.best) + "</p>" +
-      "<p><strong>Leading.</strong> " + esc(pr.leading) + "</p></div></div></section>" +
-
-      '<section class="band shell"><div class="cols"><p class="eyebrow">Looking at</p><div><ul class="plain">' +
-      pr.taste.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div></div></section>" +
-
-      ((S.writing) ?
-        '<section class="band shell"><div class="cols"><p class="eyebrow">Writing</p><div>' +
-        '<p class="lede" style="margin-bottom:10px">' + esc(S.writing.years) + '</p>' +
-        '<p>' + esc(S.writing.note) + '</p>' +
-        ((S.writing.outlets || []).length ? '<div class="clientline">' +
-          S.writing.outlets.map(function (o) { return "<span>" + esc(o) + "</span>"; }).join("") + "</div>" : "") +
-        (S.writing.todo ? '<p class="todo-row" style="margin-top:10px"><span class="todo">needs detail</span> ' +
-          esc(S.writing.todoNote || "") + "</p>" : "") +
-        "</div></div></section>" : "") +
-      '<section class="band shell"><div class="cols"><p class="eyebrow">Career</p><div><ul class="tl">' + tl + "</ul>" +
-      '<h3 style="margin-top:34px">Education</h3><ul class="tl">' +
-      S.education.map(function (e) {
-        return '<li class="' + (e.todo ? "todo-row" : "") + '"><span class="yr">' + esc(e.year || "—") + "</span><div>" +
-          '<div class="org">' + esc(e.org) + "</div><div class=\"rl\">" + esc(e.award) + "</div>" +
-          (e.note ? '<div class="nt">' + esc(e.note) + "</div>" : "") + "</div></li>";
-      }).join("") + "</ul>" +
-      ((S.recognition || []).length ?
-        '<h3 style="margin-top:34px">Recognition</h3><ul class="tl">' +
-        S.recognition.map(function (r) {
-          return '<li class="' + (r.todo ? "todo-row" : "") + '"><span class="yr">' + esc(r.year || "—") + "</span><div>" +
-            '<div class="org">' + esc(r.what) + (r.todo ? '<span class="todo">needs detail</span>' : "") + "</div>" +
-            (r.forWhat ? '<div class="rl">' + esc(r.forWhat) + "</div>" : "") + "</div></li>";
-        }).join("") + "</ul>" : "") +
-      '<h3 style="margin-top:34px">Languages</h3><p>' +
-      pr.languages.map(function (l) { return esc(l.name) + " — " + esc(l.level); }).join(" · ") + "</p>" +
-      "</div></div></section>" +
-      photographs() +
-      "</main>" + footer();
+    return nav("profile.html") + spread(left, right, "sp-profile case") + footer();
   }
 
   /* ---------- lens ---------- */

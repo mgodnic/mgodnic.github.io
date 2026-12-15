@@ -73,13 +73,13 @@ window.SITE = {
       apiUrl: "https://www.nts.live/api/v2/live",
       channel: "1"
     },
+    based: "Ljubljana",
     now: "Closing eight years as partner at Top Stories. Looking for the next thing, in design, art, architecture and fashion.",
     /* The first lines of the profile page: what I do, for whom, and how. */
     positioning: "I take an idea from concept to the finished thing — campaigns, live events, film and brand systems — and run the production that gets it made. Eight years as partner of a Ljubljana studio, for SAP, Novartis, Triglav, ministries and national cultural institutions.",
     /* A CV to download from the profile page. Delete the line to hide the link. */
     cv: "assets/Mitja-Godnic-CV.pdf",
     intro: [
-      "Co-founder and partner of Top Stories, a design, communication and production studio in Ljubljana, 2018–2026. Work for the Ministry of Culture, the International Centre of Graphic Arts, and a long list of institutions and corporations across Slovenia and the region.",
       "Trained as a journalist. Ten years reporting on music, architecture, fashion and design before moving to the other side of it — first at the Italian Trade Agency in Ljubljana, then Expo Milano, then the EU Intellectual Property Office in Alicante, where the DesignEuropa Awards ran through my hands for a full annual cycle.",
       "I carry work the whole way: idea, art concept, execution, production, post, distribution. Knowing every step is what lets me hold a whole project in my head at once — and say early, with reasons, what it should become."
     ],
@@ -293,17 +293,8 @@ window.SITE = {
       note: "Daily television news for the national broadcaster." },
     { from: "2011", to: "2016", org: "Siol.net and Slovenian magazines", place: "Ljubljana",
       role: "Journalist — music, architecture, fashion, design", strand: "employment",
-      note: "Siol.net is one of Slovenia's most-read news portals. Began during my journalism degree and continued alongside everything else." }
+      note: "Siol.net is one of Slovenia's most-read news portals. Interviews, profiles and opinion. Began during my journalism degree and continued alongside everything else." }
   ],
-
-  /* Journalism, 2011–2018. No images survive — this is set typographically. */
-  writing: {
-    years: "2011–2018",
-    note: "Ten years reporting and writing, on and off, alongside everything else. Mostly music, architecture, fashion and design — interviews, profiles, opinion. Daily television news at RTV Slovenia in 2018. I still cover the DesignEuropa Awards.",
-    /* Publication names go here and appear as a line under the section.
-       Empty, and no line is drawn. */
-    outlets: []
-  },
 
   education: [
     { year: "2019", org: "University of Ljubljana", award: "MA — Visual Communication & Film",
