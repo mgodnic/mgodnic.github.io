@@ -516,7 +516,7 @@ h1.thesis-live{
 [id]{scroll-margin-top:calc(var(--header-height) + var(--space-5));}
 .record .lede{max-width:52ch;}
 .record .serif-note{display:block;margin-top:var(--space-3);max-width:58ch;}
-#agroups{display:block;background:none;margin-top:var(--space-4);}
+.rnone{margin-top:var(--space-5);color:var(--text-quiet);}
 .agroup{display:grid;grid-template-columns:minmax(200px,1fr) 4fr;
   gap:var(--space-6);background:none;padding:var(--gap-row) 0;align-items:baseline;}
 @media(max-width:800px){.agroup{grid-template-columns:1fr;gap:var(--space-2);}}
@@ -942,3 +942,72 @@ footer{margin-top:clamp(96px,15vh,170px);padding-block:0 var(--space-9);backgrou
   .pc-r{margin-top:var(--space-2);}
   .pc-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
+
+/* ---------- screens ----------
+   The site moves like a reel. Every page is a run of screens, and each swipe,
+   wheel turn or arrow key lands on the next one, never between two. A screen
+   is the window less the header and, from 1001px, the footer. A screen with
+   more on it than fits (the full record, a long card on a phone) scrolls
+   within itself before the next one takes over. */
+:root{--screen:calc(100vh - var(--header-height));}
+@media(min-width:1001px){:root{--screen:calc(100vh - var(--header-height) - var(--footer-height));}}
+@supports (height:100svh){
+  :root{--screen:calc(100svh - var(--header-height));}
+  @media(min-width:1001px){:root{--screen:calc(100svh - var(--header-height) - var(--footer-height));}}
+}
+html{scroll-snap-type:y mandatory;scroll-padding-top:var(--header-height);}
+html.zoomed{scroll-snap-type:none;}
+.slide{
+  box-sizing:border-box;min-height:var(--screen);margin:0;
+  display:flex;flex-direction:column;justify-content:center;
+  padding-block:var(--sp-pad);
+  scroll-snap-align:start;scroll-snap-stop:always;
+}
+.slide > h2{margin-top:0;}
+/* the spread: screens follow one another with nothing between them */
+.sp-r{padding-top:0;}
+.sp-r > section,.sp-r > .record,.case .sp-r > section{margin-top:0;}
+.sp-plates{display:block;}
+.record{margin-top:0;}
+.record.slide{justify-content:flex-start;}
+.csec{scroll-margin-top:0;}
+/* everything on a screen fits it: pictures and films are held to its height */
+.slide .plate{max-height:calc(var(--screen) - 2 * var(--sp-pad) - 8rem);}
+.slide .cm-img img{width:100%;max-height:calc(var(--screen) - 2 * var(--sp-pad) - 9rem);object-fit:contain;object-position:left center;}
+.slide .cm-img.field img{object-position:center;}
+.slide .embed{padding-top:0;aspect-ratio:16 / 9;width:100%;max-width:calc((var(--screen) - 2 * var(--sp-pad) - 8rem) * 16 / 9);}
+.reel .slide figure,.vfilm.slide > *{width:100%;max-width:calc((var(--screen) - 2 * var(--sp-pad) - 8rem) * 16 / 9);}
+.reel .slide figure{max-width:calc((var(--screen) - 2 * var(--sp-pad) - 8rem) * 3 / 2);}
+.vfilm.slide{margin-bottom:0;}
+/* work: each project a screen, its picture first */
+.spread .wentry.wslide{display:flex;flex-direction:column;justify-content:center;gap:0;padding-block:var(--sp-pad);}
+.wslide figure{margin-bottom:var(--space-5);}
+.wslide .wd{margin-top:var(--space-3);}
+.wslide .wy{text-align:left;margin-top:var(--space-2);}
+.wslide .plate img{transition:filter var(--dur-base) var(--ease-precise);}
+.wslide:hover .plate img{filter:brightness(.85);}
+.asearch{font-family:var(--font-sans);font-size:var(--fs-15);background:none;border:0;
+  border-bottom:1px solid var(--text-tertiary);color:var(--text-primary);padding:7px 2px;min-width:260px;}
+@media(min-width:1001px){
+  html{scroll-padding-bottom:var(--footer-height);}
+  #main{padding-bottom:var(--footer-height);}
+}
+/* on a phone the left half (the card, the title) is the first screen */
+@media(max-width:1000px){
+  .spread > .sp-l{min-height:var(--screen);display:flex;flex-direction:column;justify-content:center;
+    padding-block:var(--sp-pad);scroll-snap-align:start;scroll-snap-stop:always;}
+  footer{margin-top:0;padding-top:var(--space-8);scroll-snap-align:end;}
+}
+/* home: the further projects by name only, so the four fit one screen */
+.sp-home .worklist .wd{display:none;}
+.sp-home .worklist .wentry{padding:var(--space-4) 0;}
+/* video: on a wide window the film and its notes sit side by side */
+@media(min-width:1001px){
+  .vfilm.slide{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(260px,1fr);gap:var(--gap-column);align-items:center;align-content:center;}
+  .vfilm.slide > *{max-width:none;}
+  .vfilm.slide > .embed{max-width:calc((var(--screen) - 2 * var(--sp-pad)) * 16 / 9);}
+  .vfilm.slide .vmeta{grid-template-columns:1fr;margin-top:0;}
+}
+.sp-home .worklist .wt{font-size:var(--fs-21);}
+.wslide .plate{max-height:calc(var(--screen) - 2 * var(--sp-pad) - 15rem);}
+@media(max-width:520px){.spread .results{gap:var(--space-5);}}
