@@ -673,9 +673,83 @@
       }).join("") + "</div></section>";
   }
 
-  /* ---------- dossier ----------
-     The title, the premise and the facts stay on the left; the films, the
-     write-up, the material and the outcome scroll on the right. */
+  /* ---------- a project: the case file ----------
+     The left half is the file card: what it is, for whom, my role, and an
+     index of the case that follows the reading. The right half is the case in
+     order: the work itself, context, approach, the rest of the material, the
+     outcome, the credits, and then the next project. */
+
+  // The order a visitor moves through the work: the curated order of data.js.
+  function caseSteps(p) {
+    var list = visible(), i = list.indexOf(p), n = list.length;
+    return { i: i, n: n, prev: list[(i - 1 + n) % n], next: list[(i + 1) % n] };
+  }
+
+  // A figure from the home page's results that belongs to this project.
+  function caseResult(p) {
+    return ((S.profile.home || {}).results || []).filter(function (r) { return r.project === p.id; })[0] || null;
+  }
+
+  // Every film and picture of the case: films first, then the pictures, with a
+  // single film after the lead picture, then the captioned pictures.
+  function caseMedia(p) {
+    var m = [];
+    (p.videos || []).forEach(function (v) { m.push({ kind: "film", v: v, caption: v.title || "" }); });
+    var imgs = (p.images || []).map(function (src, i) {
+      return { kind: "img", src: src, caption: "", lead: i === 0 && !(p.videos || []).length };
+    });
+    if (p.video) imgs.splice(Math.min(1, imgs.length), 0, { kind: "yt", id: p.video, caption: "" });
+    m = m.concat(imgs);
+    (p.gallery || []).forEach(function (g) { m.push({ kind: "img", src: g.src, caption: g.caption || "" }); });
+    return m;
+  }
+
+  function mediaHTML(p, m, sizes, eager) {
+    var cap = m.caption ? '<figcaption class="cap">' + esc(m.caption) + "</figcaption>" : "";
+    if (m.kind === "film") return '<figure class="cm cm-film">' + filmFacade(m.v, p.title) + cap + "</figure>";
+    if (m.kind === "yt") {
+      var poster = p.poster || (p.images && p.images[0]) || ("https://i.ytimg.com/vi/" + m.id + "/maxresdefault.jpg");
+      return '<figure class="cm cm-film"><div class="embed facade" data-yt="' + esc(m.id) + '" data-title="' + esc(p.title) + '">' +
+        '<img ' + imgSrc(poster, sizes) + ' alt="' + esc(p.title) + '" loading="lazy">' +
+        '<button class="playbtn" type="button" aria-label="Play film: ' + esc(p.title) + '">Play film</button></div>' + cap + "</figure>";
+    }
+    // a key image composed on a colour field keeps its field
+    var field = m.lead && p.plateBg;
+    return '<figure class="cm cm-img' + (field ? " field" : "") + '"' +
+      (field ? ' style="--field:' + esc(p.plateBg) + '"' : "") + '>' +
+      '<div class="cm-frame"><img ' + imgSrc(m.src, sizes) + ' alt="' + esc(m.caption || p.title) + '"' +
+      (eager ? ' fetchpriority="high"' : ' loading="lazy"') + " data-zoom></div>" + cap + "</figure>";
+  }
+
+  function caseFacts(p) {
+    return '<dl class="cfacts">' +
+      "<dt>Client</dt><dd>" + esc(p.clientEn || p.client) +
+      (p.clientNote ? '<span class="cn">' + esc(p.clientNote) + "</span>" : "") + "</dd>" +
+      (p.byline && p.category ? "<dt>Work</dt><dd>" + esc(p.category) + "</dd>" : "") +
+      (p.titleOriginal ? "<dt>Known as</dt><dd>" + esc(p.titleOriginal) + "</dd>" : "") +
+      (p.years || p.year ? "<dt>Year</dt><dd>" + esc(p.years || p.year) + "</dd>" : "") +
+      "<dt>My role</dt><dd>" + esc(p.role) +
+      (p.roleDetail ? '<span class="cn">' + esc(p.roleDetail) + "</span>" : "") + "</dd></dl>";
+  }
+
+  // The outcome: the home page's figure where there is one, then each result
+  // as a sentence of its own.
+  function caseOutcome(p) {
+    var outs = (p.outcome || []).filter(real), r = caseResult(p);
+    if (!outs.length && !r) return "";
+    return (r ? '<div class="result cfig"><span class="rf">' + esc(r.figure) + '</span><span class="rt">' + esc(r.text) + "</span></div>" : "") +
+      (outs.length ? '<ul class="couts">' + outs.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul>" : "");
+  }
+
+  // The end of a case leads into the next one, as a picture, not a button.
+  function caseNext(p) {
+    var n = caseSteps(p).next;
+    var src = n.homeImage || ((n.images && n.images.length) ? n.images[0] : null);
+    return '<section class="cnext"><h2>Next project</h2><a href="' + projectUrl(n.id) + '" class="cnext-a">' +
+      plateFig(src, n.title, "3 / 2", n.headline || n.title, n.byline || n.clientEn || n.client,
+        n.plateBg, n.fit === "contain", n.homeFocus) + "</a></section>";
+  }
+
   function project() {
     var p = byId(document.body.dataset.project || q("p")) || visible()[0];
     if (!p) return nav("work.html") + '<main class="shell band"><h2>Not found</h2></main>' + footer();
@@ -688,76 +762,126 @@
       url: location.href.split("#")[0].split("?")[0]
     });
 
-    // A series of films: stacked embeds, each captioned with what it is.
-    var films = (p.videos || []).map(function (v) {
-      return '<figure class="filmfig">' + filmFacade(v, p.title) +
-        (v.title ? '<figcaption class="cap">' + esc(v.title) + "</figcaption>" : "") + "</figure>";
-    }).join("");
-
-    var loopFilm = films ? '<div class="filmseries">' + films + "</div>" : "";
-
-    var film = p.video
-      ? '<div class="embed facade" data-yt="' + esc(p.video) + '" data-title="' + esc(p.title) + '">' +
-        '<img ' + imgSrc(p.poster || (p.images && p.images[0]) ||
-          ("https://i.ytimg.com/vi/" + p.video + "/maxresdefault.jpg"), SZ.plate) + ' alt="' + esc(p.title) + '" loading="lazy">' +
-        '<button class="playbtn" type="button" aria-label="Play film: ' + esc(p.title) + '">' +
-        'Play film</button></div>' : "";
-
-    var hero = loopFilm ? loopFilm
-      : (p.images && p.images.length)
-      ? '<div class="plateFull' + (p.plateBg ? " field" : (p.fit === "contain" ? " contain" : "")) + '"' +
-        (p.plateBg ? ' style="background:' + esc(p.plateBg) + '"' : "") + '><img ' +
-        imgSrc(p.images[0], SZ.plate) + ' alt="' + esc(p.title) + '" fetchpriority="high"></div>'
-      : (film || '<div class="plateFull" style="aspect-ratio:3/2"></div>');
-
-    // the right half is one column, so the material runs one picture under another
-    var rest = (p.images || []).slice(loopFilm ? 0 : 1);
-    var figs = rest.map(function (src) {
-        return '<figure><img ' + imgSrc(src, SZ.plate) + ' alt="' + esc(p.title) + '" loading="lazy"></figure>';
-      }).join("") +
-      // captioned pictures: the stage, the system, the process
-      (p.gallery || []).map(function (g) {
-        return '<figure><img ' + imgSrc(g.src, SZ.plate) +
-          ' alt="' + esc(g.caption || p.title) + '" loading="lazy">' +
-          (g.caption ? '<figcaption class="cap">' + esc(g.caption) + "</figcaption>" : "") + "</figure>";
-      }).join("");
-    var gal = figs ? '<div class="gallery">' + figs + "</div>" : "";
-    if (p.images && p.images.length && film) gal = film + gal;
-
-    var sec = function (title, inner) { return "<section><h2>" + title + "</h2>" + inner + "</section>"; };
+    var media = caseMedia(p), films = media.filter(function (m) { return m.kind === "film"; });
+    var lead = films.length ? films : media.slice(0, 1);
+    var rest = media.slice(lead.length);
     var steps = (p.approach || []).filter(real);
-    var outs = (p.outcome || []).filter(real);
+    var secs = [];
+    var add = function (id, title, html) { if (html) secs.push({ id: id, title: title, html: html }); };
+    add("c-work", films.length ? (films.length > 1 ? "Films" : "Film") : "Picture",
+      lead.map(function (m, i) { return mediaHTML(p, m, SZ.plate, i === 0); }).join(""));
+    add("c-context", "Context", real(p.context) ? "<p>" + esc(p.context) + "</p>" : "");
+    add("c-approach", "Approach", steps.map(function (a) { return "<p>" + esc(a) + "</p>"; }).join(""));
+    add("c-material", "Material", rest.map(function (m) { return mediaHTML(p, m, SZ.plate); }).join(""));
+    add("c-outcome", "Outcome", caseOutcome(p));
+    add("c-credits", "Credits", (p.credits || []).length ? '<dl class="cfacts ccred">' + p.credits.map(function (c) {
+      return "<dt>" + esc(c[0]) + "</dt><dd>" + esc(c[1]) + "</dd>";
+    }).join("") + "</dl>" : "");
 
-    var links = (p.links || []).length
-      ? '<p class="plinks">' + p.links.map(function (l) {
-          return '<a class="go" href="' + esc(l[1]) + '" rel="noopener">' + esc(l[0]) + "</a>";
-        }).join("") + "</p>" : "";
-
+    var s = caseSteps(p);
     var left =
+      '<div class="ccard">' +
       '<p class="eyebrow">' + esc(p.byline || p.category) + "</p>" +
       '<h1 class="display">' + esc(p.headline || p.title) + "</h1>" +
-      '<p class="premise">' + esc(p.premise) + "</p>" +
-      '<div class="dmeta"><dl>' +
-      "<dt>Client</dt><dd>" + esc(p.clientEn || p.client) + "</dd>" +
-      (p.clientNote ? "<dt></dt><dd style='color:var(--muted)'>" + esc(p.clientNote) + "</dd>" : "") +
-      (p.byline && p.category ? "<dt>Work</dt><dd>" + esc(p.category) + "</dd>" : "") +
-      (p.titleOriginal ? "<dt>Known as</dt><dd>" + esc(p.titleOriginal) + "</dd>" : "") +
-      (p.years || p.year ? "<dt>Year</dt><dd>" + esc(p.years || p.year) + "</dd>" : "") +
-      "<dt>My role</dt><dd>" + esc(p.role) + "</dd>" +
-      (p.roleDetail ? "<dt></dt><dd style='color:var(--muted)'>" + esc(p.roleDetail) + "</dd>" : "") +
-      "</dl>" + links + "</div>";
+      '<p class="premise">' + esc(p.premise) + "</p>" + caseFacts(p) +
+      ((p.links || []).length ? '<p class="plinks">' + p.links.map(function (l) {
+        return '<a class="go" href="' + esc(l[1]) + '" rel="noopener">' + esc(l[0]) + "</a>";
+      }).join("") + "</p>" : "") + "</div>" +
+      '<div class="cfoot"><nav class="cindex" aria-label="On this page">' +
+      secs.map(function (x, i) {
+        return '<a href="#' + x.id + '"' + (i === 0 ? ' aria-current="true"' : "") + ">" + x.title + "</a>";
+      }).join("") + "</nav>" +
+      // Previous · 3 / 11 · Next — the arrow keys do the same
+      '<p class="cstep"><a href="' + projectUrl(s.prev.id) + '" data-case-prev title="Previous project (← key)">← Previous</a>' +
+      "<span>" + (s.i + 1) + " / " + s.n + "</span>" +
+      '<a href="' + projectUrl(s.next.id) + '" data-case-next title="Next project (→ key)">Next →</a></p></div>';
 
-    var right = hero +
-      (real(p.context) ? sec("Context", "<p>" + esc(p.context) + "</p>") : "") +
-      (steps.length ? sec("Approach", steps.map(function (a) { return "<p>" + esc(a) + "</p>"; }).join("")) : "") +
-      (gal ? sec("Material", gal) : "") +
-      (outs.length ? sec("Outcome", '<ul class="facts">' +
-        outs.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul>") : "") +
-      ((p.credits || []).length ? sec("Credits", '<div class="credits"><dl>' + p.credits.map(function (c) {
-          return "<dt>" + esc(c[0]) + "</dt><dd>" + esc(c[1]) + "</dd>";
-        }).join("") + "</dl></div>") : "");
+    var right = secs.map(function (x, i) {
+      return '<section id="' + x.id + '" class="csec">' + (i ? "<h2>" + x.title + "</h2>" : "") + x.html + "</section>";
+    }).join("") + caseNext(p);
 
-    return nav("work.html") + spread(left, right, "sp-project", "article") + footer();
+    return nav("work.html") + spread(left, right, "sp-project case", "article") + footer();
+  }
+
+  /* Click a picture to see it large, on paper, as it sits on the page. ← → move
+     through the case's pictures; Esc or a click closes. */
+  function wireZoom() {
+    var all = [].slice.call(document.querySelectorAll("img[data-zoom]"));
+    if (!all.length) return;
+    var box = document.createElement("div");
+    box.className = "zoom"; box.hidden = true;
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Picture");
+    box.innerHTML = '<figure><img alt=""><figcaption class="cap"></figcaption></figure>' +
+      '<p class="zbar"><button type="button" class="zp">← Previous</button><span class="zn"></span>' +
+      '<button type="button" class="zx">Next →</button><button type="button" class="zc">Close</button></p>';
+    document.body.appendChild(box);
+    var big = box.querySelector("img"), cap = box.querySelector("figcaption"), num = box.querySelector(".zn");
+    var list = [], at = 0, back = null;
+    function largest(im) {
+      var set = (im.getAttribute("srcset") || "").split(",").map(function (x) { return x.trim().split(" ")[0]; }).filter(Boolean);
+      return set.length ? set[set.length - 1] : im.currentSrc || im.src;
+    }
+    function show(i) {
+      at = (i + list.length) % list.length;
+      var im = list[at], fig = im.closest("figure"), c = fig && fig.querySelector("figcaption");
+      big.src = largest(im); big.alt = im.alt;
+      cap.textContent = c ? c.textContent : "";
+      num.textContent = (at + 1) + " / " + list.length;
+      box.querySelector(".zp").hidden = box.querySelector(".zx").hidden = list.length < 2;
+    }
+    function open(im) {
+      list = all.filter(function (x) { return x.getClientRects().length; });
+      if (list.indexOf(im) < 0) list = [im];
+      back = document.activeElement;
+      show(list.indexOf(im)); box.hidden = false;
+      document.documentElement.classList.add("zoomed");
+      box.querySelector(".zc").focus();
+    }
+    function close() {
+      box.hidden = true; document.documentElement.classList.remove("zoomed");
+      if (back && back.focus) back.focus();
+    }
+    all.forEach(function (im) { im.addEventListener("click", function () { open(im); }); });
+    box.querySelector(".zp").addEventListener("click", function (e) { e.stopPropagation(); show(at - 1); });
+    box.querySelector(".zx").addEventListener("click", function (e) { e.stopPropagation(); show(at + 1); });
+    box.querySelector(".zc").addEventListener("click", close);
+    box.addEventListener("click", function (e) { if (e.target === box || e.target === big.parentNode) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (box.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); show(at - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); show(at + 1); }
+    });
+  }
+
+  function wireCase() {
+    if (!document.querySelector(".case")) return;
+    wireZoom();
+
+    // ← → move between projects, unless a picture is open or someone is typing
+    var nx = document.querySelector("[data-case-next]"), pv = document.querySelector("[data-case-prev]");
+    document.addEventListener("keydown", function (e) {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      if (document.documentElement.classList.contains("zoomed") || document.querySelector("dialog[open]")) return;
+      var t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (e.key === "ArrowRight" && nx) location.href = nx.getAttribute("href");
+      else if (e.key === "ArrowLeft" && pv) location.href = pv.getAttribute("href");
+    });
+
+    // the index follows the reading: the section at the reading line is current
+    var links = [].slice.call(document.querySelectorAll(".cindex a"));
+    if (!links.length || !window.IntersectionObserver) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) {
+          if (a.getAttribute("href") === "#" + e.target.id) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-42% 0px -52% 0px" });
+    [].forEach.call(document.querySelectorAll(".csec"), function (sec) { io.observe(sec); });
   }
 
   /* ---------- video production ---------- */
@@ -973,6 +1097,7 @@
     wireContact();
     wireThesis();
     wireRadio();
+    wireCase();
     // The page is rendered after the browser has already handled the URL hash,
     // so an anchor arriving with the request has nothing to scroll to yet.
     if (location.hash.length > 1) {
