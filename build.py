@@ -259,7 +259,7 @@ def write_pages(data, base):
     info = {p["id"]: p for p in data["projects"]}
     for pg in (x for x in data["pages"] if x["view"] == "project"):
         p, url = info[pg["project"]], "%s/%s" % (base, pg["file"])
-        title = pg["title"] or (p["title"] + " — Mitja Godnic")
+        title = pg["title"] or (p["title"] + " · Mitja Godnic")
         desc = clamp(pg["description"] or p["premise"])
         doc = template
         doc = re.sub(r"<title>.*?</title>", lambda m: "<title>%s</title>" % html.escape(title), doc, count=1)

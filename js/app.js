@@ -158,7 +158,7 @@
         payload.email = email;
         payload.message = message;
         // the subject line, and Reply going straight back to the sender
-        payload.subject = "Portfolio — message from " + name;
+        payload.subject = "Portfolio: message from " + name;
         payload.replyto = email;
 
         var btn = form.querySelector(".csend");
@@ -194,9 +194,9 @@
       showDone("mail");
 
       function openMailClient() {
-        var body = message + "\n\n—\n" + name + "\n" + email;
+        var body = message + "\n\n--\n" + name + "\n" + email;
         window.location.href = "mailto:" + c.email +
-          "?subject=" + encodeURIComponent("Portfolio — message from " + name) +
+          "?subject=" + encodeURIComponent("Portfolio: message from " + name) +
           "&body=" + encodeURIComponent(body);
       }
     });
@@ -264,8 +264,6 @@
   function footer() {
     var c = S.profile.contact;
     return '<footer><div class="shell fgrid">' +
-      '<span style="font-family:var(--font-serif);font-weight:var(--weight-medium);font-size:var(--fs-18)">' +
-      esc(S.profile.name) + "</span>" +
       '<div class="fcol">' +
       '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>" +
       (c.linkedin ? '<a href="' + esc(c.linkedin) + '" rel="noopener">LinkedIn</a>' : "") +
@@ -537,7 +535,7 @@
       return endOf(b) - endOf(a) || (parseInt(b.from, 10) || 0) - (parseInt(a.from, 10) || 0);
     }).slice(0, n).map(function (c) {
       var span = (c.from || "") + (c.to ? "–" + c.to : "");
-      return '<li><span class="yr">' + esc(span || "—") + "</span><div>" +
+      return '<li><span class="yr">' + esc(span || "") + "</span><div>" +
         '<span class="org">' + esc(c.org) + "</span> " +
         '<span class="rl">' + esc(c.role) + "</span></div></li>";
     }).join("");
@@ -577,7 +575,7 @@
       "<span>" + esc(pr.role) + "</span>" +
       "<span>" + esc(pr.contact.note) + "</span>" +
       '<span class="gap">' + esc((H.capabilities || []).map(function (c) { return c.title; }).join(", ")) +
-      " — brand systems, campaigns, film, production</span></div>";
+      ": brand systems, campaigns, film, production</span></div>";
 
     var left = '<header class="hero">' + thesisHTML(pr) +
       '<p class="sp-statement">' + esc(H.statement || "") + "</p>" +
@@ -737,7 +735,7 @@
     // build.py; setting them again here would only make Google and the link
     // previews disagree.
     meta({
-      title: (p.pageTitle || p.title) + " — " + S.profile.name,
+      title: (p.pageTitle || p.title) + " · " + S.profile.name,
       description: p.pageDescription || p.premise || (p.role + ", " + p.client + ", " + p.year + "."),
       url: location.href.split("#")[0].split("?")[0]
     });
@@ -835,7 +833,8 @@
   }
 
   function wireCase() {
-    if (!document.querySelector(".case")) return;
+    // any page with pictures marked to open large gets the viewer
+    if (!document.querySelector(".case")) { if (document.querySelector("img[data-zoom]")) wireZoom(); return; }
     wireZoom();
 
     // ← → move between projects, unless a picture is open or someone is typing
@@ -893,16 +892,176 @@
       "</main>" + footer();
   }
 
+  /* ---------- profile: three directions to choose from ----------
+     Reached only as profile.html?layout=a|b|c — never linked, never indexed.
+     When one is chosen it becomes profile() and these go. Every word comes from
+     data.js; only the arrangement differs. */
+  function pfParts() {
+    var pr = S.profile, c = pr.contact || {};
+    var endOf = function (x) { return parseInt(x.to, 10) || parseInt(x.from, 10) || 0; };
+    // a paragraph's first sentence, and the rest of it
+    var first = function (t) {
+      var m = String(t || "").match(/^(.+?[.!?])\s+([\s\S]+)$/);
+      return m ? [m[1], m[2]] : [String(t || ""), ""];
+    };
+    var row = function (yr, head, sub, note) {
+      return '<li><span class="yr">' + esc(yr || "") + "</span><div>" +
+        '<div class="org">' + esc(head) + "</div>" +
+        (sub ? '<div class="rl">' + esc(sub) + "</div>" : "") +
+        (note ? '<div class="nt">' + esc(note) + "</div>" : "") + "</div></li>";
+    };
+    var career = S.career.slice().sort(function (a, b) {
+      return endOf(b) - endOf(a) || (parseInt(b.from, 10) || 0) - (parseInt(a.from, 10) || 0);
+    });
+    var photos = (((pr.photographs || {}).posts) || []).map(function (x) { return typeof x === "string" ? { src: x, alt: "" } : x; });
+    var langs = (pr.languages || []).map(function (l) {
+      return esc(l.name) + (l.level ? " (" + esc(l.level.toLowerCase()) + ")" : "");
+    }).join(", ");
+    var links = '<p class="pf-links">' +
+      (pr.cv ? '<a class="go" href="' + esc(pr.cv) + '" download>Download CV (PDF)</a>' : "") +
+      '<a class="go" href="#contact">Get in touch</a>' +
+      (c.linkedin ? '<a class="go" href="' + esc(c.linkedin) + '" rel="noopener">LinkedIn</a>' : "") + "</p>";
+    var cv = function () {
+      return '<div class="pf-cv"><div class="pf-cv-main"><h3>Career</h3><ul class="tl">' +
+        career.map(function (x) {
+          return row((x.from || "") + (x.to ? "–" + x.to : ""), x.org, x.role + (x.place ? " · " + x.place : ""), x.note);
+        }).join("") + "</ul></div>" +
+        '<div class="pf-cv-side"><h3>Education</h3><ul class="tl">' +
+        (S.education || []).map(function (e) { return row(e.year, e.award, e.org, e.note); }).join("") + "</ul>" +
+        ((S.recognition || []).length ? "<h3>Awards</h3><ul class=\"tl\">" +
+          S.recognition.map(function (r) { return row(r.year, r.what, r.forWhat); }).join("") + "</ul>" : "") +
+        (langs ? "<h3>Languages</h3><p>" + langs + "</p>" : "") +
+        "<h3>Contact</h3>" + links + "</div></div>";
+    };
+    var fig = function (src, alt, sizes, cls, caption) {
+      if (!src) return "";
+      return '<figure class="pf-fig ' + (cls || "") + '"><img ' + imgSrc(src, sizes) + ' alt="' + esc(alt || "") +
+        '" loading="lazy" data-zoom>' + (caption ? '<figcaption class="cap">' + esc(caption) + "</figcaption>" : "") + "</figure>";
+    };
+    var paras = function (list) { return (list || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join(""); };
+    return { pr: pr, c: c, m: pr.method || {}, first: first, photos: photos, langs: langs, links: links, cv: cv, fig: fig, paras: paras };
+  }
+
+  /* A · Catalogue — an artist's monograph: the name set as a title, a statement
+     beside the portrait, the text as an essay, the photographs as plates, and
+     the CV at the back in columns. */
+  function profileA() {
+    var P = pfParts(), pr = P.pr, m = P.m;
+    return '<main id="main" class="pf pa">' +
+      '<header class="shell pa-open"><h1 class="pa-name">' + esc(pr.name) + "</h1>" +
+      '<p class="pa-role">' + [pr.role, pr.based, P.c.note].filter(Boolean).map(esc).join(" · ") + "</p></header>" +
+      '<section class="shell pa-lead">' +
+      P.fig(pr.portrait, "Portrait of " + pr.name, "(max-width: 900px) 100vw, 45vw", "pa-portrait") +
+      '<div class="pa-statement"><p class="pa-pos">' + esc(pr.positioning) + "</p>" +
+      (pr.now ? '<p class="pa-now">' + esc(pr.now) + "</p>" : "") + P.links + "</div></section>" +
+      '<section class="shell pa-essay"><h2 class="pf-h">About</h2><div class="pa-text">' +
+      P.paras(pr.intro) + P.paras(pr.origin) + "</div></section>" +
+      '<section class="shell pa-platewrap"><h2 class="pf-h">' + esc((pr.photographs || {}).title || "Photographs") + "</h2>" +
+      '<div class="pa-plates">' + P.photos.map(function (x, i) {
+        return P.fig(x.src, x.alt, "(max-width: 760px) 100vw, 55vw", "pa-p" + (i % 6 + 1), x.alt);
+      }).join("") + "</div></section>" +
+      '<section class="shell pa-notes"><div><h2 class="pf-h">How I work</h2>' +
+      (m.fast ? "<p><strong>Fast at.</strong> " + esc(m.fast) + "</p>" : "") +
+      (m.slow ? "<p><strong>No patience for.</strong> " + esc(m.slow) + (m.wants ? " What I want instead: " + esc(m.wants).toLowerCase() : "") + "</p>" : "") +
+      (m.best ? "<p><strong>The best part.</strong> " + esc(m.best) + "</p>" : "") +
+      (pr.leading ? "<p><strong>Leading.</strong> " + esc(pr.leading) + "</p>" : "") + "</div>" +
+      '<div><h2 class="pf-h">Outside work</h2><ul class="pa-list">' +
+      (pr.taste || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div></section>" +
+      '<section class="shell pa-cvwrap"><h2 class="pa-big">CV</h2>' + P.cv() + "</section></main>";
+  }
+
+  /* B · Studio wall — the photographs and the words pinned up together, a
+     picture and a thought to each row, never in the same place twice. The CV
+     sits under the wall. */
+  function profileB() {
+    var P = pfParts(), pr = P.pr, m = P.m, it = [];
+    var pic = function (x, alt) { if (x) it.push(P.fig(x.src || x, alt || x.alt, "(max-width: 760px) 100vw, 45vw", "pb-it pb-img")); };
+    var txt = function (label, html, big) {
+      it.push('<div class="pb-it pb-txt' + (big ? " pb-big" : "") + '">' +
+        (label ? '<p class="pf-h">' + esc(label) + "</p>" : "") + html + "</div>");
+    };
+    var o = pr.origin || [], ph = P.photos;
+    pic(pr.portrait, "Portrait of " + pr.name);
+    txt("", "<p>" + esc(o[2]) + "</p>", true);
+    pic(ph[0]); txt("Background", "<p>" + esc((pr.intro || [])[0]) + "</p>");
+    pic(ph[1]); txt("Fast at", "<p>" + esc(m.fast) + "</p>");
+    pic(ph[2]); txt("Where I'm from", "<p>" + esc(o[0]) + "</p>");
+    pic(ph[3]); txt("No patience for", "<p>" + esc(m.slow) + (m.wants ? " What I want instead: " + esc(m.wants).toLowerCase() : "") + "</p>");
+    pic(ph[4]); txt("Looking at", '<ul class="pb-list">' + (pr.taste || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>");
+    pic(ph[5]); txt("", "<p>" + esc(o[1]) + "</p>");
+    pic(ph[6]); txt("The best part", "<p>" + esc(m.best) + "</p>", true);
+    pic(ph[7]); txt("How I work", "<p>" + esc((pr.intro || [])[1]) + "</p>");
+    pic(ph[8]); txt("Leading", "<p>" + esc(pr.leading) + "</p>");
+    return '<main id="main" class="pf pb">' +
+      '<header class="shell pb-head"><div><p class="pf-h">' + esc(pr.role) + '</p><h1 class="pb-name">' + esc(pr.name) + "</h1></div>" +
+      '<div class="pb-intro"><p class="pb-pos">' + esc(pr.positioning) + "</p>" +
+      (pr.now ? '<p class="pb-now">' + esc(pr.now) + "</p>" : "") + P.links + "</div></header>" +
+      '<section class="shell pb-wall">' + it.join("") + "</section>" +
+      '<section class="shell pb-cvwrap"><h2 class="pb-cvh">Curriculum</h2>' + P.cv() + "</section></main>";
+  }
+
+  /* C · Posters — the page as a run of typographic posters, one idea to a
+     screen: a sentence set huge, the rest of the thought small beside it, a
+     photograph placed against it. Then the photographs together, then the CV. */
+  function profileC() {
+    var P = pfParts(), pr = P.pr, m = P.m, ph = P.photos, f = P.first, intro = pr.intro || [], o = pr.origin || [];
+    var poster = function (cls, big, small, pic, label) {
+      return '<section class="pc-poster ' + cls + '"><div class="shell pc-in">' +
+        (label ? '<p class="pf-h pc-label">' + esc(label) + "</p>" : "") +
+        '<p class="pc-big">' + esc(big) + "</p>" +
+        (small ? '<div class="pc-small">' + small + "</div>" : "") +
+        (pic ? P.fig(pic.src, pic.alt, "(max-width: 760px) 100vw, 34vw", "pc-pic") : "") + "</div></section>";
+    };
+    var lines = function (label, items) {
+      return '<section class="pc-poster pc-lines"><div class="shell pc-in"><p class="pf-h pc-label">' + esc(label) + "</p>" +
+        '<ul class="pc-list">' + items.map(function (t) {
+          var s = f(t); return '<li><span class="pc-l">' + esc(s[0]) + "</span>" + (s[1] ? '<span class="pc-r">' + esc(s[1]) + "</span>" : "") + "</li>";
+        }).join("") + "</ul></div></section>";
+    };
+    var i0 = f(intro[0]), i1 = f(intro[1]), o0 = f(o[0]), o2 = f(o[2]);
+    return '<main id="main" class="pf pc">' +
+      '<section class="pc-poster pc-title"><div class="shell pc-in"><h1 class="pc-name">' + esc(pr.name) + "</h1>" +
+      '<div class="pc-meta"><p class="pc-role">' + esc(pr.role) + "</p>" +
+      '<p class="pc-pos">' + esc(pr.positioning) + "</p>" + P.links + "</div>" +
+      P.fig(pr.portrait, "Portrait of " + pr.name, "(max-width: 760px) 100vw, 26vw", "pc-portrait") + "</div></section>" +
+      poster("pc-a", i0[0], "<p>" + esc(i0[1]) + "</p>", ph[1]) +
+      poster("pc-b", i1[0], "<p>" + esc(i1[1]) + "</p>", ph[4]) +
+      poster("pc-c", o0[0], "<p>" + esc(o0[1]) + "</p><p>" + esc(o[1]) + "</p>", ph[7], "Where I'm from") +
+      poster("pc-d", o2[0], "<p>" + esc(o2[1]) + "</p>", ph[0]) +
+      lines("How I work", [
+        "Fast at " + String(m.fast || "").charAt(0).toLowerCase() + String(m.fast || "").slice(1),
+        m.slow + (m.wants ? " What I want instead: " + m.wants.toLowerCase() : ""),
+        m.best, pr.leading].filter(Boolean)) +
+      lines("Outside work", pr.taste || []) +
+      '<section class="pc-poster pc-photos"><div class="shell"><p class="pf-h pc-label">' + esc((pr.photographs || {}).title || "Photographs") + "</p>" +
+      '<div class="pc-grid">' + ph.map(function (x) { return P.fig(x.src, x.alt, "(max-width: 760px) 100vw, 33vw", "pc-ph"); }).join("") + "</div></div></section>" +
+      '<section class="shell pc-cvwrap"><p class="pf-h pc-label">Curriculum</p>' + P.cv() + "</section></main>";
+  }
+
+  // the switch between the directions, bottom right, above the footer
+  function profileOption(lay) {
+    meta({ title: "Profile · " + S.profile.name, robots: "noindex, nofollow" });
+    var opts = [["a", "A · Catalogue"], ["b", "B · Studio wall"], ["c", "C · Posters"], ["", "Current"]];
+    var body = { a: profileA, b: profileB, c: profileC }[lay]();
+    return nav("profile.html") + body +
+      '<nav class="pf-switch" aria-label="Profile options"><span>Profile options</span>' +
+      opts.map(function (o) {
+        return '<a href="profile.html' + (o[0] ? "?layout=" + o[0] : "") + '"' + (o[0] === lay ? ' aria-current="page"' : "") + ">" + o[1] + "</a>";
+      }).join("") + "</nav>" + footer();
+  }
+
   /* ---------- profile ----------
      The same frame as a project. The left card is what a recruiter came for:
      who, what, where, which languages, the CV and the ways to get in touch,
      with an index of the page at its foot. The right half runs the record
      first — career, education, awards — and the person after it. */
   function profile() {
+    var lay = q("layout");
+    if (lay === "a" || lay === "b" || lay === "c") return profileOption(lay);
     var pr = S.profile, c = pr.contact || {};
     var endOf = function (x) { return parseInt(x.to, 10) || parseInt(x.from, 10) || 0; };
     var row = function (yr, head, sub, note) {
-      return '<li><span class="yr">' + esc(yr || "—") + "</span><div>" +
+      return '<li><span class="yr">' + esc(yr || "") + "</span><div>" +
         '<div class="org">' + esc(head) + "</div>" +
         (sub ? '<div class="rl">' + esc(sub) + "</div>" : "") +
         (note ? '<div class="nt">' + esc(note) + "</div>" : "") + "</div></li>";
@@ -976,7 +1135,7 @@
       'The portfolio is at <a href="index.html">' + esc(location.host || "the home page") + "</a>.</p>" +
       "</header></main>" + footer();
     meta({
-      title: S.profile.name + " — " + L.label,
+      title: S.profile.name + " · " + L.label,
       description: L.intro ? clamp(L.intro, 155) : null,
       url: location.href.split("#")[0],
       robots: "noindex, nofollow"      // a lens is sent to one employer, never published

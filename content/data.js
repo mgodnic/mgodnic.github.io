@@ -44,12 +44,12 @@ window.SITE = {
        subject can meet every ending: 10 x 11 = 110 readings of the same claim.
        Add a word to either list and it joins the rotation. Remove the
        thesisLive block entirely and the line simply stops moving. */
-    thesis: "I can tell what a thing wants to be — and how to get it made.",
+    thesis: "I can tell what a thing wants to be, and how to get it made.",
     thesisLive: {
       opening: "I can tell what ",
       subjects: ["a concept", "a vision", "an idea", "a design", "a project",
                  "a creation", "the work", "a brief", "a piece", "a story"],
-      middle: " wants to be — and how to ",
+      middle: " wants to be, and how to ",
       endings: ["get it right", "bring it to life", "craft it", "elevate it",
                 "execute it", "deliver it", "get it built", "realize it",
                 "make it real", "land it"],
@@ -76,31 +76,31 @@ window.SITE = {
     based: "Ljubljana",
     now: "Closing eight years as partner at Top Stories. Looking for the next thing, in design, art, architecture and fashion.",
     /* The first lines of the profile page: what I do, for whom, and how. */
-    positioning: "I take an idea from concept to the finished thing — campaigns, live events, film and brand systems — and run the production that gets it made. Eight years as partner of a Ljubljana studio, for SAP, Novartis, Triglav, ministries and national cultural institutions.",
+    positioning: "I take an idea from concept to the finished thing (campaigns, live events, film and brand systems) and run the production that gets it made. Eight years as partner of a Ljubljana studio, for SAP, Novartis, Triglav, ministries and national cultural institutions.",
     /* A CV to download from the profile page. Delete the line to hide the link. */
     cv: "assets/Mitja-Godnic-CV.pdf",
     intro: [
-      "Trained as a journalist. Ten years reporting on music, architecture, fashion and design before moving to the other side of it — first at the Italian Trade Agency in Ljubljana, then Expo Milano, then the EU Intellectual Property Office in Alicante, where the DesignEuropa Awards ran through my hands for a full annual cycle.",
-      "I carry work the whole way: idea, art concept, execution, production, post, distribution. Knowing every step is what lets me hold a whole project in my head at once — and say early, with reasons, what it should become."
+      "Trained as a journalist. Ten years reporting on music, architecture, fashion and design before moving to the other side of it: first at the Italian Trade Agency in Ljubljana, then Expo Milano, then the EU Intellectual Property Office in Alicante, where the DesignEuropa Awards ran through my hands for a full annual cycle.",
+      "I carry work the whole way: idea, art concept, execution, production, post, distribution. Knowing every step is what lets me hold a whole project in my head at once, and say early, with reasons, what it should become."
     ],
     origin: [
-      "I'm from a small town near Trieste, on the Karst — vineyards and olive trees, rocky ground, sea views, Mediterranean summers. I feel more Italian than Slovenian. Italian culture was strong in my family and in the region, and I grew up on Italian television, books, music and film. Rome and Milan only made it stronger. If pressed, I'd call myself Friulano before either.",
-      "I played guitar, and I'm learning piano. I used to DJ and record house music sets. I built and repaired computers, which is how I earned my first money. I was a curious child who couldn't choose, so I studied journalism — the one subject that let me be curious about several things at once. My second option was architecture.",
+      "I'm from a small town near Trieste, on the Karst: vineyards and olive trees, rocky ground, sea views, Mediterranean summers. I feel more Italian than Slovenian. Italian culture was strong in my family and in the region, and I grew up on Italian television, books, music and film. Rome and Milan only made it stronger. If pressed, I'd call myself Friulano before either.",
+      "I played guitar, and I'm learning piano. I used to DJ and record house music sets. I built and repaired computers, which is how I earned my first money. I was a curious child who couldn't choose, so I studied journalism, the one subject that let me be curious about several things at once. My second option was architecture.",
       "I know a little about everything and not much in depth. What I have instead is resourcefulness, the whole picture, and the ability to see the finished thing before anyone else does."
     ],
     method: {
-      fast: "Execution. I find the route to a result quickly and turn things around fast — especially anything I can carry end to end myself, and anything involving digital tools. I can cut an image or a video before most people have opened the brief.",
+      fast: "Execution. I find the route to a result quickly and turn things around fast, especially anything I can carry end to end myself, and anything involving digital tools. I can cut an image or a video before most people have opened the brief.",
       slow: "Long meetings that produce nothing. Surface-level ideas with no research behind them.",
       wants: "Concrete ideas, deep thinking, real references.",
       best: "The moment the pieces fall into place, the concept picks up momentum, and everyone knows exactly what to make."
     },
-    leading: "Led a team of up to ten. Never wanted it bigger — the studio stayed boutique and worked almost entirely on referral. Camera crews, video editors, motion designers and graphic designers reported to me directly, alongside freelance crews.",
+    leading: "Led a team of up to ten. Never wanted it bigger. The studio stayed boutique and worked almost entirely on referral. Camera crews, video editors, motion designers and graphic designers reported to me directly, alongside freelance crews.",
     taste: [
       "Cinema. European festival cinema most weeks. My favourite film is Blow-Up, by Michelangelo Antonioni.",
       "No genre loyalty in music. Open to all good tunes. Most of what I find comes through NTS.",
       "Architecture and design books, read properly. Fiction rarely. Favourite architect Mies van der Rohe.",
       "Long walks, which is where the ideas actually arrive.",
-      "Solo travel — USA, Japan, Peru, and many more to come.",
+      "Solo travel: USA, Japan, Peru, and many more to come.",
       "Running, gym, and tennis. Every week."
     ],
     languages: [
@@ -161,9 +161,9 @@ window.SITE = {
     /* What the home page shows above the work. Keep it short — this is the
        thirty-second version for someone deciding whether to keep reading. */
     home: {
-      statement: "Eight years as partner at a design, communication and production studio in Ljubljana, working for the Ministry of Culture, national museums and institutions, and corporations across the region. Before that, ten years as a journalist covering music, architecture, fashion and design, and four years inside European institutions — the Italian Trade Agency, the Slovenian Pavilion at Expo Milano, and the EU Intellectual Property Office in Alicante.",
+      statement: "Eight years as partner at a design, communication and production studio in Ljubljana, working for the Ministry of Culture, national museums and institutions, and corporations across the region. Before that, ten years as a journalist covering music, architecture, fashion and design, and four years inside European institutions: the Italian Trade Agency, the Slovenian Pavilion at Expo Milano, and the EU Intellectual Property Office in Alicante.",
       capabilities: [
-        { title: "Direction", text: "Concept, art direction and brand architecture — naming, identity systems, campaign ideas that hold across print, screen, film and space." },
+        { title: "Direction", text: "Concept, art direction and brand architecture: naming, identity systems, campaign ideas that hold across print, screen, film and space." },
         { title: "Production", text: "The whole chain: script, storyboard, shoot, post, rollout. Crews, budgets and schedules on simultaneous projects, delivered on fixed public-sector budgets." },
         { title: "Leadership", text: "Led a team of up to ten and hired into it. Built the approval pipelines that got work past boards and ministries without grinding it flat." }
       ],
@@ -175,13 +175,13 @@ window.SITE = {
          project: the work page the line links to. Delete the list to hide it. */
       results: [
         { figure: "78.8%", project: "triglav",
-          text: "Average viewership of a monthly internal film series for Triglav, a leading insurance group — against about 20% for standard internal communication. Silver at the Slovenian Advertising Festival." },
+          text: "Average viewership of a monthly internal film series for Triglav, a leading insurance group, against about 20% for standard internal communication. Silver at the Slovenian Advertising Festival." },
         { figure: "700+", project: "nacionalni-dan-stripa",
           text: "Attendees at the live events of Slovenia's first National Comics Day, with 60+ media placements and nearly two million outdoor impressions." },
         { figure: "450", project: "sap",
-          text: "People at SAP's latest Customer Success Kick-off, in Zagreb — one of three events a year built for SAP Central and Eastern Europe, four years running." },
+          text: "People at SAP's latest Customer Success Kick-off, in Zagreb, one of three events a year built for SAP Central and Eastern Europe, four years running." },
         { figure: "130", project: null,
-          text: "Organisations in all, give or take — across culture, government, pharma, finance, retail and technology." }
+          text: "Organisations in all, give or take, across culture, government, pharma, finance, retail and technology." }
       ],
 
       /* The clients on the home page, grouped by industry, so a name nobody
@@ -207,7 +207,7 @@ window.SITE = {
      until a visitor presses Play. */
   video: {
     title: "Video Production",
-    intro: "Films made at Top Stories, where I ran production. Documentary, brand and public-information work for ministries, institutions and companies — most of it in Slovenian, some of it half an hour long.",
+    intro: "Films made at Top Stories, where I ran production. Documentary, brand and public-information work for ministries, institutions and companies, most of it in Slovenian, some of it half an hour long.",
     films: [
       {
         id: "tt47xL-TKFg", provider: "youtube", visible: true, language: "In Slovenian",
@@ -230,12 +230,12 @@ window.SITE = {
         titleOriginal: "Dolgotrajna oskrba",
         client: "Ministry of Solidarity-Based Future",
         year: "2024", duration: "4 min",
-        description: "The Long-Term Care Act explained around the person it is written for — what it protects, and its aim of building care into the community rather than into institutions."
+        description: "The Long-Term Care Act explained around the person it is written for: what it protects, and its aim of building care into the community rather than into institutions."
       },
       {
         id: "coTs6jVElAc", provider: "youtube", visible: true, language: "In Slovenian",
         title: "Stories of bohemian Ljubljana: Plečnik",
-        titleOriginal: "Zgodbe bohemske Ljubljane — Zgodba o Plečniku",
+        titleOriginal: "Zgodbe bohemske Ljubljane: Zgodba o Plečniku",
         client: "Hotel Mrak", year: "2024", duration: "8 min",
         description: "One of a series positioning a hotel in the centre of Ljubljana for guests who come for the culture. The building is where the playwright Ivan Mrak grew up; this episode is about Jože Plečnik, the architect who shaped much of Ljubljana."
       },
@@ -251,7 +251,7 @@ window.SITE = {
         titleOriginal: "Slovenija je dežela športnikov",
         client: "Government Communication Office",
         year: "2022", duration: "2 min",
-        description: "Slovenia is known abroad for what its athletes win. The film argues it is known just as much for staging the events they win at — and that the teams people follow are part of how the country reads itself."
+        description: "Slovenia is known abroad for what its athletes win. The film argues it is known just as much for staging the events they win at, and that the teams people follow are part of how the country reads itself."
       },
       {
         id: "umfT8fs0_98", provider: "youtube", visible: true, language: "In Slovenian",
@@ -259,52 +259,52 @@ window.SITE = {
         titleOriginal: "Luč, ki prižiga nov dan",
         client: "Faculty of Arts, University of Ljubljana",
         year: "2021", duration: "5 min",
-        description: "The faculty introduced through its alumni — their stories, and the music they brought with them."
+        description: "The faculty introduced through its alumni: their stories, and the music they brought with them."
       },
       {
         id: "oXiTjRftA-I", provider: "youtube", visible: true,
-        title: "Cyber Security — trailer",
+        title: "Cyber Security, trailer",
         client: "NIL", year: "2021", duration: "3 min",
-        description: "A short documentary series on cyber security and the problems it presents, carried by the specialists of NIL, a Slovenian IT and cyber-security company — their knowledge as the argument, working for recruitment and for business at the same time. This is the trailer for the series."
+        description: "A short documentary series on cyber security and the problems it presents, carried by the specialists of NIL, a Slovenian IT and cyber-security company, with their knowledge as the argument, working for recruitment and for business at the same time. This is the trailer for the series."
       }
     ]
   },
 
   career: [
     { from: "2018", to: "2026", org: "Top Stories", place: "Ljubljana",
-      role: "Co-founder, Partner — Executive Producer & Creative Direction", strand: "studio",
+      role: "Co-founder and Partner, Executive Producer & Creative Direction", strand: "studio",
       note: "Founded with two colleagues from journalism, out of a demand nobody was serving: video made with a reporter's method rather than an advertiser's. Grew from production into an editorial desk for business content, relationships and process. Clients across culture, government, pharma, finance, retail, energy and EU institutions." },
     { from: "2021", to: "2022", org: "Zemanta (Outbrain)", place: "Remote",
       role: "Product Marketing Specialist", strand: "employment",
       note: "Release communications and go-to-market alignment for a programmatic advertising platform." },
     { from: "2016", to: "2018", org: "EU Intellectual Property Office", place: "Alicante",
-      role: "Communications — DesignEuropa Awards", strand: "employment",
-      note: "The DesignEuropa Awards are the European Union's prizes for product and industrial design, judged across the whole EU and awarded to holders of registered Community designs. I worked a full annual cycle — launch, call for entries, selection, shortlisting, and the two-day ceremony itself. It is where I learned what design looks like at institutional scale, and I still cover the awards as a journalist." },
+      role: "Communications, DesignEuropa Awards", strand: "employment",
+      note: "The DesignEuropa Awards are the European Union's prizes for product and industrial design, judged across the whole EU and awarded to holders of registered Community designs. I worked a full annual cycle: launch, call for entries, selection, shortlisting, and the two-day ceremony itself. It is where I learned what design looks like at institutional scale, and I still cover the awards as a journalist." },
     { from: "2015", to: "2016", org: "Faculty of Computer & Information Science, University of Ljubljana", place: "Ljubljana",
       role: "Communications", strand: "employment",
-      note: "The first time I owned all of it alone — internal and external communication, media relations, events, and the launch and delivery of the faculty's campaigns." },
+      note: "The first time I owned all of it alone: internal and external communication, media relations, events, and the launch and delivery of the faculty's campaigns." },
     { from: "2015", to: "", org: "Expo Milano 2015", place: "Milan",
-      role: "Press Office — Slovenian Pavilion", strand: "employment", note: "" },
+      role: "Press Office, Slovenian Pavilion", strand: "employment", note: "" },
     { from: "2014", to: "", org: "Italian Trade Agency / Embassy of Italy in Slovenia", place: "Ljubljana",
       role: "PR & Events", strand: "employment",
       note: "Italian Fashion Week and Italian Cuisine Week in Slovenia." },
     { from: "2018", to: "", org: "RTV Slovenia", place: "Ljubljana",
-      role: "Journalist & News Reporter — contract", strand: "employment",
+      role: "Journalist & News Reporter (contract)", strand: "employment",
       note: "Daily television news for the national broadcaster." },
     { from: "2011", to: "2016", org: "Siol.net and Slovenian magazines", place: "Ljubljana",
-      role: "Journalist — music, architecture, fashion, design", strand: "employment",
+      role: "Journalist: music, architecture, fashion, design", strand: "employment",
       note: "Siol.net is one of Slovenia's most-read news portals. Interviews, profiles and opinion. Began during my journalism degree and continued alongside everything else." }
   ],
 
   education: [
-    { year: "2019", org: "University of Ljubljana", award: "MA — Visual Communication & Film",
+    { year: "2019", org: "University of Ljubljana", award: "MA in Visual Communication & Film",
       note: "Two years of the degree taken on exchange at La Sapienza, Rome, studying visual communication and Italian cinema." },
-    { year: "2014", org: "University of Ljubljana", award: "BA — Journalism" }
+    { year: "2014", org: "University of Ljubljana", award: "BA in Journalism" }
   ],
 
   recognition: [
-    { year: "2025", what: "Silver — Slovenian Advertising Festival", forWhat: "Triglav Insurance, internal communication formats" },
-    { year: "2025", what: "Finalist — Marketing Excellence", forWhat: "Triglav Insurance" }
+    { year: "2025", what: "Silver, Slovenian Advertising Festival", forWhat: "Triglav Insurance, internal communication formats" },
+    { year: "2025", what: "Finalist, Marketing Excellence", forWhat: "Triglav Insurance" }
   ],
 
   /* ------------------------------------------------------------------ */
@@ -333,7 +333,7 @@ window.SITE = {
       strand: "studio", evidence: "strong", visible: true, home: true,
       disciplines: ["art direction", "production", "film"],
       sectors: ["government", "culture"],
-      premise: "Three films for the state body people come to when they have been discriminated against — one for each ground, made so the person arrives before the category.",
+      premise: "Three films for the state body people come to when they have been discriminated against: one for each ground, made so the person arrives before the category.",
       role: "Head of Production & Art Director",
       roleDetail: "Ran production and set the visual approach across the series: casting, studio, lighting, and the decision to hold a single figure in frame.",
       credits: [
@@ -343,7 +343,7 @@ window.SITE = {
       context: "The Advocate of the Principle of Equality is Slovenia's independent body for discrimination complaints. Campaigns on this subject usually illustrate the category rather than the person, which is the same mistake the discrimination makes.",
       approach: [
         "Three films, one for each ground: pregnancy, disability, ethnic origin.",
-        "Each holds a single person in a plain studio. No set, no props, nothing to read except them — so the viewer meets the person first and the protected characteristic second.",
+        "Each holds a single person in a plain studio. No set, no props, nothing to read except them, so the viewer meets the person first and the protected characteristic second.",
         "The films are titled plainly. The work of the campaign is done by who you are looking at, not by what the voiceover claims."
       ],
       outcome: [
@@ -353,11 +353,11 @@ window.SITE = {
       /* Vimeo hides its poster frames behind hashed URLs, so these three are
          saved locally. Without a poster the films would sit as black boxes. */
       videos: [
-        { provider: "vimeo", id: "907477362", title: "Discrimination — Pregnancy",
+        { provider: "vimeo", id: "907477362", title: "Discrimination: Pregnancy",
           poster: "assets/zagovornik/pregnancy.jpg" },
-        { provider: "vimeo", id: "907476423", title: "Discrimination — Disability",
+        { provider: "vimeo", id: "907476423", title: "Discrimination: Disability",
           poster: "assets/zagovornik/disability.jpg" },
-        { provider: "vimeo", id: "907477880", title: "Discrimination — Ethnic origin",
+        { provider: "vimeo", id: "907477880", title: "Discrimination: Ethnic origin",
           poster: "assets/zagovornik/ethnic-origin.jpg" }
       ],
       /* The frame is a still from the third film, so it earns nothing on the
@@ -383,24 +383,24 @@ window.SITE = {
       strand: "studio", evidence: "strong", visible: true, home: false,
       disciplines: ["production", "art direction", "film", "editorial"],
       sectors: ["technology"],
-      premise: "Three annual events for a market unit of one of the world's largest software companies — each year built on a single idea, then made to work across film, stage, print and an app in six hundred hands.",
+      premise: "Three annual events for a market unit of one of the world's largest software companies, each year built on a single idea, then made to work across film, stage, print and an app in six hundred hands.",
       role: "Head of Production & Art Direction",
       roleDetail: "Led production and art direction across all three annual events, every year: concept development with the client, animated titles, awards films, event reportage, and the technical team on site.",
       credits: [
         ["Produced by", "Top Stories"]
       ],
-      context: "SAP is among the twenty-five most successful companies in the world by Forbes's count, and is large enough to be split into market units. SAP Central and Eastern Europe is one of them, run in part from Ljubljana — and since a 2022 reorganisation it reaches into Western and Central Asia too. The relationship began small: when Top Stories could still count its staff on one hand, SAP asked whether the market unit's annual reports could stop being annual reports and become short films instead. It grew from there into three events a year.",
+      context: "SAP is among the twenty-five most successful companies in the world by Forbes's count, and is large enough to be split into market units. SAP Central and Eastern Europe is one of them, run in part from Ljubljana, and since a 2022 reorganisation it reaches into Western and Central Asia too. The relationship began small: when Top Stories could still count its staff on one hand, SAP asked whether the market unit's annual reports could stop being annual reports and become short films instead. It grew from there into three events a year.",
       approach: [
-        "Customer Success Kick-off — the internal one. Several days, held each year in a different Central or Eastern European capital, where the unit reports its results, awards its best people and sets out the strategy for the year ahead. We help build the governing concept. The most recent ran on Einstein's relativity: a month before, staff were invited on a three-day mission, expeditions to points in space and time to gather intelligence they would need for what was coming. The concept then had to hold across animated titles that opened each section, print, static graphics and the host's script.",
-        "A large part of the work every year is writing. The client runs the event through Eventee, an app that is the main channel to everyone in the room — push notifications for sessions, transport, meals and every change of plan. It runs both ways, so we write to draw people onto the social wall and keep quizzes running through the talks, with results appearing live on stage for the host to react to. We also write the host's linking script and every film script, including the nominee and winner announcements.",
-        "Partner Kick-off — the external one, a month or two later, for the partners who sell SAP software with their own tools built on top and account for a substantial share of its revenue. The content is close enough to the internal event that each year's concept can be worked again rather than started again. In Bratislava in 2023 we reworked the idea that had run internally on the unit's cultural range, which mattered that year: it made the newly joined Asian countries part of the room rather than guests in it. Alongside the titles, awards animations and app copy, we ran the technical team on site, and cut a reportage film afterwards that the client's team and the attendees posted to their own LinkedIn.",
-        "Quality Awards — the customer one, for the companies that implemented SAP fastest, most efficiently or most inventively. We first made it during Covid, when it could not be held. Rather than move it online as a virtual or hybrid event, we turned it into two series of films on LinkedIn: the first revealing the nominees in each category, the second telling the winning project in full. Client, partners and customers all shared them."
+        "Customer Success Kick-off: the internal one. Several days, held each year in a different Central or Eastern European capital, where the unit reports its results, awards its best people and sets out the strategy for the year ahead. We help build the governing concept. The most recent ran on Einstein's relativity: a month before, staff were invited on a three-day mission, expeditions to points in space and time to gather intelligence they would need for what was coming. The concept then had to hold across animated titles that opened each section, print, static graphics and the host's script.",
+        "A large part of the work every year is writing. The client runs the event through Eventee, an app that is the main channel to everyone in the room: push notifications for sessions, transport, meals and every change of plan. It runs both ways, so we write to draw people onto the social wall and keep quizzes running through the talks, with results appearing live on stage for the host to react to. We also write the host's linking script and every film script, including the nominee and winner announcements.",
+        "Partner Kick-off: the external one, a month or two later, for the partners who sell SAP software with their own tools built on top and account for a substantial share of its revenue. The content is close enough to the internal event that each year's concept can be worked again rather than started again. In Bratislava in 2023 we reworked the idea that had run internally on the unit's cultural range, which mattered that year: it made the newly joined Asian countries part of the room rather than guests in it. Alongside the titles, awards animations and app copy, we ran the technical team on site, and cut a reportage film afterwards that the client's team and the attendees posted to their own LinkedIn.",
+        "Quality Awards: the customer one, for the companies that implemented SAP fastest, most efficiently or most inventively. We first made it during Covid, when it could not be held. Rather than move it online as a virtual or hybrid event, we turned it into two series of films on LinkedIn: the first revealing the nominees in each category, the second telling the winning project in full. Client, partners and customers all shared them."
       ],
       outcome: [
         "Four consecutive Customer Success Kick-offs",
         "Events staged in five capitals: Vienna, Budapest, Bratislava, Zagreb and Belgrade",
         "Around 450 people at the most recent, in Zagreb",
-        "The Quality Awards reached beyond the room for the first time — client, partners and customers all posting the films",
+        "The Quality Awards reached beyond the room for the first time, with client, partners and customers all posting the films",
         "The client kept the LinkedIn format after the pandemic ended, and reuses the films for internal best practice and for selling"
       ],
       videos: [
@@ -414,7 +414,7 @@ window.SITE = {
         { src: "assets/sap/award-animation-2024.jpg", caption: "Award animation for the LED wall, Customer Success Kick-off 2024" },
         { src: "assets/sap/eventee-app.jpg", caption: "Posts in the event app, before and during the kick-off" },
         { src: "assets/sap/quality-awards-2021.jpg", caption: "Quality Awards on LinkedIn, the 2021 look" },
-        { src: "assets/sap/quality-awards-2024.jpg", caption: "Quality Awards, the 2024 look — a new one every year" }
+        { src: "assets/sap/quality-awards-2024.jpg", caption: "Quality Awards, the 2024 look (a new one every year)" }
       ],
     },
 
@@ -433,7 +433,7 @@ window.SITE = {
       disciplines: ["art direction", "campaign", "identity", "production"],
       sectors: ["culture", "government"],
       premise: "Slovenia's first National Comics Day, built on an empty panel and the invitation to fill it.",
-      role: "Executive Producer & Project Lead — art direction",
+      role: "Executive Producer & Project Lead, art direction",
       roleDetail: "Led the project and directed content production: concept direction with the strategy lead, art direction of the designer, and production across print, outdoor, film, installations and three live events.",
       credits: [
         ["Design", "Aleksandra Vugrin"],
@@ -442,13 +442,13 @@ window.SITE = {
         ["Team", "Jakob Kužnik, Timotej Kresnik, Uroš Gorican"],
         ["Produced by", "Top Stories"]
       ],
-      context: "Comics sit between literature and visual art and are taken entirely seriously as neither. The centenary of Miki Muster — the cartoonist and animator behind Slovenia's best-known comics, born on 22 November 1925 — gave the Ministry a date; declining reading across every age group gave it a reason. What it did not have was a form.",
+      context: "Comics sit between literature and visual art and are taken entirely seriously as neither. The centenary of Miki Muster (the cartoonist and animator behind Slovenia's best-known comics, born on 22 November 1925) gave the Ministry a date; declining reading across every age group gave it a reason. What it did not have was a form.",
       approach: [
         "We refused a conventional brand. The governing line was that a comic lives in its reader, not in a logo.",
         "The mark is a four-panel comic grid: the letters of the word break across two panels, and the date, 22.11, occupies the other two. The date sits inside the structure rather than being applied to it.",
         "Every element is drawn in the language of the thing itself. Speech bubbles carry the messages. The panel border becomes the frame for a poster, a totem, a citylight, a shelf sign.",
         "The empty panel became the object of the campaign. Printed at A4 and handed out at workshops, it turned the argument into something a person could hold and fill in themselves.",
-        "For libraries and schools we made an educational poster — How do we read comics? — a comic that teaches you how to read a comic, in six panels. It went out with a display board for featured titles and a totem for events.",
+        "For libraries and schools we made an educational poster called How do we read comics?, a comic that teaches you how to read a comic, in six panels. It went out with a display board for featured titles and a totem for events.",
         "Press and digital advertising ran on one open sentence, A comic is …, completed by a scatter of hand-lettered bubbles: story, satire, commentary, community, art, reading, serious, for everyone.",
         "The slogan, I have character, I read comics, turns on a word that means both a personality and a drawn character."
       ],
@@ -471,11 +471,11 @@ window.SITE = {
 
     {
       id: "tonemo",
-      pageTitle: "MRFY — Tonemo, music video",
+      pageTitle: "MRFY: Tonemo, music video",
       pageDescription: "A night shoot in a forest and a field for MRFY, one of Slovenia's best-known bands: robed figures, a bonfire and the last of the light. Production assistant.",
-      title: "MRFY — Tonemo",
+      title: "MRFY: Tonemo",
       headline: "Music video: production and set photography",
-      byline: "MRFY — Tonemo · one of Slovenia's best-known bands",
+      byline: "MRFY: Tonemo · one of Slovenia's best-known bands",
       client: "MRFY",
       clientNote: "One of Slovenia's best-known bands",
       year: "2024",
@@ -483,7 +483,7 @@ window.SITE = {
       strand: "independent", evidence: "strong", visible: true, home: true,
       disciplines: ["production", "film"],
       sectors: ["music"],
-      premise: "A night shoot in a forest and a field, for one of Slovenia's best-known bands — robed figures, a bonfire and the last of the light.",
+      premise: "A night shoot in a forest and a field, for one of Slovenia's best-known bands: robed figures, a bonfire and the last of the light.",
       role: "Production assistant",
       roleDetail: "On the crew, not directing it. The photographs here are mine, taken on set across the two days.",
       credits: [
@@ -493,7 +493,7 @@ window.SITE = {
       approach: [],
       outcome: [],
       videos: [
-        { provider: "youtube", id: "6j1kbWCZuJY", title: "MRFY — Tonemo, official video" }
+        { provider: "youtube", id: "6j1kbWCZuJY", title: "MRFY: Tonemo, official video" }
       ],
       images: [
         "assets/tonemo/01.jpg",
@@ -531,9 +531,9 @@ window.SITE = {
       ],
       context: "The Ljubljana Biennial of Graphic Arts, founded in 1955, is one of the oldest international exhibitions of graphic art in the world. Specialist art writing is hermetic by default. The biennial needed to reach people who would enjoy it but would never get past the first paragraph.",
       approach: [
-        "Produced a four-episode podcast, To ni nobena umetnost — That's Not Art At All — hosted by the centre's own director. Audio and video, transcripts and subtitles, titles, music, and cut-downs for every channel.",
+        "Produced a four-episode podcast, To ni nobena umetnost (That's Not Art At All), hosted by the centre's own director. Audio and video, transcripts and subtitles, titles, music, and cut-downs for every channel.",
         "Built a TikTok channel from nothing on a single format: one artist, three questions, one video a day from mid-August through to the opening.",
-        "Ran a workshop with the team and named the audiences honestly — the cultural tourist, the cultural snob, the Instagram culture-follower, the scenester, the merely curious, the collector of experiences. Naming them accurately is what made the writing possible."
+        "Ran a workshop with the team and named the audiences honestly: the cultural tourist, the cultural snob, the Instagram culture-follower, the scenester, the merely curious, the collector of experiences. Naming them accurately is what made the writing possible."
       ],
       outcome: [
         "Four podcast episodes, published across podcast platforms, YouTube, social and the biennial's own site",
@@ -563,7 +563,7 @@ window.SITE = {
       premise: "Explaining dynamic pricing in insurance without a single stock photograph of a happy family.",
       role: "Creative direction, production",
       credits: [],
-      context: "Insurance sells an abstraction, and its advertising almost always reaches for people instead of the idea. Dynamic pricing is a mechanism — so the film shows the mechanism.",
+      context: "Insurance sells an abstraction, and its advertising almost always reaches for people instead of the idea. Dynamic pricing is a mechanism, so the film shows the mechanism.",
       approach: [
         "Built the whole thing from 3D objects, diagrammatic marks and kinetic type. No cast, no location.",
         "Type does the emotional work: LIVE HEALTHIER repeating across the frame until a heart lands inside it."
@@ -588,7 +588,7 @@ window.SITE = {
       disciplines: ["art direction", "campaign", "print"],
       sectors: ["culture", "government"],
       premise: "A launch for the national culture portal, held together by one typographic joke.",
-      role: "Executive Producer & Project Lead — art direction",
+      role: "Executive Producer & Project Lead, art direction",
       credits: [
         ["Design", "Aleksandra Vugrin"],
         ["Strategy", "Jernej Verbic"],
@@ -596,7 +596,7 @@ window.SITE = {
       ],
       context: "The portal joins four separate public systems into one, with the National Library, the Museum of Modern Art, the Slovenian Theatre Institute and the Slovenian Film Centre as partners. Four systems, three quite different audiences, one launch.",
       approach: [
-        "Split the message three ways rather than averaging it — a separate one-pager for the public, for creators, and for institutions.",
+        "Split the message three ways rather than averaging it: a separate one-pager for the public, for creators, and for institutions.",
         "The merchandise carries the idea: the word for everything stretched letter by letter until it becomes e-Kultura, so it reads as everything is e-Kultura, while the repeated letter turns into the texture that fills the surface."
       ],
       outcome: [
@@ -633,17 +633,17 @@ window.SITE = {
       sectors: ["insurance"],
       premise: "Three years of formats built to move a strategy off paper and into how several thousand people actually behave.",
       role: "Executive Producer",
-      roleDetail: "Ran production across the programme — the monthly film series, the conference, the company-wide day and the recruitment films.",
+      roleDetail: "Ran production across the programme: the monthly film series, the conference, the company-wide day and the recruitment films.",
       credits: [
         ["Strategy", "Jernej Verbic"],
         ["Produced by", "Top Stories"]
       ],
-      context: "In 2022 Triglav adopted a new strategy and a new archetypal identity. Leadership understood the part most companies skip: a strategy document changes nothing by itself. The culture had to move with it, and the movement had to be measurable — tracked against the Human Synergistics model, which scores constructive behaviour against defensive and passive.",
+      context: "In 2022 Triglav adopted a new strategy and a new archetypal identity. Leadership understood the part most companies skip: a strategy document changes nothing by itself. The culture had to move with it, and the movement had to be measurable, tracked against the Human Synergistics model, which scores constructive behaviour against defensive and passive.",
       approach: [
         "We did not make a campaign. Campaigns end, and this needed somewhere to live month after month for three years.",
         "Instead we built four repeatable formats and handed them over as a working system: Triglav Ekspres, a monthly internal video newsletter; Festival idej (Festival of Ideas), a months-long competition for employee ideas; a leadership conference held every two years; and Naš dan (Our Day), a company-wide gathering built around sport, content and the values themselves.",
         "Alongside them, portrait-led recruitment films and the group's International Business Academy.",
-        "The values the whole thing had to carry were narrow on purpose — simplicity, responsiveness, reliability. Three words that a person can act on without a workshop."
+        "The values the whole thing had to carry were narrow on purpose: simplicity, responsiveness, reliability. Three words that a person can act on without a workshop."
       ],
       outcome: [
         "Constructive organisational behaviours up 11% between 2021 and 2025",
@@ -683,9 +683,9 @@ window.SITE = {
       credits: [["Founder", "Ana Lara Schwarzbartl"]],
       context: "A cognitive development and therapeutic language practice, founded in Vienna and expanding to Ljubljana, with a method and a product that both needed names of their own.",
       approach: [
-        "Built the architecture on a dot convention — schwarzbartl.kinderlab, schwarzbartl.method, schwarzbartl.tiletak — so the parent is present in every child without repeating itself.",
+        "Built the architecture on a dot convention (schwarzbartl.kinderlab, schwarzbartl.method, schwarzbartl.tiletak), so the parent is present in every child without repeating itself.",
         "Named TileTak, the set of 25 engraved beech tiles the method is taught with.",
-        "The tiles carry a drawn symbol set — figures, gestures, marks — so the method can be taught to a child before the child can read."
+        "The tiles carry a drawn symbol set (figures, gestures, marks), so the method can be taught to a child before the child can read."
       ],
       outcome: [],
       links: [["Website", "https://www.schwarzbartlkinderlab.com/en"]],
@@ -699,8 +699,8 @@ window.SITE = {
       title: "Zbliževalnik",
       headline: "A transparent visiting frame for care homes in lockdown",
       byline: "Zbliževalnik · self-initiated, non-profit",
-      titleOriginal: "A coined Slovenian name — the thing that brings people closer",
-      client: "Self-initiated — published by Outsider",
+      titleOriginal: "A coined Slovenian name: the thing that brings people closer",
+      client: "Self-initiated, published by Outsider",
       clientNote: "Outsider is a Slovenian architecture magazine",
       year: "2020",
       category: "Design response, film",
@@ -748,7 +748,7 @@ window.SITE = {
       context: "A postmodern quarter of Ljubljana, and a flat that had not been touched in decades.",
       approach: [
         "Stripped to the shell. New water, electrics, screed and floors. Walls removed to open the plan. Only the windows stayed.",
-        "Designed the bed myself — a hybrid of a Western frame and a Japanese one.",
+        "Designed the bed myself: a hybrid of a Western frame and a Japanese one.",
         "It works as a gallery, or a shop. Everything is scattered and everything makes sense."
       ],
       outcome: [],
@@ -771,14 +771,14 @@ window.SITE = {
   archive: {
     note: "Selected clients through Top Stories, 2018–2026, and earlier roles. Around 130 organisations in total.",
     groups: [
-      { name: "Culture, museums, architecture", items: ["Museum of Architecture and Design", "Centre for Creativity — national platform for the creative sector", "International Centre of Graphic Arts", "Ministry of Culture", "Slovenian Philharmonic", "Chamber of Architecture and Spatial Planning", "Creative Europe Desk Slovenia", "Association of Arts and Culture NGOs", "Ljubljana Exhibition and Convention Centre", "Expo 2025", "Slovenian Olympic Committee", "Kamnik Music School", "Gigodesign — brand design agency"] },
-      { name: "European & international", items: ["European Parliament", "Renew Europe", "DW Akademie", "Thomson Foundation", "Internews", "Transparency International", "Ostro — investigative journalism centre", "Fortenova — food and retail group, Croatia", "Fraport — operator of Ljubljana airport", "IBM", "SAP", "Wusthof", "Seascape Beneteau", "Advantage Austria", "GIZ", "AmCham"] },
-      { name: "Pharma, medtech & health", items: ["Novartis", "Roche", "Abbott", "Bayer", "Krka — generic medicines", "Medis", "Belimed", "National Institute of Public Health", "Ministry of Health"] },
-      { name: "Finance & insurance", items: ["Triglav Insurance", "NLB — Slovenia's largest bank", "NLB Funds", "Dezelna banka Slovenije", "Ljubljana Stock Exchange", "Grawe", "Go2insure", "Slovenian Insurance Association"] },
-      { name: "Retail, industry, energy, infrastructure", items: ["Mercator — Slovenia's largest retailer", "SPAR", "Lidl", "Merkur — DIY and building retail", "Bauhaus", "Petrol — fuel and energy", "Motorway Company of Slovenia", "Slovenian Railways", "Port of Koper", "JUB — paints and facades", "Jelovica — windows and timber houses", "Slovenian State Forests", "A1 — mobile operator", "Supernova — shopping centres", "Ljubljana Dairy / Lactalis"] },
+      { name: "Culture, museums, architecture", items: ["Museum of Architecture and Design", "Centre for Creativity (national platform for the creative sector)", "International Centre of Graphic Arts", "Ministry of Culture", "Slovenian Philharmonic", "Chamber of Architecture and Spatial Planning", "Creative Europe Desk Slovenia", "Association of Arts and Culture NGOs", "Ljubljana Exhibition and Convention Centre", "Expo 2025", "Slovenian Olympic Committee", "Kamnik Music School", "Gigodesign (brand design agency)"] },
+      { name: "European & international", items: ["European Parliament", "Renew Europe", "DW Akademie", "Thomson Foundation", "Internews", "Transparency International", "Ostro (investigative journalism centre)", "Fortenova (food and retail group, Croatia)", "Fraport (operator of Ljubljana airport)", "IBM", "SAP", "Wusthof", "Seascape Beneteau", "Advantage Austria", "GIZ", "AmCham"] },
+      { name: "Pharma, medtech & health", items: ["Novartis", "Roche", "Abbott", "Bayer", "Krka (generic medicines)", "Medis", "Belimed", "National Institute of Public Health", "Ministry of Health"] },
+      { name: "Finance & insurance", items: ["Triglav Insurance", "NLB (Slovenia's largest bank)", "NLB Funds", "Dezelna banka Slovenije", "Ljubljana Stock Exchange", "Grawe", "Go2insure", "Slovenian Insurance Association"] },
+      { name: "Retail, industry, energy, infrastructure", items: ["Mercator (Slovenia's largest retailer)", "SPAR", "Lidl", "Merkur (DIY and building retail)", "Bauhaus", "Petrol (fuel and energy)", "Motorway Company of Slovenia", "Slovenian Railways", "Port of Koper", "JUB (paints and facades)", "Jelovica (windows and timber houses)", "Slovenian State Forests", "A1 (mobile operator)", "Supernova (shopping centres)", "Ljubljana Dairy / Lactalis"] },
       { name: "Government & public", items: ["Ministry of Labour, Family and Social Affairs", "Ministry of Defence", "Ministry of Agriculture", "City of Ljubljana", "Government Communication Office", "Advocate of the Principle of Equality", "Labour Inspectorate", "Slovenian Institute for Adult Education", "Slovenia Forest Service", "Slovenian Tourist Board"] },
-      { name: "Research & education", items: ["Jozef Stefan Institute — Slovenia's largest research institute", "National Institute of Chemistry", "Faculty of Arts, University of Ljubljana", "Faculty of Computer & Information Science", "XLAB — software research and development"] },
-      { name: "Ventures", items: ["Capital H — pay transparency consulting, with Metamorfoza", "strim.team — live event production, founded during Covid"] }
+      { name: "Research & education", items: ["Jozef Stefan Institute (Slovenia's largest research institute)", "National Institute of Chemistry", "Faculty of Arts, University of Ljubljana", "Faculty of Computer & Information Science", "XLAB (software research and development)"] },
+      { name: "Ventures", items: ["Capital H (pay transparency consulting, with Metamorfoza)", "strim.team (live event production, founded during Covid)"] }
     ]
   },
 
@@ -791,7 +791,7 @@ window.SITE = {
     {
       id: "culture",
       label: "Culture & institutions",
-      intro: "Six years of work for museums, biennials and ministries — campaigns, identity and content systems for organisations whose subject is harder to communicate than a product.",
+      intro: "Six years of work for museums, biennials and ministries: campaigns, identity and content systems for organisations whose subject is harder to communicate than a product.",
       projects: ["nacionalni-dan-stripa", "graficni-bienale", "ekultura", "zblizevalnik"]
     },
     {
@@ -803,7 +803,7 @@ window.SITE = {
     {
       id: "corporate",
       label: "Scale & regulated sectors",
-      intro: "Multi-year programmes for pharma, insurance, banking and public institutions — the work that proves delivery at scale, under approval, on budget.",
+      intro: "Multi-year programmes for pharma, insurance, banking and public institutions: the work that proves delivery at scale, under approval, on budget.",
       projects: ["triglav", "ekultura", "nacionalni-dan-stripa", "graficni-bienale"],
       showArchive: true
     }
