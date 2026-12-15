@@ -112,7 +112,7 @@
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{
-  margin:0;background:var(--surface-page);color:var(--text-primary);
+  margin:0;padding-top:var(--header-height);background:var(--surface-page);color:var(--text-primary);
   font-family:var(--font-body);font-size:var(--fs-16);font-weight:var(--weight-regular);
   line-height:var(--lh-body);letter-spacing:var(--track-body);-webkit-font-smoothing:antialiased;
 }
@@ -131,12 +131,15 @@ a{color:inherit;text-decoration:none;}
    saturation so the colour passing underneath stays alive, a faint light edge
    where the glass ends and a soft shadow under it. The bar sits in front; the
    page reads as passing behind it. Browsers without backdrop-filter get the
-   solid ground instead, which is why the fallback is declared first. */
+   solid ground instead, which is why the fallback is declared first.
+   Pinned to the window, not to the page: a sticky bar is carried along when the
+   page bounces past its top on a Mac, and this one must never move. The body
+   keeps its height free at the top, so nothing starts underneath it. */
 .nav{
-  position:sticky;top:0;z-index:200;
+  position:fixed;top:0;left:0;right:0;z-index:200;
   display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-6);
-  flex-wrap:wrap;
-  min-height:var(--header-height);
+  flex-wrap:nowrap;
+  height:var(--header-height);
   padding-block:var(--space-5);
   background:var(--surface-page);
 }
@@ -165,8 +168,6 @@ a{color:inherit;text-decoration:none;}
   /* The compact header is shorter, so anchor targets need less clearance. */
   :root{--header-height:50px;}
   .nav{
-    flex-wrap:nowrap;
-    min-height:0;
     gap:var(--space-3);
     padding-block:var(--space-3);
   }
