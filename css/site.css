@@ -429,10 +429,6 @@ ul.plain li{margin-bottom:var(--space-2);}
 .couts{list-style:none;margin:0;padding:0;max-width:none;}
 .couts li{font-family:var(--font-serif);font-size:clamp(19px,1.5vw,23px);line-height:1.3;letter-spacing:var(--track-title);
   color:var(--text-primary);padding:var(--space-3) 0;max-width:34ch;}
-.case .sp-r > .cnext{margin-top:var(--gap-section);}
-.cnext .plate{padding:0;}
-.cnext .plate img,.cnext .plate.contain img,.cnext .plate.field img{object-fit:cover;}
-.cnext .cap{font-family:var(--font-serif);font-size:var(--fs-21);line-height:1.25;color:var(--text-primary);}
 /* In the frame the index and the stepper hold the foot of the card; when the
    card is taller than the window, only the card scrolls, the index stays. */
 @media(min-width:1001px){

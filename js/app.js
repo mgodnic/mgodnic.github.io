@@ -677,7 +677,7 @@
      The left half is the file card: what it is, for whom, my role, and an
      index of the case that follows the reading. The right half is the case in
      order: the work itself, context, approach, the rest of the material, the
-     outcome, the credits, and then the next project. */
+     outcome and the credits. */
 
   // The order a visitor moves through the work: the curated order of data.js.
   function caseSteps(p) {
@@ -741,15 +741,6 @@
       (outs.length ? '<ul class="couts">' + outs.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul>" : "");
   }
 
-  // The end of a case leads into the next one, as a picture, not a button.
-  function caseNext(p) {
-    var n = caseSteps(p).next;
-    var src = n.homeImage || ((n.images && n.images.length) ? n.images[0] : null);
-    return '<section class="cnext"><h2>Next project</h2><a href="' + projectUrl(n.id) + '" class="cnext-a">' +
-      plateFig(src, n.title, "3 / 2", n.headline || n.title, n.byline || n.clientEn || n.client,
-        n.plateBg, n.fit === "contain", n.homeFocus) + "</a></section>";
-  }
-
   function project() {
     var p = byId(document.body.dataset.project || q("p")) || visible()[0];
     if (!p) return nav("work.html") + '<main class="shell band"><h2>Not found</h2></main>' + footer();
@@ -798,7 +789,7 @@
 
     var right = secs.map(function (x, i) {
       return '<section id="' + x.id + '" class="csec">' + (i ? "<h2>" + x.title + "</h2>" : "") + x.html + "</section>";
-    }).join("") + caseNext(p);
+    }).join("");
 
     return nav("work.html") + spread(left, right, "sp-project case", "article") + footer();
   }
