@@ -16,11 +16,11 @@
   --paper:#e8e6e5;
   --paper-light:#f1f0ef;
   --mist:#d7d5d3;
-  --stone:#b9beb8;
-  --sage:#88958d;
-  --sage-deep:#5f6c64;
-  --ink:#363c38;
-  --ink-deep:#242823;
+  --stone:#c3bbb7;
+  --sage:#9d9087;
+  --sage-deep:#76665c;
+  --ink:#423932;
+  --ink-deep:#2e2520;
   --black:#000000;
 
   --text-primary:var(--black);
@@ -695,7 +695,7 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
   --focus-ring:var(--paper);
 }
 #contact-dialog::backdrop{
-  background:rgba(20,22,19,.62);
+  background:rgba(26,20,17,.62);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
 }
 #contact-dialog > form,#contact-dialog > .cdone{
