@@ -4,7 +4,7 @@
    What this system has none of: rules or hairlines · borders or radii · filled tiles
    or mortar · tags, chips, badges · buttons (actions are text) · numbered sections ·
    accent colour or panels · shadows · uppercase micro-labels · drawn marks ·
-   underlines (a link shows itself by tone and by its arrow).
+   underlines or arrows (a link shows itself by tone).
    The one exception is the glass of the header and footer: a soft shadow and a
    faint light edge, so the frame sits in front and the page passes behind it.
 
@@ -339,7 +339,6 @@ figure{margin:0;}
   font-family:var(--font-body);font-size:var(--fs-16);color:var(--white);cursor:pointer;
   text-shadow:0 1px 24px rgba(0,0,0,.6);
 }
-.playbtn::before{content:"\25B6\FE0E";font-size:.7em;margin-right:.6em;vertical-align:.1em;}
 .facade img{transition:filter var(--dur-base) var(--ease-precise);}
 .facade:hover img{filter:brightness(.8);}
 
@@ -563,13 +562,10 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
   .nav a::after{content:"";position:absolute;inset:-10px -4px;}
 }
 
-/* ---------- links: no lines ----------
-   A link shows itself by tone and by what it promises, never by a line under it.
-   Moving around the site is a change of tone: quiet at rest, ink when pointed
-   at or when it is where you are. An action carries an arrow that says what it
-   does — → goes on, ↗ leaves the site, ↓ downloads — and the arrow steps that
-   way on hover. A title in a list dims a little when pointed at, the way a
-   printed page answers a finger. */
+/* ---------- links: no lines, no marks ----------
+   A link shows itself by tone alone. It is set darker than the text around it
+   and gives way — lightens — when pointed at; a title in a list does the same,
+   the way a printed page answers a finger. Where you are stays dark. */
 .nav a,.fcol a,.filters button,.go,.wentry .u,.radio-btn,.csend,.cclose{
   transition:color var(--dur-fast) var(--ease-precise);
 }
@@ -577,16 +573,8 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
 .wentry:hover .u{color:var(--text-quiet);}
 .filters button{display:inline;padding-top:0;}
 .go{display:inline;margin-top:0;color:var(--text-primary);white-space:nowrap;}
-.go::after,.csend::after{
-  content:"→";display:inline-block;margin-left:.4em;
-  transition:transform var(--dur-base) var(--ease-precise);
-}
-.go[href^="http"]::after{content:"↗";}
-.go[download]::after{content:"↓";}
 .go:hover{color:var(--text-quiet);}
-.go:hover::after,.csend:hover::after{transform:translateX(3px);}
-.go[href^="http"]:hover::after{transform:translate(2px,-2px);}
-.go[download]:hover::after{transform:translateY(2px);}
+.csend:hover{color:var(--stone);}
 .go-wrap{display:block;margin-top:var(--space-4);}
 .fcol{align-items:flex-start;}
 
