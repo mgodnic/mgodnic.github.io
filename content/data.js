@@ -318,9 +318,11 @@ window.SITE = {
 
   /* ------------------------------------------------------------------ */
 
-  /* headline: what the work was and, where there is one, the result. It leads
-       in the work list, on the home page and on the project page, because a
-       client's name means nothing to someone who has never heard of it.
+  /* headline: plainly what was made and for what kind of client, in words a
+       stranger understands at once. No slogans, no figures (results go under
+       Outcome). It leads in the work list, on the home page and on the project
+       page, because a client's name means nothing to someone who has never
+       heard of it.
      byline: the project's own name, then a few words on who the client is.
      clientNote: what the client is, in a few words, shown under its name.
      title: the short name — still used for Google, link previews and the PDF. */
@@ -331,7 +333,7 @@ window.SITE = {
       pageTitle: "Equality campaign films, Slovenia",
       pageDescription: "Three films for Slovenia's Advocate of the Principle of Equality, one for each ground of discrimination. Head of Production and Art Director, 2024.",
       title: "Equality campaign",
-      headline: "A national anti-discrimination campaign on film",
+      headline: "Three anti-discrimination films for a national equality body",
       byline: "Equality campaign · Slovenia's national equality body",
       client: "Advocate of the Principle of Equality",
       clientNote: "Slovenia's national equality body",
@@ -380,7 +382,7 @@ window.SITE = {
       pageTitle: "SAP CEE annual events, film and art direction",
       pageDescription: "Three annual events for SAP Central and Eastern Europe, each built on one idea across film, stage, print and an app. Head of Production and Art Direction.",
       title: "SAP CEE",
-      headline: "Three corporate events a year for SAP, four years running",
+      headline: "Concept, films and stage content for SAP's annual events",
       byline: "SAP Central and Eastern Europe · global software company",
       client: "SAP Central and Eastern Europe",
       clientNote: "Regional unit of the global software company",
@@ -430,7 +432,7 @@ window.SITE = {
       pageTitle: "National Comics Day (Nacionalni dan stripa)",
       pageDescription: "Slovenia's first National Comics Day for the Ministry of Culture: one campaign across print, outdoor, film and three live events. Executive Producer, 2025.",
       title: "National Comics Day",
-      headline: "Launching a new national day: 700+ attendees, 60+ media placements",
+      headline: "Identity, campaign and events for Slovenia's first National Comics Day",
       byline: "National Comics Day · Ministry of Culture, Slovenia",
       titleOriginal: "Nacionalni dan stripa",
       client: "Ministry of Culture, Slovenia",
@@ -517,7 +519,7 @@ window.SITE = {
       pageTitle: "35th Ljubljana Biennial of Graphic Arts",
       pageDescription: "A video podcast and daily TikTok films that made the 35th Ljubljana Biennial of Graphic Arts legible to people outside it. Executive Producer, 2023.",
       title: "35th Ljubljana Biennial of Graphic Arts",
-      headline: "A podcast and a daily TikTok series for an international art biennial",
+      headline: "A video podcast and daily TikTok videos for a graphic arts biennial",
       byline: "35th Ljubljana Biennial of Graphic Arts · founded 1955",
       titleOriginal: "35. graficni bienale Ljubljana",
       client: "International Centre of Graphic Arts",
@@ -558,7 +560,7 @@ window.SITE = {
       pageTitle: "Go2insure, explaining dynamic pricing",
       pageDescription: "A film explaining dynamic pricing in insurance without a single stock photograph of a happy family. Creative direction and production, 2023.",
       title: "Go2insure",
-      headline: "An animated explainer built from 3D objects and kinetic type",
+      headline: "A 3D animated film explaining dynamic insurance pricing",
       byline: "Go2insure · insurance",
       client: "Go2insure",
       clientNote: "Insurance",
@@ -586,7 +588,7 @@ window.SITE = {
       pageDescription: "The launch of e-Kultura, Slovenia's national culture portal, for the Ministry of Culture, held together by one typographic joke. Executive Producer, 2026.",
       tile: "#d6fa53",
       title: "e-Kultura",
-      headline: "Launching a national portal that joins four public systems",
+      headline: "Launch campaign for Slovenia's national culture portal",
       byline: "e-Kultura · Ministry of Culture, Slovenia",
       client: "Ministry of Culture, Slovenia",
       year: "2026",
@@ -628,7 +630,7 @@ window.SITE = {
       pageDescription: "Three years of formats that moved Triglav's strategy off paper and into how several thousand people behave. Executive Producer, 2022–2025.",
       tile: "#3d8574",
       title: "Triglav",
-      headline: "Culture change, measured: constructive behaviour up 11%",
+      headline: "Three years of internal films and events for an insurance group",
       byline: "Triglav · leading insurance group in the Adriatic region",
       client: "Triglav Group",
       clientNote: "Leading insurance group in the Adriatic region",
@@ -676,7 +678,7 @@ window.SITE = {
       pageTitle: "schwarzbartl, brand identity and naming",
       pageDescription: "A parent institute and three sub-brands, named and structured on a single convention. Brand architecture, naming, art direction and website, 2024.",
       title: "schwarzbartl",
-      headline: "Naming, identity and website for a children's therapy institute",
+      headline: "Naming, identity and website for a children's language therapy institute",
       byline: "schwarzbartl · language therapy practice, Vienna and Ljubljana",
       client: "Schwarzbartl Institute",
       clientNote: "Language therapy practice, Vienna and Ljubljana",
@@ -704,7 +706,7 @@ window.SITE = {
       pageTitle: "Zbliževalnik, a frame for families in lockdown",
       pageDescription: "A transparent frame that let families sit close and talk through lockdown, released free for anyone to build. One of six; filmed and edited the film.",
       title: "Zbliževalnik",
-      headline: "A design response to lockdown in care homes",
+      headline: "A transparent visiting frame for care homes in lockdown",
       byline: "Zbliževalnik · self-initiated, non-profit",
       titleOriginal: "A coined Slovenian name — the thing that brings people closer",
       client: "Self-initiated — published by Outsider",
@@ -741,7 +743,7 @@ window.SITE = {
       pageTitle: "The Flat, a Ljubljana home renovation",
       pageDescription: "An old Ljubljana flat taken back to its skeleton and rebuilt as somewhere to keep things. Designed and self-directed by Mitja Godnic, 2024.",
       title: "The Flat",
-      headline: "Full renovation and interior, designed myself",
+      headline: "Renovation and interior design of my own flat",
       byline: "The Flat · personal project, Ljubljana",
       client: "Personal",
       year: "2024",
