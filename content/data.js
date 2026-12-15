@@ -222,7 +222,7 @@ window.SITE = {
         title: "How a biological medicine is made",
         titleOriginal: "Novartis: Predstavitev TRD",
         client: "Novartis", year: "2025", duration: "9 min",
-        description: "What it takes to develop a biological medicine, and why they are needed, told by the people who do it at the Novartis site in Mengeš."
+        description: "What it takes to develop a biological medicine, and why they are needed, told by the people who do it at the Novartis site in Mengeš, near Ljubljana."
       },
       {
         id: "OYDd9zJnhn4", provider: "youtube", visible: true, language: "In Slovenian",
@@ -237,13 +237,13 @@ window.SITE = {
         title: "Stories of bohemian Ljubljana: Plečnik",
         titleOriginal: "Zgodbe bohemske Ljubljane — Zgodba o Plečniku",
         client: "Hotel Mrak", year: "2024", duration: "8 min",
-        description: "One of a series positioning a hotel in the centre of Ljubljana for guests who come for the culture. The building is where the writer Ivan Mrak grew up; this episode takes Plečnik."
+        description: "One of a series positioning a hotel in the centre of Ljubljana for guests who come for the culture. The building is where the playwright Ivan Mrak grew up; this episode is about Jože Plečnik, the architect who shaped much of Ljubljana."
       },
       {
         id: "lL4omAfUi3s", provider: "youtube", visible: true, language: "No dialogue",
         title: "Immerse yourself in nature",
         client: "Ravne pri Bohinju", year: "2023", duration: "3 min",
-        description: "A day in the Bohinj valley, first light to evening, carried entirely by image and the sound of the place. No voice and no script: an art piece in which the atmosphere is the whole subject."
+        description: "A day in Bohinj, an Alpine valley and lake in Triglav National Park, from first light to evening, carried entirely by image and the sound of the place. No voice and no script: an art piece in which the atmosphere is the whole subject."
       },
       {
         id: "7OSAkS0y39A", provider: "youtube", visible: true, language: "In Slovenian",
@@ -265,7 +265,7 @@ window.SITE = {
         id: "oXiTjRftA-I", provider: "youtube", visible: true,
         title: "Cyber Security — trailer",
         client: "NIL", year: "2021", duration: "3 min",
-        description: "A short documentary series on cyber security and the problems it presents, carried by NIL's own specialists — their knowledge as the argument, working for recruitment and for business at the same time. This is the trailer for the series."
+        description: "A short documentary series on cyber security and the problems it presents, carried by the specialists of NIL, a Slovenian IT and cyber-security company — their knowledge as the argument, working for recruitment and for business at the same time. This is the trailer for the series."
       }
     ]
   },
@@ -293,7 +293,7 @@ window.SITE = {
       note: "Daily television news for the national broadcaster." },
     { from: "2011", to: "2016", org: "Siol.net and Slovenian magazines", place: "Ljubljana",
       role: "Journalist — music, architecture, fashion, design", strand: "employment",
-      note: "Began during my journalism degree and continued alongside everything else." }
+      note: "Siol.net is one of Slovenia's most-read news portals. Began during my journalism degree and continued alongside everything else." }
   ],
 
   /* Journalism, 2011–2018. No images survive — this is set typographically. */
@@ -449,7 +449,7 @@ window.SITE = {
         ["Team", "Jakob Kužnik, Timotej Kresnik, Uroš Gorican"],
         ["Produced by", "Top Stories"]
       ],
-      context: "Comics sit between literature and visual art and are taken entirely seriously as neither. The centenary of the cartoonist Miki Muster gave the Ministry a date; declining reading across every age group gave it a reason. What it did not have was a form.",
+      context: "Comics sit between literature and visual art and are taken entirely seriously as neither. The centenary of Miki Muster — the cartoonist and animator behind Slovenia's best-known comics, born on 22 November 1925 — gave the Ministry a date; declining reading across every age group gave it a reason. What it did not have was a form.",
       approach: [
         "We refused a conventional brand. The governing line was that a comic lives in its reader, not in a logo.",
         "The mark is a four-panel comic grid: the letters of the word break across two panels, and the date, 22.11, occupies the other two. The date sits inside the structure rather than being applied to it.",
@@ -468,7 +468,7 @@ window.SITE = {
         "Delivered within a fixed budget"
       ],
       video: "M1DhEM2jUIM",
-      links: [["Case study", "https://dobrezgodbe.si/nacionalni-dan-stripa-kako-smo-praznemu-okvirju-dali-znacaj/"]],
+      links: [["Case study (in Slovenian)", "https://dobrezgodbe.si/nacionalni-dan-stripa-kako-smo-praznemu-okvirju-dali-znacaj/"]],
       images: ["assets/nds-master.jpg"], fit: "contain",
       gallery: [
         { src: "assets/nds/identity-system.png", caption: "The identity system: mark, slogan, type and the comic-panel grid" },
@@ -536,7 +536,7 @@ window.SITE = {
         ["Podcast host", "Nevenka Šivavec, Director"],
         ["Produced by", "Top Stories"]
       ],
-      context: "Specialist art writing is hermetic by default. The biennial needed to reach people who would enjoy it but would never get past the first paragraph.",
+      context: "The Ljubljana Biennial of Graphic Arts, founded in 1955, is one of the oldest international exhibitions of graphic art in the world. Specialist art writing is hermetic by default. The biennial needed to reach people who would enjoy it but would never get past the first paragraph.",
       approach: [
         "Produced a four-episode podcast, To ni nobena umetnost — That's Not Art At All — hosted by the centre's own director. Audio and video, transcripts and subtitles, titles, music, and cut-downs for every channel.",
         "Built a TikTok channel from nothing on a single format: one artist, three questions, one video a day from mid-August through to the opening.",
@@ -547,7 +547,7 @@ window.SITE = {
         "A daily film from mid-August through to the opening",
         "The channel took hold, and the centre now runs and makes content for it themselves"
       ],
-      links: [["Case study", "https://dobrezgodbe.si/35-graficni-bienale-ljubljana-umetnost-pripovedovanja-zgodb-za-mglc/"]],
+      links: [["Case study (in Slovenian)", "https://dobrezgodbe.si/35-graficni-bienale-ljubljana-umetnost-pripovedovanja-zgodb-za-mglc/"]],
       images: ["assets/key-images/mglc.jpg", "assets/mglc-podcast.png", "assets/mglc.png"],
       fit: "contain", plateBg: "#e5c439",
       homeImage: "assets/key-images/mglc-home.jpg",
@@ -607,7 +607,7 @@ window.SITE = {
         "The merchandise carries the idea: the word for everything stretched letter by letter until it becomes e-Kultura, so it reads as everything is e-Kultura, while the repeated letter turns into the texture that fills the surface."
       ],
       outcome: [
-        "Launched 19 June 2026 with a conference and panel at the National Museum",
+        "Launched 19 June 2026 with a conference and panel at the National Museum of Slovenia",
         "Three one-pagers, a perforated leaflet-index, digital banners and a social system",
         "Merchandise carrying the campaign line"
       ],
@@ -648,7 +648,7 @@ window.SITE = {
       context: "In 2022 Triglav adopted a new strategy and a new archetypal identity. Leadership understood the part most companies skip: a strategy document changes nothing by itself. The culture had to move with it, and the movement had to be measurable — tracked against the Human Synergistics model, which scores constructive behaviour against defensive and passive.",
       approach: [
         "We did not make a campaign. Campaigns end, and this needed somewhere to live month after month for three years.",
-        "Instead we built four repeatable formats and handed them over as a working system: Triglav Ekspres, a monthly internal video newsletter; Festival idej, a months-long competition for employee ideas; a leadership conference held every two years; and Naš dan, a company-wide gathering built around sport, content and the values themselves.",
+        "Instead we built four repeatable formats and handed them over as a working system: Triglav Ekspres, a monthly internal video newsletter; Festival idej (Festival of Ideas), a months-long competition for employee ideas; a leadership conference held every two years; and Naš dan (Our Day), a company-wide gathering built around sport, content and the values themselves.",
         "Alongside them, portrait-led recruitment films and the group's International Business Academy.",
         "The values the whole thing had to carry were narrow on purpose — simplicity, responsiveness, reliability. Three words that a person can act on without a workshop."
       ],
@@ -708,6 +708,7 @@ window.SITE = {
       byline: "Zbliževalnik · self-initiated, non-profit",
       titleOriginal: "A coined Slovenian name — the thing that brings people closer",
       client: "Self-initiated — published by Outsider",
+      clientNote: "Outsider is a Slovenian architecture magazine",
       year: "2020",
       category: "Design response, film",
       strand: "independent", evidence: "strong", visible: true, home: true,
@@ -726,8 +727,8 @@ window.SITE = {
         "Prototyped in our own time on sponsorship covering materials and manufacture. Non-profit.",
         "The construction drawings were published as a free PDF so anyone could build one."
       ],
-      outcome: ["Published in Outsider, 13 November 2020."],
-      links: [["Outsider", "https://outsider.si/zblizevalnik/"]],
+      outcome: ["Published in Outsider, a Slovenian architecture magazine, on 13 November 2020."],
+      links: [["The article in Outsider (in Slovenian)", "https://outsider.si/zblizevalnik/"]],
       images: [
         "assets/zblizevalnik/zblizevalnik-large.jpg",
         "assets/zblizevalnik/zblizevalnik.jpeg",
@@ -777,13 +778,13 @@ window.SITE = {
   archive: {
     note: "Selected clients through Top Stories, 2018–2026, and earlier roles. Around 130 organisations in total.",
     groups: [
-      { name: "Culture, museums, architecture", items: ["Museum of Architecture and Design", "Centre for Creativity", "International Centre of Graphic Arts", "Ministry of Culture", "Slovenian Philharmonic", "Chamber of Architecture and Spatial Planning", "Creative Europe Desk Slovenia", "Association of Arts and Culture NGOs", "Ljubljana Exhibition and Convention Centre", "Expo 2025", "Slovenian Olympic Committee", "Kamnik Music School", "Gigodesign"] },
-      { name: "European & international", items: ["European Parliament", "Renew Europe", "DW Akademie", "Thomson Foundation", "Internews", "Transparency International", "Ostro", "Fortenova", "Fraport", "IBM", "SAP", "Wusthof", "Seascape Beneteau", "Advantage Austria", "GIZ", "AmCham"] },
-      { name: "Pharma, medtech & health", items: ["Novartis", "Roche", "Abbott", "Bayer", "Krka", "Medis", "Belimed", "National Institute of Public Health", "Ministry of Health"] },
-      { name: "Finance & insurance", items: ["Triglav Insurance", "NLB", "NLB Funds", "Dezelna banka Slovenije", "Ljubljana Stock Exchange", "Grawe", "Go2insure", "Slovenian Insurance Association"] },
-      { name: "Retail, industry, energy, infrastructure", items: ["Mercator", "SPAR", "Lidl", "Merkur", "Bauhaus", "Petrol", "Motorway Company of Slovenia", "Slovenian Railways", "Port of Koper", "JUB", "Jelovica", "Slovenian State Forests", "A1", "Supernova", "Ljubljana Dairy / Lactalis"] },
+      { name: "Culture, museums, architecture", items: ["Museum of Architecture and Design", "Centre for Creativity — national platform for the creative sector", "International Centre of Graphic Arts", "Ministry of Culture", "Slovenian Philharmonic", "Chamber of Architecture and Spatial Planning", "Creative Europe Desk Slovenia", "Association of Arts and Culture NGOs", "Ljubljana Exhibition and Convention Centre", "Expo 2025", "Slovenian Olympic Committee", "Kamnik Music School", "Gigodesign — brand design agency"] },
+      { name: "European & international", items: ["European Parliament", "Renew Europe", "DW Akademie", "Thomson Foundation", "Internews", "Transparency International", "Ostro — investigative journalism centre", "Fortenova — food and retail group, Croatia", "Fraport — operator of Ljubljana airport", "IBM", "SAP", "Wusthof", "Seascape Beneteau", "Advantage Austria", "GIZ", "AmCham"] },
+      { name: "Pharma, medtech & health", items: ["Novartis", "Roche", "Abbott", "Bayer", "Krka — generic medicines", "Medis", "Belimed", "National Institute of Public Health", "Ministry of Health"] },
+      { name: "Finance & insurance", items: ["Triglav Insurance", "NLB — Slovenia's largest bank", "NLB Funds", "Dezelna banka Slovenije", "Ljubljana Stock Exchange", "Grawe", "Go2insure", "Slovenian Insurance Association"] },
+      { name: "Retail, industry, energy, infrastructure", items: ["Mercator — Slovenia's largest retailer", "SPAR", "Lidl", "Merkur — DIY and building retail", "Bauhaus", "Petrol — fuel and energy", "Motorway Company of Slovenia", "Slovenian Railways", "Port of Koper", "JUB — paints and facades", "Jelovica — windows and timber houses", "Slovenian State Forests", "A1 — mobile operator", "Supernova — shopping centres", "Ljubljana Dairy / Lactalis"] },
       { name: "Government & public", items: ["Ministry of Labour, Family and Social Affairs", "Ministry of Defence", "Ministry of Agriculture", "City of Ljubljana", "Government Communication Office", "Advocate of the Principle of Equality", "Labour Inspectorate", "Slovenian Institute for Adult Education", "Slovenia Forest Service", "Slovenian Tourist Board"] },
-      { name: "Research & education", items: ["Jozef Stefan Institute", "National Institute of Chemistry", "Faculty of Arts, University of Ljubljana", "Faculty of Computer & Information Science", "XLAB"] },
+      { name: "Research & education", items: ["Jozef Stefan Institute — Slovenia's largest research institute", "National Institute of Chemistry", "Faculty of Arts, University of Ljubljana", "Faculty of Computer & Information Science", "XLAB — software research and development"] },
       { name: "Ventures", items: ["Capital H — pay transparency consulting, with Metamorfoza", "strim.team — live event production, founded during Covid"] }
     ]
   },
