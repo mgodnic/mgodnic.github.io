@@ -998,7 +998,9 @@
     });
     // on a phone the list is too long for one screen: its tail goes with education
     var cut = Math.ceil(career.length * 0.6);
-    var edu = (S.education || []).map(function (e) { return row(e.year, e.award, e.org); }).join("");
+    var edu = (S.education || []).map(function (e) {
+      return row(e.year, e.award, e.org + (e.exchange ? ", exchange at " + e.exchange : ""));
+    }).join("");
     var s2 = screen("p-career", "p2 psplit", "",
       col("pc-a", "<h2>Career path</h2><ul class=\"tl ptl\">" + career.slice(0, cut).join("") + "</ul>") +
       col("pc-rest",

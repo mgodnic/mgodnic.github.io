@@ -322,8 +322,9 @@ window.SITE = {
 
   education: [
     { year: "2019", org: "University of Ljubljana", award: "MA in Visual Communication & Film",
+      exchange: "La Sapienza, Rome",
       note: "Two years of the degree taken on exchange at La Sapienza, Rome, studying visual communication and Italian cinema." },
-    { year: "2014", org: "University of Ljubljana", award: "BA in Journalism" }
+    { year: "2014", org: "University of Ljubljana", award: "BA in Journalism", exchange: "Roma Tre, Rome" }
   ],
 
   recognition: [
