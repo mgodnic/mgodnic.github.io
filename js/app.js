@@ -121,7 +121,11 @@
       "</div>" +
       '<div class="chp" aria-hidden="true"><label>Company' +
       '<input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>' +
-      '<label class="cconsent"><input name="consent" type="checkbox" required>' +
+      '<label class="cconsent"><span class="cbox"><input name="consent" type="checkbox" required>' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path class="ring" d="M5.3 4.7c4.5-.6 9.2-.6 13.8-.3.6 4.7.7 9.5.2 14.3-4.6.6-9.3.6-13.9.1-.5-4.7-.6-9.5-.1-14.1z"/>' +
+      '<path class="tick" pathLength="1" d="M7.4 12.4c1 .9 2 2.1 2.9 3.3 2.5-4.3 5.5-8.1 9.4-11.5"/>' +
+      "</svg></span>" +
       "<span>" + esc(c.consent ||
         "Your name and email are used to know who wrote and to reply. Nothing else, and they are not passed on.") +
       "</span></label>" +

@@ -689,20 +689,32 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
 .cfields{display:grid;grid-template-columns:1fr;gap:var(--space-4);}
 .cfield{display:block;}
 .cfield > span{display:block;margin-bottom:6px;font-size:var(--fs-12);color:var(--sage);}
+.cfield > span{margin-bottom:2px;}
+/* fields are the ruled lines of a notebook: nothing but a thin white line the
+   words sit on. The line brightens under the pointer and while you write. */
 .cfield input,.cfield textarea{
+  --rule:rgba(232,232,232,.38);
   display:block;width:100%;border:0;border-radius:0;
-  background:rgba(255,255,255,.07);
-  font-family:var(--font-body);font-size:var(--fs-16);line-height:1.62;
+  background-color:transparent;
+  font-family:var(--font-body);font-size:var(--fs-16);
   color:var(--paper);outline:none;
-  transition:background-color var(--dur-fast) var(--ease-precise);
 }
-.cfield input{height:42px;padding:0 var(--space-3);}
-.cfield textarea{padding:11px var(--space-3);resize:vertical;min-height:96px;}
-.cfield input:hover,.cfield textarea:hover,
-.cfield input:focus,.cfield textarea:focus{background:rgba(255,255,255,.12);}
-.cfield input:focus-visible,.cfield textarea:focus-visible{
-  outline:1.5px solid var(--focus-ring);outline-offset:2px;
+.cfield input{
+  height:auto;padding:8px 0 0;line-height:1.2;
+  border-bottom:1px solid var(--rule);
+  transition:border-color var(--dur-fast) var(--ease-precise);
 }
+/* the message is a small ruled page: a line every 30px, carried with the text
+   when it runs longer than four lines */
+.cfield textarea{
+  height:120px;min-height:0;padding:0;resize:none;line-height:30px;
+  background-image:linear-gradient(to bottom, transparent 24px, var(--rule) 24px, var(--rule) 25px, transparent 25px);
+  background-size:100% 30px;background-attachment:local;
+  scrollbar-width:none;
+}
+.cfield input:hover,.cfield textarea:hover{--rule:rgba(232,232,232,.62);}
+.cfield input:focus,.cfield textarea:focus{--rule:var(--paper);}
+.cfield input:focus-visible,.cfield textarea:focus-visible{outline:none;}
 
 /* the field no human sees: off-screen rather than display:none, because some
    bots skip anything that is not rendered */
@@ -713,10 +725,18 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
   display:grid;grid-template-columns:auto 1fr;gap:var(--space-3);
   align-items:start;margin-top:var(--space-5);cursor:pointer;
 }
-.cconsent input{
-  width:15px;height:15px;margin:2px 0 0;accent-color:var(--paper);
-  flex:none;cursor:pointer;
-}
+/* the box is drawn by hand: a slightly uneven square, and a tick that is
+   written into it with one stroke, running a little past its corner */
+.cbox{position:relative;display:block;width:20px;height:20px;margin-top:1px;flex:none;}
+.cbox input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;}
+.cbox svg{position:absolute;left:-2px;top:-2px;width:24px;height:24px;overflow:visible;pointer-events:none;}
+.cbox .ring{fill:none;stroke:rgba(232,232,232,.55);stroke-width:1.1;stroke-linejoin:round;
+  transition:stroke var(--dur-fast) var(--ease-precise);}
+.cbox .tick{fill:none;stroke:var(--paper);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .38s var(--ease-out);}
+.cconsent:hover .ring{stroke:rgba(232,232,232,.85);}
+.cbox input:focus-visible + svg .ring{stroke:var(--paper);stroke-width:1.5;}
+.cbox input:checked + svg .tick{stroke-dashoffset:0;}
 .cconsent span{font-size:var(--fs-12);line-height:1.62;color:var(--sage);}
 
 /* errors are stated in words, in italic serif — never in red */
