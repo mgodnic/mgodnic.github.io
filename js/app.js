@@ -490,6 +490,13 @@
      real frame rather than an empty black box, loads no third-party player
      until it is wanted, and works from disk, where neither service will
      configure a player on an origin-less page. */
+  // the play sign: a thin triangle on a small disc of darkened frosted glass
+  var PLAY_SIGN = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M8.6 6.3v11.4c0 .55.6.88 1.06.58l8.7-5.7c.42-.27.42-.89 0-1.16l-8.7-5.7c-.46-.3-1.06.03-1.06.58z"/></svg>';
+  function playButton(label) {
+    return '<button class="playbtn" type="button" aria-label="' + esc(label) + '">' + PLAY_SIGN + "</button>";
+  }
+
   function filmFacade(v, fallbackTitle) {
     var vimeo = v.provider === "vimeo";
     var name = v.title || fallbackTitle || "Film";
@@ -501,11 +508,11 @@
 
     if (location.protocol === "file:") {
       return '<a class="embed facade" href="' + esc(watch) + '" rel="noopener" target="_blank">' +
-        still + '<span class="playbtn">Watch on ' + (vimeo ? "Vimeo" : "YouTube") + "</span></a>";
+        still + '<span class="playbtn" aria-label="Watch on ' + (vimeo ? "Vimeo" : "YouTube") + '">' + PLAY_SIGN + "</span></a>";
     }
     return '<div class="embed facade" data-provider="' + (vimeo ? "vimeo" : "youtube") +
       '" data-id="' + esc(v.id) + '" data-title="' + esc(name) + '">' + still +
-      '<button class="playbtn" type="button" aria-label="Play: ' + esc(name) + '">Play</button></div>';
+      playButton("Play: " + name) + "</div>";
   }
 
   /* ---------- radio ----------
@@ -833,7 +840,7 @@
       var poster = p.poster || (p.images && p.images[0]) || ("https://i.ytimg.com/vi/" + m.id + "/maxresdefault.jpg");
       return '<figure class="cm cm-film"><div class="embed facade" data-yt="' + esc(m.id) + '" data-title="' + esc(p.title) + '">' +
         '<img ' + imgSrc(poster, sizes) + ' alt="' + esc(p.title) + '" loading="lazy">' +
-        '<button class="playbtn" type="button" aria-label="Play film: ' + esc(p.title) + '">Play film</button></div>' + cap + "</figure>";
+        playButton("Play film: " + p.title) + "</div>" + cap + "</figure>";
     }
     // a key image composed on a colour field keeps its field
     var field = m.lead && p.plateBg;
@@ -1180,6 +1187,10 @@
         fa.innerHTML = '<iframe src="' + src + '" title="' + (fa.dataset.title || "Film") +
           '" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" ' +
           'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+      });
+      // the whole picture starts the film, not only the sign
+      fa.addEventListener("click", function (e) {
+        if (fa.classList.contains("facade") && !e.target.closest(".playbtn")) btn.click();
       });
     });
     document.querySelectorAll(".plate img, .plateFull img, .gallery img, .photo img").forEach(function (im) {
