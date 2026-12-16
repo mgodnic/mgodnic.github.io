@@ -602,22 +602,7 @@
       '<section class="slide"><h2>More Projects</h2><div class="worklist">' + recent.map(workEntry).join("") + "</div></section>" +
 
       '<section class="slide"><h2>Career Path</h2><ul class="tl brief">' + careerBrief(4) + "</ul>" +
-      '<span class="go-wrap"><a class="go" href="profile.html">Full profile</a></span></section>' +
-
-      ((H.clientGroups || []).length ? '<section class="sp-clients">' +
-        (function (gs) {
-          var half = Math.ceil(gs.length / 2);
-          return [gs.slice(0, half), gs.slice(half)].filter(function (x) { return x.length; }).map(function (part, j, all) {
-            return slide((j ? "" : "<h2>Clients by industry</h2>") + part.map(function (g) {
-              return '<div class="agroup"><h3>' + esc(g.sector) + '</h3><div class="alist">' +
-                g.names.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div></div>";
-            }).join("") +
-            (j === all.length - 1 ? '<span class="go-wrap"><a class="go" href="work.html#archive">The full record</a></span>' : ""));
-          }).join("");
-        })(H.clientGroups) + "</section>"
-      : (H.clients || []).length ? '<section><h2>Selected clients</h2>' +
-        '<div class="clientline">' + H.clients.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div>" +
-        '<span class="go-wrap"><a class="go" href="work.html#archive">The full record</a></span></section>' : "");
+      '<span class="go-wrap"><a class="go" href="profile.html">Full profile</a></span></section>';
 
     return nav("index.html") + spread(left, right, "sp-home") + footer();
   }
