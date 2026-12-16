@@ -43,7 +43,8 @@
   --selection-fg:var(--paper);
 
   /* ——— type: serif for the name and all titles, sans for everything else ——— */
-  --font-serif:"Shippori Mincho","Hiragino Mincho ProN","Times New Roman",serif;
+  /* headings are set in a joined school hand; the text stays in Public Sans */
+  --font-serif:"Edu NSW ACT Cursive","Bradley Hand",cursive;
   --font-sans:"Public Sans","Helvetica Neue",Helvetica,sans-serif;
   --font-display:var(--font-serif);
   --font-body:var(--font-sans);
@@ -52,9 +53,9 @@
   --fs-21:21px; --fs-26:26px; --fs-32:32px; --fs-38:38px; --fs-46:46px; --fs-56:56px; --fs-72:72px;
   --fs-lede:clamp(38px,5.4vw,72px);
   --fs-title:clamp(26px,3vw,38px);
-  --lh-display:1.1; --lh-title:1.12; --lh-heading:1.2; --lh-body:1.62; --lh-dense:1.5;
-  --track-display:-.024em; --track-title:-.016em; --track-heading:-.012em;
-  --track-body:0em; --track-serif:-.005em;
+  --lh-display:1.2; --lh-title:1.2; --lh-heading:1.25; --lh-body:1.62; --lh-dense:1.5;
+  --track-display:0em; --track-title:0em; --track-heading:0em;
+  --track-body:0em; --track-serif:0em;
 
   /* ——— space: 4px base, worked rather than empty ——— */
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:22px;
@@ -982,3 +983,7 @@ html.zoomed{scroll-snap-type:none;}
   background:none;border:0;padding:0;cursor:pointer;white-space:nowrap;}
 @media(max-width:620px){.radio-mini{font-size:var(--fs-12);}}
 @media(max-width:480px){.radio-mini{font-size:var(--fs-11);}}
+
+/* The hand is for headings and names only. Anything read as sentences, and
+   anything small, is set in the text face. */
+.premise,.serif-note,.cred,.couts li,.todo,.vorig,.cerror,.pp-intro,.cbig,.cmid{font-family:var(--font-sans);}
