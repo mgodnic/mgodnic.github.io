@@ -89,7 +89,7 @@ window.SITE = {
       "Silver, Slovenian Advertising Festival 2025, for Triglav",
       "78.8% average viewership for Triglav's internal films",
       "SAP Central and Eastern Europe's annual events, four years running",
-      "About 130 client organisations as partner of Top Stories"
+      "More than 130 clients in my career, across the private and public sectors, from corporations to start-ups"
     ],
     skills: ["Concept and art direction", "Brand identity and naming",
              "Film and live-event production", "Leading teams of up to ten"],

@@ -663,8 +663,11 @@
       '<p class="sp-statement">' + esc(H.statement || "") + "</p>" + radioLine(pr) + "</header>";
 
     var right =
+      // in pairs: on a phone each pair shares one screen (see .hwpair)
       '<section class="sp-plates">' + feat.map(function (p, i) {
-        return slide((i ? "" : "<h2>Highlighted Works</h2>") + homePlate(p));
+        var one = slide((i ? "" : "<h2>Highlighted Works</h2>") + homePlate(p), "hw");
+        return (i % 2 === 0 ? '<div class="hwpair">' : "") + one +
+          (i % 2 === 1 || i === feat.length - 1 ? "</div>" : "");
       }).join("") + "</section>" +
 
       ((H.results || []).length ? '<section class="slide"><h2>Results</h2><div class="results">' +

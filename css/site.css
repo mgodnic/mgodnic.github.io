@@ -1032,6 +1032,8 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
   .pcol > .pp-about{margin-top:var(--space-4);}
   .pcol > .pp-sub{margin-top:var(--space-5);}
   .pp-list li{margin-bottom:4px;}
+  .pp-list{line-height:1.45;font-size:13.5px;}
+  .pp-h1{font-size:26px;}
   /* the bar above is taller on a phone; a short one takes it out of the margins */
   :root{--sp-pad:20px; --lh-display:1.2; --lh-title:1.2; --lh-heading:1.25; --lh-body:1.62; --lh-dense:1.5;}
   .sp-home .worklist .wentry{padding:var(--space-3) 0;}
@@ -1129,4 +1131,27 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
     left:max(8px, calc(var(--page-margin) - var(--bar-in)));
     width:auto;transform-origin:top center;
   }
+}
+
+/* ---------- home: highlighted works in pairs on a phone ----------
+   On a wide window each work is its own screen and the pair is invisible. On a
+   phone one picture left most of the screen empty, so two works share it. */
+.hwpair{display:contents;}
+@media(max-width:620px){
+  .hwpair{
+    display:flex;flex-direction:column;justify-content:center;gap:var(--space-7);
+    box-sizing:border-box;min-height:var(--screen);padding-block:var(--sp-pad);
+    scroll-snap-align:start;scroll-snap-stop:always;
+  }
+  .hwpair > .slide{min-height:0;padding:0;scroll-snap-align:none;scroll-snap-stop:normal;display:block;}
+  /* each picture keeps the column's full width; on a short phone it is cropped
+     a little wider rather than shrunk, so the pair fills its screen */
+  .hwpair .plate{
+    aspect-ratio:auto !important;width:100%;max-height:none;
+    height:min(calc((100vw - 2 * var(--page-margin)) * 2 / 3), calc((var(--screen) - 2 * var(--sp-pad) - var(--space-7) - 11rem) / 2));
+  }
+  .hwpair:first-child .plate{
+    height:min(calc((100vw - 2 * var(--page-margin)) * 2 / 3), calc((var(--screen) - 2 * var(--sp-pad) - var(--space-7) - 14rem) / 2));
+  }
+  .hwpair .plate img{width:100%;height:100%;object-fit:cover;}
 }
