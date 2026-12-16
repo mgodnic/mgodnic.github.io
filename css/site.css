@@ -929,10 +929,16 @@ html.zoomed{scroll-snap-type:none;}
 .p2 .pc-b{grid-area:b;}
 .p2 .pc-c{grid-area:c;}
 .p3 .pcol > p{font-size:clamp(14px,min(1.45vw,2.6vh),21px);line-height:1.62;margin-bottom:var(--space-4);}
-/* 4: nine pictures, square, as large as the screen allows */
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
-  width:min(100%, calc(var(--screen) - 2 * var(--sp-pad)));justify-self:end;}
+/* 4: nine pictures across the whole of the two thirds, with no title or words.
+   On a wide window each tile is as tall as the screen allows, up to a square;
+   a picture is cropped to its tile, never stretched. On a phone they are square. */
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+  grid-column:1 / -1;width:100%;container-type:inline-size;}
 .pg{margin:0;aspect-ratio:1;overflow:hidden;background:var(--surface-plate);}
+@media(min-width:1001px){
+  .pg{aspect-ratio:auto;
+    height:min(calc((100cqw - 16px) / 3), calc((var(--screen) - 2 * var(--sp-pad) - 16px) / 3));}
+}
 .pg img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in;}
 .p4.slide{align-items:start;}
 /* a narrow laptop or a tablet on its side: the columns are at their narrowest,

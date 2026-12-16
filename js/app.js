@@ -1149,11 +1149,11 @@
       col("", "<h2>How I work</h2>" + (pr.howIWork || []).map(para).join("")) +
       col("", "<h2>Background</h2>" + (pr.background || []).map(para).join("")));
 
-    // 4: the photographs, as one grid
+    // 4: the photographs, as one grid across the two thirds and nothing else;
+    // the title only names the screen for a screen reader
     var P = pr.photographs;
     var posts = P ? (P.posts || []).slice(0, P.limit || 9) : [];
-    var s4 = posts.length ? screen("p-photos", "p4", "",
-      col("", "<h2>" + esc(P.title || "Photographs") + "</h2>" + (P.note ? '<p class="small">' + esc(P.note) + "</p>" : "")) +
+    var s4 = posts.length ? screen("p-photos", "p4", P.title || "Photographs",
       col("pgrid", posts.map(function (x) {
         x = typeof x === "string" ? { src: x } : x;
         return '<figure class="pg"><img ' + imgSrc(x.src, SZ.plate) + ' alt="' + esc(x.alt || "") + '" loading="lazy" data-zoom></figure>';
