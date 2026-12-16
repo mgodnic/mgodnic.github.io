@@ -329,7 +329,7 @@ figure{margin:0;}
 .embed{display:block;position:relative;padding-top:56.25%;background:var(--surface-plate);margin:0 0 var(--space-3);}
 .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
 .facade{cursor:pointer;}
-.facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--zoom,1));}
 /* the play sign: the whole still under a layer of darkened frosted glass, a
    thin triangle in the middle; the glass thins when the pointer is over it */
 .playbtn{
@@ -1003,7 +1003,7 @@ html.zoomed{scroll-snap-type:none;}
    shape, no coloured frame. Pointed at, the picture draws in a little closer;
    nothing darkens and the title stays as it is. */
 .wslide .plate img,.sp-plates a .plate img,.reel a .plate img,.facade img{transition:transform 1.2s var(--ease-out);}
-.wslide:hover .plate img,.sp-plates a:hover .plate img,.reel a:hover .plate img,.facade:hover img{transform:scale(1.03);}
+.wslide:hover .plate img,.sp-plates a:hover .plate img,.reel a:hover .plate img,.facade:hover img{transform:scale(calc(var(--zoom,1) * 1.03));}
 .wslide:hover .u{opacity:1;}
 
 /* a project: the name and the client sit under the headline, as a plain line */

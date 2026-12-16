@@ -275,7 +275,7 @@ window.SITE = {
         description: "A day in Bohinj, an Alpine valley and lake in Triglav National Park, from first light to evening, carried entirely by image and the sound of the place. No voice and no script: an art piece in which the atmosphere is the whole subject."
       },
       {
-        id: "7OSAkS0y39A", provider: "youtube", visible: true, language: "In Slovenian",
+        id: "7OSAkS0y39A", stillZoom: 1.35, provider: "youtube", visible: true, language: "In Slovenian",
         title: "A country of athletes",
         titleOriginal: "Slovenija je dežela športnikov",
         client: "Government Communication Office",

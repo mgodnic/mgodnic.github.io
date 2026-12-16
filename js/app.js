@@ -503,8 +503,11 @@
     var watch = vimeo ? "https://vimeo.com/" + encodeURIComponent(v.id)
                       : "https://www.youtube.com/watch?v=" + encodeURIComponent(v.id);
     var poster = v.poster || (vimeo ? "" : "https://i.ytimg.com/vi/" + v.id + "/maxresdefault.jpg");
+    // stillZoom: a still with black bars in it (a widescreen film in a 16:9
+    // frame) is enlarged just enough to crop them off
     var still = poster
-      ? '<img ' + imgSrc(poster, SZ.wide) + ' alt="' + esc(name) + '" loading="lazy">' : "";
+      ? '<img ' + imgSrc(poster, SZ.wide) + ' alt="' + esc(name) + '" loading="lazy"' +
+        (v.stillZoom ? ' style="--zoom:' + Number(v.stillZoom) + '"' : "") + ">" : "";
 
     if (location.protocol === "file:") {
       return '<a class="embed facade" href="' + esc(watch) + '" rel="noopener" target="_blank">' +
