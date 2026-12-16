@@ -84,7 +84,7 @@ window.SITE = {
     achievements: [
       /* counts itself: full years since 16 Dec 2017, so it read 9 on
          16 Dec 2026 and goes up by one on that date every year */
-      { text: "More than {years} years as partner running Top Stories, bringing together production, creative direction and leadership",
+      { text: "{years}+ years as co-founder, bringing together production, creative direction and leadership",
         since: "2017-12-16" },
       "Silver, Slovenian Advertising Festival 2025, and Bronze, European Excellence Awards 2026, for Triglav Insurance Group",
       "Producing SAP Central and Eastern Europe's annual events, four years running",
