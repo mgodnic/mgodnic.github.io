@@ -25,8 +25,6 @@
   --ink:#000000;
   --ink-deep:#000000;
   --black:#000000;
-  /* the one colour that is not a photograph's: the greeting on the home page */
-  --signal:#0038ff;
 
   --text-primary:var(--black);
   --text-secondary:var(--black);
@@ -1133,17 +1131,17 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
    menu, on a phone too */
 .nav.nav-bare{left:auto;}
 
-/* the greeting above the opening line, in the hand, in a vivid blue. The two
+/* the greeting above the opening line, in the hand, in black. The two
    trade sizes: the greeting takes the display size, the opening line under it
    the smaller one. */
 .hello{
   margin:0 0 var(--space-4);
   font-family:var(--font-serif);font-weight:var(--weight-regular);
   font-size:clamp(30px,2.9vw,46px);line-height:var(--lh-display);letter-spacing:var(--track-display);
-  color:var(--signal);
+  color:var(--text-primary);
 }
 .hero .thesis-live{font-size:clamp(22px,1.7vw,26px);}
-/* away from home the greeting is the way back, in the same blue */
+/* away from home the greeting is the way back */
 .hello a{color:inherit;transition:opacity var(--dur-fast) var(--ease-precise);}
 .hello a:hover{opacity:.7;}
 /* on a wide window the greeting is there on every page, so the bar holds only
