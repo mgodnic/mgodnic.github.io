@@ -972,9 +972,3 @@ html.zoomed{scroll-snap-type:none;}
 /* a project: the name and the client sit under the headline, as a plain line */
 .cby{margin:var(--space-3) 0 0;font-size:var(--fs-15);color:var(--text-primary);max-width:none;}
 .case .cby + .premise{margin-top:var(--space-4);}
-/* the radio is text on the page like everything else: no panel around it */
-.radio,.spread .radio{background:none;color:var(--text-primary);padding:0;}
-.radio-q,.radio-now{color:var(--text-primary);}
-.radio-btn{color:var(--text-primary);}
-.radio-btn:hover,.radio-btn:focus-visible{color:var(--text-primary);opacity:.5;}
-.radio-btn[data-state="connecting"],.radio-btn[data-state="error"]{color:var(--text-primary);opacity:.5;}
