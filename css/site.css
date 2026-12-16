@@ -192,7 +192,7 @@ a{color:inherit;text-decoration:none;}
   text-transform:none;letter-spacing:var(--track-body);}
 /* The hero line. Only ever an h1 — a paragraph that merely wants to be
    a little larger uses .lede on a <p>, which is a different thing. */
-h1.display,h1.lede{
+h1.display,h1.lede,.lede.opening{
   font-family:var(--font-serif);font-weight:var(--weight-regular);
   font-size:var(--fs-lede);line-height:var(--lh-display);letter-spacing:var(--track-display);
   max-width:20ch;margin:0;text-wrap:balance;
@@ -385,22 +385,24 @@ ul.plain li{margin-bottom:var(--space-2);}
 .facts li{background:none;padding:var(--space-3) 0;font-size:var(--fs-16);
   line-height:var(--lh-dense);color:var(--text-secondary);}
 
-/* ---------- the spread — two halves ----------
-   Home, Work and every project: the left half (5 of 12) holds who or what it
-   is; the right half (7 of 12) holds the work. Below 1001px they stack. */
+/* ---------- the page: one third and two ----------
+   Every page is three equal columns. The first holds what the home page opens
+   with, the same on every page, and holds still; the second and third are
+   one field, where each page builds. Below 1001px there is one column, and
+   the first third is on the home page only. */
 :root{
   --sp-gap:clamp(40px,6vw,120px);
   --sp-pad:clamp(28px,4vh,56px);
   --footer-height:56px;
 }
-.spread{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--sp-gap);}
+.spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--sp-gap);}
 .sp-l{min-width:0;padding-top:var(--sp-pad);}
-.sp-r{min-width:0;padding-top:var(--sp-pad);}
+.sp-r{min-width:0;padding-top:var(--sp-pad);grid-column:2 / -1;}
 .sp-r > section,.sp-r > .record{margin-top:var(--gap-section);}
 .sp-r > :first-child{margin-top:0;}
 /* home: the left half */
 .spread .hero{padding:0;position:relative;}
-.spread h1.lede{font-size:clamp(30px,2.9vw,46px);max-width:none;}
+.spread .opening{font-size:clamp(30px,2.9vw,46px);max-width:none;}
 .sp-statement{margin:var(--space-5) 0 0;font-size:15px;line-height:1.67;color:var(--text-secondary);}
 .spread .aside{margin-top:var(--space-4);font-size:var(--fs-13);}
 .spread .radio{position:static;margin-top:var(--space-5);width:100%;max-width:440px;padding:clamp(16px,1.4vw,20px);}
@@ -412,9 +414,8 @@ ul.plain li{margin-bottom:var(--space-2);}
 .spread .wentry{grid-template-columns:minmax(0,1fr) auto;gap:var(--space-3) var(--space-6);}
 .spread .wentry .wd{grid-column:1 / -1;grid-row:2;}
 .spread .agroup{grid-template-columns:1fr;gap:var(--space-2);}
-/* work: the title and the filters on the left */
 .spread .pagehead{margin:0;}
-/* a project: the file card on the left, the case on the right */
+/* a project: its card opens the two thirds, the case follows */
 .case h1.display{font-size:clamp(1.9rem,2.8vw,3rem);max-width:none;margin:var(--space-3) 0 var(--space-4);}
 .case .premise{font-size:clamp(18px,1.5vw,22px);max-width:none;}
 .case .sp-r > section{margin-top:clamp(56px,9vh,104px);}
@@ -452,13 +453,13 @@ ul.plain li{margin-bottom:var(--space-2);}
 .couts{list-style:none;margin:0;padding:0;max-width:none;}
 .couts li{font-family:var(--font-serif);font-size:clamp(19px,1.5vw,23px);line-height:1.4;letter-spacing:var(--track-title);
   color:var(--text-primary);padding:var(--space-3) 0;max-width:34ch;}
-/* In the frame the index and the stepper hold the foot of the card; when the
-   card is taller than the window, only the card scrolls, the index stays. */
-@media(min-width:1001px){
-  .case .sp-stick{display:flex;flex-direction:column;gap:var(--space-5);overflow:hidden;}
-  .ccard{flex:1 1 auto;min-height:0;overflow:hidden;scrollbar-width:none;}
-  .cfoot{flex:none;display:flex;flex-direction:column;gap:var(--space-4);}
-}
+/* The card: the title across the two columns; the premise in the first, the
+   facts and the index of the page in the second. */
+.cintro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp-gap);align-items:start;}
+.cintro > h1.display{grid-column:1 / -1;margin:0 0 var(--space-6);}
+.cintro .cby{margin-top:0;}
+.cintro .cfacts{margin-top:0;}
+.cfoot{display:flex;flex-direction:column;gap:var(--space-4);margin-top:var(--space-6);}
 @media(min-width:1001px) and (max-height:800px){
   .case h1.display{font-size:clamp(1.6rem,2.3vw,2.4rem);}
   .case .premise{font-size:clamp(16px,1.25vw,19px);}
@@ -480,9 +481,13 @@ ul.plain li{margin-bottom:var(--space-2);}
 html.zoomed{overflow:hidden;}
 @media(max-width:1000px){
   .spread{grid-template-columns:1fr;}
+  .sp-r{grid-column:auto;}
   .sp-l{padding-top:clamp(48px,8vh,96px);}
   .sp-r{padding-top:var(--gap-section);}
-  .case .sp-r{padding-top:var(--space-8);}
+  /* the first third is the home page's own; elsewhere the page starts at once */
+  .spread:not(.sp-home) > .sp-l{display:none;}
+  .cintro{grid-template-columns:minmax(0,1fr);}
+  .cintro .cside{margin-top:var(--space-5);}
 }
 @media(max-width:520px){.spread .results{grid-template-columns:1fr;}}
 
@@ -499,7 +504,7 @@ html.zoomed{overflow:hidden;}
    main column of the intro grid, or the prose measure. Both are restated here
    in units that do not follow font size, because the display line is four
    times the body size and 68ch of it would be a different width entirely. */
-h1.thesis-live{
+.thesis-live{
   max-width:min(
     calc((100% - var(--gap-column)) * var(--split-main-ratio)),
     var(--measure-prose-fixed)
@@ -510,7 +515,7 @@ h1.thesis-live{
 }
 @media(max-width:860px){
   /* the intro collapses to one column here, and the paragraph fills it */
-  h1.thesis-live{max-width:min(100%, var(--measure-prose-fixed));}
+  .thesis-live{max-width:min(100%, var(--measure-prose-fixed));}
 }
 .thesis-live .swap{
   display:inline-block;
@@ -519,7 +524,7 @@ h1.thesis-live{
 }
 .thesis-live .swap.out{opacity:0;}
 @media(prefers-reduced-motion:reduce){
-  h1.thesis-live,.thesis-live .swap{transition:none;}
+  .thesis-live,.thesis-live .swap{transition:none;}
 }
 
 .record{margin-top:clamp(110px,18vh,220px);}
@@ -812,7 +817,7 @@ footer{margin-top:clamp(96px,15vh,170px);padding-block:0 var(--space-9);backgrou
   footer .fcol{flex-direction:row;align-items:baseline;gap:var(--space-6);}
   footer .fcol a{font-size:var(--fs-13);}
   #main.spread + footer .fgrid,#main:has(> .spread) + footer .fgrid{
-    padding-left:calc(var(--page-margin) + (100% - 2 * var(--page-margin) - var(--sp-gap)) * 5 / 12 + var(--sp-gap));}
+    padding-left:calc(var(--page-margin) + (100% - 2 * var(--page-margin) - 2 * var(--sp-gap)) / 3 + var(--sp-gap));}
   #main{padding-bottom:0;}
   .sp-l{padding:0;}
   .sp-stick{
@@ -820,7 +825,7 @@ footer{margin-top:clamp(96px,15vh,170px);padding-block:0 var(--space-9);backgrou
     top:calc(var(--header-height) + var(--sp-pad));
     bottom:var(--sp-pad);
     left:var(--page-margin);
-    width:calc((100% - 2 * var(--page-margin) - var(--sp-gap)) * 5 / 12);
+    width:calc((100% - 2 * var(--page-margin) - 2 * var(--sp-gap)) / 3);
     overflow:hidden;scrollbar-width:none;
   }
 }
@@ -875,13 +880,6 @@ html.zoomed{scroll-snap-type:none;}
 /* home: the further projects by name only, so the four fit one screen */
 .sp-home .worklist .wd{display:none;}
 .sp-home .worklist .wentry{padding:var(--space-4) 0;}
-/* video: on a wide window the film and its notes sit side by side */
-@media(min-width:1001px){
-  .vfilm.slide{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(260px,1fr);gap:var(--gap-column);align-items:center;align-content:center;}
-  .vfilm.slide > *{max-width:none;}
-  .vfilm.slide > .embed{max-width:calc((var(--screen) - 2 * var(--sp-pad)) * 16 / 9);}
-  .vfilm.slide .vmeta{grid-template-columns:1fr;margin-top:0;}
-}
 .sp-home .worklist .wt{font-size:var(--fs-21);}
 .wslide .plate{max-height:calc(var(--screen) - 2 * var(--sp-pad) - 18.75rem);}
 @media(max-width:520px){.spread .results{gap:var(--space-5);}}
@@ -899,7 +897,7 @@ html.zoomed{scroll-snap-type:none;}
    two columns: what it is on the left, as wide as the portrait, the content
    on the right. On a phone the first screen becomes two: the portrait with the
    title, then the rest. */
-.sp-profile{--pcols:minmax(0,1fr) minmax(0,1.08fr);--pgap:clamp(40px,5vw,96px);}
+.sp-profile{--pcols:repeat(2,minmax(0,1fr));--pgap:var(--sp-gap);}
 .pscreen.slide{display:grid;grid-template-columns:var(--pcols);column-gap:var(--pgap);align-items:center;align-content:center;}
 .pcol{min-width:0;}
 .pcol > h2{margin:0 0 var(--space-4);}
@@ -914,15 +912,15 @@ html.zoomed{scroll-snap-type:none;}
 .p2 .pc-b:empty{display:none;}
 .pp-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;}
 .pp-h1{margin:0;font-family:var(--font-serif);font-weight:var(--weight-regular);
-  font-size:clamp(30px,min(3.2vw,6vh),50px);line-height:1.25;max-width:14ch;}
-.pp-about{margin:var(--space-6) 0 0;max-width:none;font-size:clamp(15px,2.4vh,19px);line-height:1.62;}
+  font-size:clamp(28px,min(2.6vw,5.2vh),46px);line-height:1.25;max-width:14ch;}
+.pp-about{margin:var(--space-6) 0 0;max-width:none;font-size:clamp(14px,min(1.45vw,2.4vh),19px);line-height:1.62;}
 .pp-sub{margin:var(--space-6) 0 var(--space-3);font-size:var(--fs-21);}
-.pp-list{list-style:none;margin:0;padding:0;max-width:none;font-size:clamp(14px,2vh,16px);line-height:1.57;}
+.pp-list{list-style:none;margin:0;padding:0;max-width:none;font-size:clamp(13px,min(1.3vw,2vh),16px);line-height:1.57;}
 .pp-list li{margin:0 0 6px;}
 .pc-about .plinks{margin-top:var(--space-5);}
 /* 2: names and roles only, close set */
-.ptl li{grid-template-columns:96px minmax(0,1fr);gap:var(--space-3);padding:0;margin:0 0 clamp(8px,1.5vh,14px);border:0;}
-.ptl .org{font-size:clamp(16px,2.3vh,19px);line-height:1.3;}
+.ptl li{grid-template-columns:84px minmax(0,1fr);gap:var(--space-3);padding:0;margin:0 0 clamp(6px,1.2vh,14px);border:0;}
+.ptl .org{font-size:clamp(15px,min(1.4vw,2.3vh),19px);line-height:1.3;}
 .ptl .rl{font-size:clamp(12px,1.75vh,14px);line-height:1.45;margin-top:2px;}
 .ptl .yr{padding-top:3px;}
 .p2.slide{grid-template-areas:"a c" "b c";grid-template-rows:auto auto;align-items:start;}
@@ -930,13 +928,21 @@ html.zoomed{scroll-snap-type:none;}
 .p2 .pc-rest{display:contents;}
 .p2 .pc-b{grid-area:b;}
 .p2 .pc-c{grid-area:c;}
-.p3 .pcol > p{font-size:clamp(15px,2.6vh,21px);line-height:1.62;margin-bottom:var(--space-4);}
+.p3 .pcol > p{font-size:clamp(14px,min(1.45vw,2.6vh),21px);line-height:1.62;margin-bottom:var(--space-4);}
 /* 4: nine pictures, square, as large as the screen allows */
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
   width:min(100%, calc(var(--screen) - 2 * var(--sp-pad)));justify-self:end;}
 .pg{margin:0;aspect-ratio:1;overflow:hidden;background:var(--surface-plate);}
 .pg img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in;}
 .p4.slide{align-items:start;}
+/* a narrow laptop or a tablet on its side: the columns are at their narrowest,
+   so the career path and the opening text come down a step to stay on one screen */
+@media(min-width:1001px) and (max-width:1199px){
+  .ptl li{grid-template-columns:70px minmax(0,1fr);gap:var(--space-2);}
+  .ptl .org{font-size:14px;}
+  .ptl .rl,.ptl .yr{font-size:12px;}
+  .pp-about{font-size:14px;}
+}
 @media(max-width:1000px){
   /* on a phone the two halves of a screen are swiped one after the other */
   .psplit.slide{display:block;min-height:0;padding:0;scroll-snap-align:none;scroll-snap-stop:normal;}
@@ -957,32 +963,30 @@ html.zoomed{scroll-snap-type:none;}
 .vhead h1.lede{margin:0;font-size:clamp(28px,2.6vw,42px);}
 .vhead .vintro{margin-top:var(--space-3);font-size:var(--fs-16);line-height:1.62;max-width:var(--measure-prose);}
 @media(min-width:1001px){
-  /* every film leaves room for the title line, so all of them are one size and
-     the first one still fits under the page title */
-  .vfilm.slide{--vtop:4.5rem;--filmw:calc((var(--screen) - 2 * var(--sp-pad) - var(--vtop)) * 16 / 9);
-    grid-template-columns:minmax(0,min(var(--filmw),68%)) minmax(260px,1fr);}
-  .vfilm.slide > .embed{max-width:none;}
-  /* the page title runs across the top of the first screen, the intro beside it */
-  .vfirst.slide{grid-template-rows:auto auto;row-gap:var(--space-5);}
-  .vfirst.slide .vhead{grid-column:1 / -1;grid-row:1;margin:0;
-    display:flex;align-items:baseline;column-gap:var(--gap-column);}
-  .vfirst.slide .vhead h1.lede{flex:none;}
-  .vfirst.slide .vhead .vintro{margin:0;max-width:none;}
-  .vfirst.slide > .embed{grid-column:1;grid-row:2;}
-  .vfirst.slide .vmeta{grid-column:2;grid-row:2;}
+  /* the film across the two thirds, as large as the screen allows; its notes
+     under it, the title in the first column, the words in the second. Every
+     film leaves room for the page title, so all of them are one size and the
+     first one still fits under it. */
+  .vfilm.slide{--vtop:4.5rem;}
+  .vfilm.slide > *{max-width:none;}
+  .vfilm.slide > .embed{width:100%;max-width:calc((var(--screen) - 2 * var(--sp-pad) - var(--vtop) - 11rem) * 16 / 9);}
+  .vfilm.slide .vmeta{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp-gap);}
+}
+@media(min-width:1001px) and (max-width:1199px){
+  /* the two thirds are narrow here, so the notes under a film run longer */
+  .vfilm.slide > .embed{max-width:calc((var(--screen) - 2 * var(--sp-pad) - var(--vtop) - 13rem) * 16 / 9);}
 }
 
-/* ---------- the left half holds still ----------
+/* ---------- the first third holds still ----------
    It never scrolls: what is on it is chosen to fit, and the type comes down a
    step on a short window rather than anything being cut. */
 @media(min-width:1001px){
-  .sp-stick,.ccard{overflow:hidden;}
-  .ccard{min-height:0;}
+  .sp-stick{overflow:hidden;}
 }
 @media(min-width:1001px) and (max-height:820px){
   .case h1.display{font-size:clamp(1.5rem,min(2.3vw,4.4vh),2.4rem);}
   .case .premise{font-size:clamp(15px,min(1.25vw,2.4vh),19px);}
-  .spread h1.lede{font-size:clamp(28px,min(2.9vw,5.4vh),46px);}
+  .spread .opening{font-size:clamp(28px,min(2.9vw,5.4vh),46px);}
   .hero .hello{font-size:clamp(28px,min(2.9vw,5.4vh),46px);}
   .sp-statement{font-size:14px;}
 }
@@ -1044,8 +1048,8 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
   .pcol > .pp-sub{margin-top:var(--space-6);}
 }
 /* A small phone: the home screens close up so each still fits */
-@media(max-width:620px) and (max-height:830px){
-  /* a short phone: the profile's opening list sits a little closer */
+@media(max-width:620px) and (max-height:830px),(min-width:1001px) and (max-width:1199px) and (max-height:760px){
+  /* a short phone, or a narrow and short laptop: the profile's opening list sits a little closer */
   .pcol > .pp-about{margin-top:var(--space-4);}
   .pcol > .pp-sub{margin-top:var(--space-5);}
   .pp-list li{margin-bottom:4px;}
@@ -1098,7 +1102,13 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
   font-size:clamp(30px,2.9vw,46px);line-height:var(--lh-display);letter-spacing:var(--track-display);
   color:var(--signal);
 }
-.sp-home .hero h1.thesis-live{font-size:clamp(22px,1.7vw,26px);}
+.hero .thesis-live{font-size:clamp(22px,1.7vw,26px);}
+/* away from home the greeting is the way back, in the same blue */
+.hello a{color:inherit;transition:opacity var(--dur-fast) var(--ease-precise);}
+.hello a:hover{opacity:.7;}
+/* on a wide window the greeting is there on every page, so the bar holds only
+   the menu; on a phone it keeps the name, the way home */
+@media(min-width:1001px){.nav .id{display:none;}}
 /* the current page is set in the hand, whose letters stand taller than the
    text face's; it is lowered a little so it sits level with the others */
 .nav a[aria-current]{position:relative;top:.25em;}
@@ -1123,13 +1133,13 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
              0 8px 16px -6px rgba(0,0,0,.22),
              0 28px 56px -20px rgba(0,0,0,.50);
 }
-/* on a wide window the home page's left half holds still and clips what spills
-   past it; it reaches 48px further out on three sides (and pads back in by the
-   same), so the shadow has room and nothing on it moves */
+/* on a wide window the first third holds still and clips what spills past it;
+   it reaches 48px further out on three sides (and pads back in by the same),
+   so the radio's shadow has room and nothing on it moves */
 @media(min-width:1001px){
-  .sp-home .sp-stick{
+  .sp-stick{
     left:calc(var(--page-margin) - 48px);
-    width:calc((100% - 2 * var(--page-margin) - var(--sp-gap)) * 5 / 12 + 96px);
+    width:calc((100% - 2 * var(--page-margin) - 2 * var(--sp-gap)) / 3 + 96px);
     bottom:calc(var(--sp-pad) - 48px);
     padding:0 48px 48px;
   }
@@ -1195,23 +1205,15 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
 /* a figure in the highlights, written by hand (words between slashes in data.js) */
 .pp-list .hand{font-family:var(--font-serif);font-weight:var(--weight-regular);font-size:1.2em;line-height:1;}
 
-/* ---------- work: the title opens the first project's screen ----------
-   On a wide window the title stays in the left half. Narrower, the left half
-   would be a screen holding only the title, so it goes, and the title sits
-   above the first project on that project's screen. */
-.wfirst{display:contents;}
-.wfirst > .wtitle{display:none;}
-@media(max-width:1000px){
-  .sp-work > .sp-l{display:none;}
-  .wfirst{
-    display:flex;flex-direction:column;justify-content:center;
-    box-sizing:border-box;min-height:var(--screen);padding-block:var(--sp-pad);
-    scroll-snap-align:start;scroll-snap-stop:always;
-  }
-  .wfirst > .wtitle{display:block;margin:0 0 var(--space-5);}
-  .spread .wfirst > .wentry.wslide{min-height:0;padding-block:0;scroll-snap-align:none;scroll-snap-stop:normal;}
-  .wfirst .wslide .plate{max-height:calc(var(--screen) - 2 * var(--sp-pad) - 18.75rem - 3.5rem);}
+/* ---------- work: the title opens the first project's screen ---------- */
+.wfirst{
+  display:flex;flex-direction:column;justify-content:center;
+  box-sizing:border-box;min-height:var(--screen);padding-block:var(--sp-pad);
+  scroll-snap-align:start;scroll-snap-stop:always;
 }
+.wfirst > .wtitle{display:block;margin:0 0 var(--space-5);}
+.spread .wfirst > .wentry.wslide{min-height:0;padding-block:0;scroll-snap-align:none;scroll-snap-stop:normal;}
+.wfirst .wslide .plate{max-height:calc(var(--screen) - 2 * var(--sp-pad) - 18.75rem - 3.5rem);}
 
 /* profile: the opening text keeps a reading width on a wide window rather than
    running to the edge of its half */

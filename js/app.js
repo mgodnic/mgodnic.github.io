@@ -358,16 +358,19 @@
      the HTML for anything that never runs this file. */
   // the headline always turns its line after the comma: "and" starts the second line
   var breakAfterComma = function (t) { return esc(t).replace(/,\s+/, ",<br>"); };
-  function thesisHTML(pr) {
+  // tag: h1 on the home page; elsewhere the page has its own h1 and the
+  // opening line, in the left third, is set the same but is not a heading
+  function thesisHTML(pr, tag) {
     var T = pr.thesisLive;
-    if (!T) return '<h1 class="lede">' + breakAfterComma(pr.thesis) + "</h1>";
-    return '<h1 class="lede thesis-live" aria-label="' + esc(pr.thesis) + '">' +
+    tag = tag || "h1";
+    if (!T) return "<" + tag + ' class="lede opening">' + breakAfterComma(pr.thesis) + "</" + tag + ">";
+    return "<" + tag + ' class="lede opening thesis-live" aria-label="' + esc(pr.thesis) + '">' +
       esc(T.opening) +
       '<span class="swap" data-slot="subject">' + esc(T.subjects[0]) + "</span>" +
       // three lines whatever the size: the subject ends the first
       "<br>" + breakAfterComma(T.middle.replace(/^\s+/, "")) +
       '<span class="swap" data-slot="ending">' + esc(T.endings[0]) + "</span>" +
-      esc(T.closing) + "</h1>";
+      esc(T.closing) + "</" + tag + ">";
   }
 
   function wireThesis() {
@@ -561,8 +564,8 @@
       } else b.textContent = text;
     });
     // the bar carries the control on every page but the one with the radio on it
-    var li = document.querySelector(".nav-radio");
-    if (li) li.hidden = !radio.audio || !!document.querySelector(".radio-btn");
+    var li = document.querySelector(".nav-radio"), box = document.querySelector(".radio-btn");
+    if (li) li.hidden = !radio.audio || !!(box && box.offsetParent);
   }
 
   function radioToggle() {
@@ -588,7 +591,8 @@
     if (!R || !R.url) return;
     document.querySelectorAll(".radio-btn, .radio-mini").forEach(function (b) { b.addEventListener("click", radioToggle); });
     radioLabel(radio.state);
-    if (!document.querySelector(".radio-btn")) return;
+    var box = document.querySelector(".radio-btn");
+    if (!box || !box.offsetParent) return;      // no box on this page, or not on this screen
 
     /* What is actually on air, read straight from NTS. It is one small public
        request and it fails quietly: if it does not answer, the line never
@@ -611,26 +615,50 @@
         var det = (now.embeds && now.embeds.details) || {};
         var show = det.name || now.broadcast_title;
         if (!show) return;
-        // show and place on their own lines
-        nowEl.textContent = "";
-        var a = document.createElement("span");
-        a.className = "radio-show";
-        a.textContent = show;
-        nowEl.appendChild(a);
-        if (det.location_long) {
-          var b = document.createElement("span");
-          b.className = "radio-loc";
-          b.textContent = det.location_long;
-          nowEl.appendChild(b);
-        }
-        nowEl.hidden = false;
+        try {
+          sessionStorage.setItem("nts-now", JSON.stringify({ show: show, loc: det.location_long || "", ends: Date.parse(now.end_timestamp) || 0 }));
+        } catch (e) {}
+        put(show, det.location_long);
         // look again when this show ends, and not more than once an hour
         var ends = Date.parse(now.end_timestamp);
         if (ends) again = setTimeout(loadListing,
           Math.min(Math.max(ends - Date.now() + 5000, 60000), 3600000));
       }).catch(function () { /* no listing, no line */ });
     }
+    // show and place on their own lines
+    function put(show, loc) {
+        nowEl.textContent = "";
+        var a = document.createElement("span");
+        a.className = "radio-show";
+        a.textContent = show;
+        nowEl.appendChild(a);
+        if (loc) {
+          var b = document.createElement("span");
+          b.className = "radio-loc";
+          b.textContent = loc;
+          nowEl.appendChild(b);
+        }
+        nowEl.hidden = false;
+    }
+    // the last reading, while its show is still on air, so the line is there from the start
+    try {
+      var last = JSON.parse(sessionStorage.getItem("nts-now") || "null");
+      if (last && last.show && last.ends > Date.now() && nowEl) put(last.show, last.loc);
+    } catch (e) {}
     loadListing();
+  }
+
+  /* ---------- the left third ----------
+     What the home page opens with, on every page and always the same: the
+     greeting, the opening line, the statement and the radio. It holds still
+     while each page builds in the two thirds beside it. Away from home the
+     greeting is the way back. */
+  function hero(isHome) {
+    var pr = S.profile, H = pr.home || {};
+    var hello = H.greeting ? (isHome ? esc(H.greeting) : '<a href="index.html">' + esc(H.greeting) + "</a>") : "";
+    return '<header class="hero">' + (hello ? '<p class="hello">' + hello + "</p>" : "") +
+      thesisHTML(pr, isHome ? "h1" : "div") +
+      '<p class="sp-statement">' + esc(H.statement || "") + "</p>" + radioLine(pr) + "</header>";
   }
 
   /* ---------- home ---------- */
@@ -676,8 +704,7 @@
       return (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0);
     }).slice(0, 4);
 
-    var left = '<header class="hero">' + (H.greeting ? '<p class="hello">' + esc(H.greeting) + "</p>" : "") + thesisHTML(pr) +
-      '<p class="sp-statement">' + esc(H.statement || "") + "</p>" + radioLine(pr) + "</header>";
+    var left = hero(true);
 
     var right =
       // in pairs: on a phone each pair shares one screen (see .hwpair)
@@ -724,14 +751,13 @@
       '<span class="wy">' + esc(p.years || p.year || "") + "</span></a>";
   }
 
-  // The title stays on the left; the projects and the record scroll past it.
-  // Below a wide window there is no left half to hold it, so the title opens
-  // the first project's screen instead (.wfirst) and no screen stands empty.
+  // The title opens the first project's screen (.wfirst), so no screen holds
+  // a title alone; the projects and the record follow.
   function work() {
     var list = visible().slice().sort(function (a, b) {
       return (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0);
     });
-    var left = '<h1 class="pagehead">Selected work</h1>';
+    var left = hero(false);
     var right = '<div class="worklist">' + list.map(function (p, i) {
       return i ? workSlide(p) : '<div class="wfirst"><h1 class="pagehead wtitle">Selected work</h1>' + workSlide(p) + "</div>";
     }).join("") + "</div>" + record();
@@ -927,14 +953,19 @@
     add("c-credits", "Credits", [credits]);
 
     var s = caseSteps(p);
-    var left =
-      '<div class="ccard">' +
+    // The opening screen of the two thirds: the title across both columns;
+    // under it the premise in the first, the facts and the index in the
+    // second. The pictures and the case follow, a screen at a time.
+    var card =
+      '<div class="slide ccover"><div class="cintro">' +
       '<h1 class="display">' + esc(p.headline || p.title) + "</h1>" +
+      '<div class="ccard">' +
       '<p class="cby">' + esc(p.byline || p.category) + "</p>" +
-      '<p class="premise">' + esc(p.premise) + "</p>" + caseFacts(p) +
+      '<p class="premise">' + esc(p.premise) + "</p>" +
       ((p.links || []).length ? '<p class="plinks">' + p.links.map(function (l) {
         return '<a class="go" href="' + esc(l[1]) + '" rel="noopener">' + esc(l[0]) + "</a>";
       }).join("") + "</p>" : "") + "</div>" +
+      '<div class="cside">' + caseFacts(p) +
       '<div class="cfoot"><nav class="cindex" aria-label="On this page">' +
       secs.map(function (x, i) {
         return '<a href="#' + x.id + '"' + (i === 0 ? ' aria-current="true"' : "") + ">" + x.title + "</a>";
@@ -942,15 +973,15 @@
       // Previous · 3 / 11 · Next — the arrow keys do the same
       '<p class="cstep"><a href="' + projectUrl(s.prev.id) + '" data-case-prev title="Previous project (left arrow key)">Previous</a>' +
       "<span>" + (s.i + 1) + " / " + s.n + "</span>" +
-      '<a href="' + projectUrl(s.next.id) + '" data-case-next title="Next project (right arrow key)">Next</a></p></div>';
+      '<a href="' + projectUrl(s.next.id) + '" data-case-next title="Next project (right arrow key)">Next</a></p></div></div></div></div>';
 
-    var right = secs.map(function (x, i) {
+    var right = card + secs.map(function (x, i) {
       return '<section id="' + x.id + '" class="csec">' + x.slides.map(function (h, j) {
         return slide((i && !j ? "<h2>" + x.title + "</h2>" : "") + h);
       }).join("") + "</section>";
     }).join("");
 
-    return nav("work.html") + spread(left, right, "sp-project case", "article") + footer();
+    return nav("work.html") + spread(hero(false), right, "sp-project case", "article") + footer();
   }
 
   /* Click a picture to see it large, on paper, as it sits on the page. The
@@ -1057,11 +1088,11 @@
         "</div></article>";
     }).join("");
 
-    return nav("video.html") + '<main id="main" class="shell reel">' +
+    return nav("video.html") + spread(hero(false),
       '<section class="band vlist">' + list + "</section>" +
       (V.note && todo ? '<p class="small todo-row" style="margin-top:var(--space-8)">' +
-        '<span class="todo">still needed</span> ' + esc(V.note) + "</p>" : "") +
-      "</main>" + footer();
+        '<span class="todo">still needed</span> ' + esc(V.note) + "</p>" : ""),
+      "sp-video reel") + footer();
   }
 
   /* ---------- profile ----------
@@ -1128,7 +1159,7 @@
         return '<figure class="pg"><img ' + imgSrc(x.src, SZ.plate) + ' alt="' + esc(x.alt || "") + '" loading="lazy" data-zoom></figure>';
       }).join(""))) : "";
 
-    return nav("profile.html") + '<main id="main" class="shell sp-profile">' + s1 + s2 + s3 + s4 + "</main>" + footer();
+    return nav("profile.html") + spread(hero(false), s1 + s2 + s3 + s4, "sp-profile") + footer();
   }
 
   /* ---------- lens ---------- */
@@ -1147,15 +1178,14 @@
       robots: "noindex, nofollow"      // a lens is sent to one employer, never published
     });
     var picks = L.projects.map(byId).filter(Boolean);
-    return nav("") + '<main id="main" class="shell">' +
-      '<header class="hero lenshead slide">' +
-      '<h1 class="display" style="font-size:clamp(34px,6vw,72px)">' + esc(S.profile.name) + "</h1>" +
-      '<p class="role">' + esc(S.profile.role) + "</p>" +
+    return nav("") + spread(hero(false),
+      '<header class="lenshead slide">' +
+      '<h1 class="display">' + esc(S.profile.name) + "</h1>" +
       '<p class="lede">' + esc(L.intro) + "</p></header>" +
       '<section class="reel">' + picks.map(function (p) { return slide(homePlate(p)); }).join("") + "</section>" +
       (L.showArchive ? '<section class="band slide"><div><p>' +
-        esc(S.archive.note) + '</p><a class="go" href="work.html#archive">The full record</a></div></div></section>' : "") +
-      "</main>" + footer();
+        esc(S.archive.note) + '</p><a class="go" href="work.html#archive">The full record</a></div></div></section>' : ""),
+      "sp-lens") + footer();
   }
 
 
