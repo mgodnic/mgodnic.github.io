@@ -300,9 +300,35 @@
       }).join("") + "</ul></nav>";
   }
 
+  /* ---------- light and dark ----------
+     The choice is kept on the device. The class is put on <html> by each page's
+     head before anything is drawn; the button in the footer flips it. */
+  function isDark() {
+    var r = document.documentElement;
+    return !!(r && r.classList && r.classList.contains("dark"));
+  }
+  function modeButton() {
+    var dark = isDark();
+    return '<button type="button" class="mode" aria-label="Switch to the ' + (dark ? "light" : "dark") +
+      ' version">' + (dark ? "Light" : "Dark") + "</button>";
+  }
+  function paintMode() {
+    var dark = isDark(), m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", dark ? "#121212" : "#e8e8e8");
+    [].forEach.call(document.querySelectorAll(".mode"), function (b) {
+      b.textContent = dark ? "Light" : "Dark";
+      b.setAttribute("aria-label", "Switch to the " + (dark ? "light" : "dark") + " version");
+    });
+  }
+  function setMode(dark) {
+    document.documentElement.classList.toggle("dark", dark);
+    try { localStorage.setItem("mode", dark ? "dark" : "light"); } catch (e) {}
+    paintMode();
+  }
+
   function footer() {
     var c = S.profile.contact;
-    return '<footer><div class="shell fgrid">' +
+    return '<footer><div class="shell fgrid">' + modeButton() +
       '<div class="fcol">' +
       '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>" +
       (c.linkedin ? '<a href="' + esc(c.linkedin) + '" rel="noopener">LinkedIn</a>' : "") +
@@ -1218,6 +1244,11 @@
   document.addEventListener("DOMContentLoaded", function () {
     document.body.classList.add("js");
     render(null);
+    paintMode();
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest(".mode");
+      if (b) setMode(!isDark());
+    });
 
     document.addEventListener("click", function (e) {
       if (!radioOn() || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
