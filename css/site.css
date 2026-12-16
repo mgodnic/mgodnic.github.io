@@ -26,7 +26,7 @@
   --ink-deep:#000000;
   --black:#000000;
   /* the one colour that is not a photograph's: the greeting on the home page */
-  --signal:#f02a00;
+  --signal:#0038ff;
 
   --text-primary:var(--black);
   --text-secondary:var(--black);
@@ -1088,11 +1088,11 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
    menu, on a phone too */
 .nav.nav-bare{left:auto;}
 
-/* the greeting above the opening line: the name's face and size, in red */
+/* the greeting above the opening line, in the hand, in a vivid blue */
 .hello{
-  margin:0 0 var(--space-5);
-  font-family:var(--font-sans);font-weight:var(--weight-regular);
-  font-size:var(--fs-18);letter-spacing:var(--track-serif);line-height:1.2;
+  margin:0 0 var(--space-4);
+  font-family:var(--font-serif);font-weight:var(--weight-regular);
+  font-size:clamp(22px,1.7vw,26px);line-height:1.2;
   color:var(--signal);
 }
 /* the current page is set in the hand, whose letters stand taller than the
