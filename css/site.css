@@ -54,7 +54,7 @@
   --fs-21:21px; --fs-26:26px; --fs-32:32px; --fs-38:38px; --fs-46:46px; --fs-56:56px; --fs-72:72px;
   --fs-lede:clamp(38px,5.4vw,72px);
   --fs-title:clamp(26px,3vw,38px);
-  --lh-display:1.2; --lh-title:1.2; --lh-heading:1.25; --lh-body:1.62; --lh-dense:1.5;
+  --lh-display:1.3; --lh-title:1.3; --lh-heading:1.35; --lh-body:1.75; --lh-dense:1.62;
   --track-display:0em; --track-title:0em; --track-heading:0em;
   --track-body:0em; --track-serif:0em;
 
@@ -157,11 +157,11 @@ a{color:inherit;text-decoration:none;}
 .nav .id{
   /* the one exception to the hand: the name is set in the text face */
   font-family:var(--font-sans);font-weight:var(--weight-regular);
-  font-size:var(--fs-21);letter-spacing:var(--track-serif);line-height:1.1;white-space:nowrap;
+  font-size:var(--fs-21);letter-spacing:var(--track-serif);line-height:1.2;white-space:nowrap;
 }
 .nav .id span{display:none;}
 .nav ul{margin:0;padding:0;list-style:none;display:flex;gap:var(--space-6);}
-.nav a{font-size:var(--fs-13);color:var(--text-quiet);line-height:1.55;}
+.nav a{font-size:var(--fs-13);color:var(--text-quiet);line-height:1.67;}
 .nav a[aria-current="page"]{color:var(--text-primary);}
 
 /* On a phone the bar stays pinned too, but it has to earn its keep: one line,
@@ -218,7 +218,7 @@ p{margin:0 0 var(--space-4);max-width:var(--measure-prose);font-size:var(--fs-16
   max-width:26ch;margin:0;color:var(--text-primary);text-wrap:balance;
 }
 .serif-note{font-family:var(--font-serif);font-style:normal;color:var(--text-tertiary);}
-.small{font-size:var(--fs-13);color:var(--text-quiet);line-height:1.55;}
+.small{font-size:var(--fs-13);color:var(--text-quiet);line-height:1.67;}
 
 /* ---------- home ---------- */
 .hero{padding-block:clamp(56px,9vh,112px) 0;}
@@ -231,7 +231,7 @@ p{margin:0 0 var(--space-4);max-width:var(--measure-prose);font-size:var(--fs-16
 @media(max-width:860px){.intro{grid-template-columns:1fr;gap:var(--space-6);}}
 .intro p{margin:0;max-width:var(--measure-prose);}
 .intro p+p{margin-top:var(--space-4);}
-.aside{font-size:var(--fs-14);line-height:1.6;color:var(--text-quiet);}
+.aside{font-size:var(--fs-14);line-height:1.72;color:var(--text-quiet);}
 .aside span{display:block;}
 .aside .gap{margin-top:var(--space-3);}
 
@@ -260,11 +260,11 @@ p{margin:0 0 var(--space-4);max-width:var(--measure-prose);font-size:var(--fs-16
   font-family:var(--font-serif);font-weight:var(--weight-regular);font-size:var(--fs-title);
   letter-spacing:var(--track-title);line-height:var(--lh-title);color:var(--text-primary);
 }
-.wentry .wd{font-size:var(--fs-16);line-height:1.55;color:var(--text-quiet);max-width:62ch;}
+.wentry .wd{font-size:var(--fs-16);line-height:1.67;color:var(--text-quiet);max-width:62ch;}
 .wentry .wy{font-size:var(--fs-13);color:var(--text-tertiary);text-align:right;white-space:nowrap;}
 /* the project's own name and who the client is, under the headline */
 .wentry .wb{display:block;margin-top:var(--space-2);font-family:var(--font-body);font-size:var(--fs-13);
-  line-height:1.5;letter-spacing:var(--track-body);color:var(--text-tertiary);}
+  line-height:1.62;letter-spacing:var(--track-body);color:var(--text-tertiary);}
 
 /* ---------- results — figures first, each saying what it was and for whom ---------- */
 .results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-7) var(--gap-column);}
@@ -274,7 +274,7 @@ p{margin:0 0 var(--space-4);max-width:var(--measure-prose);font-size:var(--fs-16
 .result .rf{display:block;font-family:var(--font-serif);font-weight:var(--weight-regular);
   font-size:clamp(2.6rem,5vw,4rem);line-height:1;letter-spacing:var(--track-display);
   color:var(--text-primary);margin-bottom:var(--space-4);}
-.result .rt{display:block;font-size:var(--fs-14);line-height:1.55;color:var(--text-quiet);max-width:36ch;
+.result .rt{display:block;font-size:var(--fs-14);line-height:1.67;color:var(--text-quiet);max-width:36ch;
   transition:color var(--dur-fast) var(--ease-precise);}
 a.result:hover .rt,a.result:focus-visible .rt{color:var(--text-secondary);}
 /* the profile's opening lines: what, for whom, how */
@@ -354,7 +354,7 @@ figure{margin:0;}
   gap:var(--space-3) var(--space-6);font-size:var(--fs-14);align-items:baseline;}
 .dmeta dt,.credits dt{font-size:var(--fs-13);color:var(--text-tertiary);
   text-transform:none;letter-spacing:var(--track-body);padding:0;background:none;}
-.dmeta dd,.credits dd{margin:0;padding:0;background:none;color:var(--text-secondary);line-height:1.5;}
+.dmeta dd,.credits dd{margin:0;padding:0;background:none;color:var(--text-secondary);line-height:1.62;}
 .credits{margin-top:var(--space-6);}
 
 .gallery{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(20px,3vw,44px);
@@ -390,7 +390,7 @@ ul.plain li{margin-bottom:var(--space-2);}
 /* home: the left half */
 .spread .hero{padding:0;position:relative;}
 .spread h1.lede{font-size:clamp(30px,2.9vw,46px);max-width:none;}
-.sp-statement{margin:var(--space-5) 0 0;font-size:15px;line-height:1.55;color:var(--text-secondary);}
+.sp-statement{margin:var(--space-5) 0 0;font-size:15px;line-height:1.67;color:var(--text-secondary);}
 .spread .aside{margin-top:var(--space-4);font-size:var(--fs-13);}
 .spread .radio{position:static;margin-top:var(--space-5);width:100%;max-width:440px;padding:clamp(16px,1.4vw,20px);}
 /* home: the right half — plates cropped to one shape, one under another */
@@ -420,7 +420,7 @@ ul.plain li{margin-bottom:var(--space-2);}
 .cfacts{margin:var(--space-6) 0 0;display:grid;grid-template-columns:72px minmax(0,1fr);
   gap:var(--space-2) var(--space-5);font-size:var(--fs-14);align-items:baseline;max-width:none;}
 .cfacts dt{font-size:var(--fs-13);color:var(--text-tertiary);}
-.cfacts dd{margin:0;color:var(--text-secondary);line-height:1.5;}
+.cfacts dd{margin:0;color:var(--text-secondary);line-height:1.62;}
 .cfacts .cn{display:block;color:var(--text-quiet);font-size:var(--fs-13);margin-top:2px;}
 .cfacts.ccred{margin-top:0;}
 /* the index: the section being read is in ink, the rest in sage */
@@ -440,7 +440,7 @@ ul.plain li{margin-bottom:var(--space-2);}
 /* the outcome: a figure, then each result as a sentence of its own */
 .cfig{margin:0 0 var(--space-5);}
 .couts{list-style:none;margin:0;padding:0;max-width:none;}
-.couts li{font-family:var(--font-serif);font-size:clamp(19px,1.5vw,23px);line-height:1.3;letter-spacing:var(--track-title);
+.couts li{font-family:var(--font-serif);font-size:clamp(19px,1.5vw,23px);line-height:1.4;letter-spacing:var(--track-title);
   color:var(--text-primary);padding:var(--space-3) 0;max-width:34ch;}
 /* In the frame the index and the stepper hold the foot of the card; when the
    card is taller than the window, only the card scrolls, the index stays. */
@@ -526,7 +526,7 @@ h1.thesis-live{
   font-weight:var(--weight-regular);font-size:var(--fs-18);letter-spacing:var(--track-heading);
   color:var(--text-primary);text-transform:none;}
 .alist{background:none;padding:0;display:block;font-size:var(--fs-16);
-  line-height:1.7;color:var(--text-quiet);}
+  line-height:1.82;color:var(--text-quiet);}
 .alist span:not(:last-child)::after{content:", ";}
 
 /* ---------- profile ---------- */
@@ -541,7 +541,7 @@ h1.thesis-live{
   letter-spacing:var(--track-serif);color:var(--text-primary);}
 .tl .rl{font-size:var(--fs-14);color:var(--text-quiet);}
 .tl .nt{font-size:var(--fs-14);margin-top:var(--space-2);max-width:none;color:var(--text-quiet);}
-.clientline{display:block;max-width:none;font-size:var(--fs-16);line-height:1.7;color:var(--text-quiet);}
+.clientline{display:block;max-width:none;font-size:var(--fs-16);line-height:1.82;color:var(--text-quiet);}
 .clientline span:not(:last-child)::after{content:", ";}
 .todo{font-size:var(--fs-12);font-style:normal;font-family:var(--font-serif);
   color:var(--text-tertiary);background:none;padding:0;margin-left:var(--space-2);text-transform:none;}
@@ -700,7 +700,7 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
 .cfield input,.cfield textarea{
   display:block;width:100%;border:0;border-radius:0;
   background:rgba(255,255,255,.07);
-  font-family:var(--font-body);font-size:var(--fs-16);line-height:1.5;
+  font-family:var(--font-body);font-size:var(--fs-16);line-height:1.62;
   color:var(--paper);outline:none;
   transition:background-color var(--dur-fast) var(--ease-precise);
 }
@@ -725,7 +725,7 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
   width:15px;height:15px;margin:2px 0 0;accent-color:var(--paper);
   flex:none;cursor:pointer;
 }
-.cconsent span{font-size:var(--fs-12);line-height:1.5;color:var(--sage);}
+.cconsent span{font-size:var(--fs-12);line-height:1.62;color:var(--sage);}
 
 /* errors are stated in words, in italic serif — never in red */
 .cerror{
@@ -871,7 +871,7 @@ html.zoomed{scroll-snap-type:none;}
   .vfilm.slide .vmeta{grid-template-columns:1fr;margin-top:0;}
 }
 .sp-home .worklist .wt{font-size:var(--fs-21);}
-.wslide .plate{max-height:calc(var(--screen) - 2 * var(--sp-pad) - 18rem);}
+.wslide .plate{max-height:calc(var(--screen) - 2 * var(--sp-pad) - 18.75rem);}
 @media(max-width:520px){.spread .results{gap:var(--space-5);}}
 
 /* ---------- no scrollbars ----------
@@ -891,7 +891,7 @@ html.zoomed{scroll-snap-type:none;}
 .pscreen.slide{display:grid;grid-template-columns:var(--pcols);column-gap:var(--pgap);align-items:center;align-content:center;}
 .pcol{min-width:0;}
 .pcol > h2{margin:0 0 var(--space-4);}
-.pcol > p{max-width:none;margin:0 0 var(--space-3);font-size:clamp(14px,2.05vh,17px);line-height:1.55;}
+.pcol > p{max-width:none;margin:0 0 var(--space-3);font-size:clamp(14px,2.05vh,17px);line-height:1.67;}
 .pcol > p:last-child{margin-bottom:0;}
 /* 1 */
 /* the portrait whole, in its own proportions, as tall as the screen allows */
@@ -900,23 +900,23 @@ html.zoomed{scroll-snap-type:none;}
   max-height:calc(var(--screen) - 2 * var(--sp-pad));cursor:zoom-in;}
 .pp-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;}
 .pp-h1{margin:0;font-family:var(--font-serif);font-weight:var(--weight-regular);
-  font-size:clamp(30px,min(3.2vw,6vh),50px);line-height:1.15;max-width:14ch;}
-.pp-about{margin:var(--space-5) 0 0;max-width:none;font-size:clamp(15px,2.4vh,19px);line-height:1.5;}
+  font-size:clamp(30px,min(3.2vw,6vh),50px);line-height:1.25;max-width:14ch;}
+.pp-about{margin:var(--space-6) 0 0;max-width:none;font-size:clamp(15px,2.4vh,19px);line-height:1.62;}
 .pp-sub{margin:var(--space-6) 0 var(--space-3);font-size:var(--fs-21);}
-.pp-list{list-style:none;margin:0;padding:0;max-width:none;font-size:clamp(14px,2vh,16px);line-height:1.45;}
+.pp-list{list-style:none;margin:0;padding:0;max-width:none;font-size:clamp(14px,2vh,16px);line-height:1.57;}
 .pp-list li{margin:0 0 6px;}
 .pc-about .plinks{margin-top:var(--space-5);}
 /* 2: names and roles only, close set */
 .ptl li{grid-template-columns:96px minmax(0,1fr);gap:var(--space-3);padding:0;margin:0 0 clamp(8px,1.5vh,14px);border:0;}
-.ptl .org{font-size:clamp(16px,2.3vh,19px);line-height:1.2;}
-.ptl .rl{font-size:clamp(12px,1.75vh,14px);line-height:1.35;margin-top:2px;}
+.ptl .org{font-size:clamp(16px,2.3vh,19px);line-height:1.3;}
+.ptl .rl{font-size:clamp(12px,1.75vh,14px);line-height:1.45;margin-top:2px;}
 .ptl .yr{padding-top:3px;}
 .p2.slide{grid-template-areas:"a c" "b c";grid-template-rows:auto auto;align-items:start;}
 .p2 .pc-a{grid-area:a;}
 .p2 .pc-rest{display:contents;}
 .p2 .pc-b{grid-area:b;}
 .p2 .pc-c{grid-area:c;}
-.p3 .pcol > p{font-size:clamp(15px,2.6vh,21px);line-height:1.5;margin-bottom:var(--space-4);}
+.p3 .pcol > p{font-size:clamp(15px,2.6vh,21px);line-height:1.62;margin-bottom:var(--space-4);}
 /* 4: nine pictures, square, as large as the screen allows */
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
   width:min(100%, calc(var(--screen) - 2 * var(--sp-pad)));justify-self:end;}
@@ -937,7 +937,7 @@ html.zoomed{scroll-snap-type:none;}
 /* ---------- video: every screen a film; the first carries the page title ---------- */
 .vhead{margin:0 0 var(--space-5);}
 .vhead h1.lede{margin:0;font-size:clamp(28px,2.6vw,42px);}
-.vhead .vintro{margin-top:var(--space-3);font-size:var(--fs-16);line-height:1.5;max-width:var(--measure-prose);}
+.vhead .vintro{margin-top:var(--space-3);font-size:var(--fs-16);line-height:1.62;max-width:var(--measure-prose);}
 @media(min-width:1001px){
   /* every film leaves room for the title line, so all of them are one size and
      the first one still fits under the page title */
@@ -974,9 +974,9 @@ html.zoomed{scroll-snap-type:none;}
 .cmine{margin-top:var(--space-6);}
 .cwith{margin-top:var(--space-7);}
 .cwith h3{margin:0 0 var(--space-3);font-family:var(--font-body);font-size:var(--fs-13);font-weight:var(--weight-regular);}
-.cbig{font-family:var(--font-serif);font-size:clamp(22px,min(2vw,3.6vh),32px);line-height:1.3;letter-spacing:var(--track-title);
+.cbig{font-family:var(--font-serif);font-size:clamp(22px,min(2vw,3.6vh),32px);line-height:1.4;letter-spacing:var(--track-title);
   color:var(--text-primary);max-width:26ch;margin:0;}
-.cmid{font-family:var(--font-serif);font-size:clamp(19px,min(1.6vw,3vh),26px);line-height:1.35;letter-spacing:var(--track-title);
+.cmid{font-family:var(--font-serif);font-size:clamp(19px,min(1.6vw,3vh),26px);line-height:1.45;letter-spacing:var(--track-title);
   color:var(--text-primary);max-width:40ch;margin:0;}
 /* the outcome: each result a short sentence, set a step under the figure */
 .slide .couts li{font-size:clamp(17px,min(1.35vw,2.6vh),21px);padding:var(--space-2) 0;max-width:44ch;}
@@ -995,7 +995,7 @@ html.zoomed{scroll-snap-type:none;}
 .case .cby + .premise{margin-top:var(--space-4);}
 /* while the radio plays, the bar carries its control on every other page */
 .nav-radio[hidden]{display:none;}
-.radio-mini{font:inherit;font-size:var(--fs-13);line-height:1.55;color:var(--text-primary);
+.radio-mini{font:inherit;font-size:var(--fs-13);line-height:1.67;color:var(--text-primary);
   background:none;border:0;padding:0;cursor:pointer;white-space:nowrap;}
 @media(max-width:620px){.radio-mini{font-size:var(--fs-12);}}
 @media(max-width:480px){.radio-mini{font-size:var(--fs-11);}}
@@ -1006,3 +1006,34 @@ html.zoomed{scroll-snap-type:none;}
 
 /* nothing is ever bold */
 b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight:var(--weight-regular);}
+
+/* A small laptop has the least room: there the lines close up a little, so
+   every screen still holds what it was given. */
+@media(min-width:1001px) and (max-width:1199px){
+  :root{--lh-display:1.2; --lh-title:1.2; --lh-heading:1.25; --lh-body:1.62; --lh-dense:1.5;}
+  .ptl .org{line-height:1.2;}
+  .ptl .rl{line-height:1.35;}
+  .cfacts dd,.cby{line-height:1.5;}
+  .record .alist{line-height:1.55;}
+}
+/* the first profile screen: room under the title and above the highlights */
+.pcol > .pp-about{margin:var(--space-6) 0 0;}
+.pcol > .pp-sub{margin:var(--space-7) 0 var(--space-3);}
+@media(max-width:1000px){
+  .pcol > .pp-about{margin-top:var(--space-5);}
+  .pcol > .pp-sub{margin-top:var(--space-6);}
+}
+/* A small phone: the home screens close up so each still fits */
+@media(max-width:620px) and (max-height:780px){
+  :root{--lh-display:1.2; --lh-title:1.2; --lh-heading:1.25; --lh-body:1.62; --lh-dense:1.5;}
+  .sp-home .worklist .wentry{padding:var(--space-3) 0;}
+  .sp-home .worklist .wt{font-size:var(--fs-18);}
+  .tl.brief li{grid-template-columns:76px minmax(0,1fr);gap:var(--space-3);padding:var(--space-2) 0;}
+  .results{row-gap:var(--space-4);}
+  .result .rf{font-size:34px;}
+  .result .rt{line-height:1.5;}
+  .sp-home .worklist .wt{font-size:17px;}
+  .slide p,.slide li{line-height:1.5;}
+  .record .alist{line-height:1.5;font-size:var(--fs-14);}
+  .record .agroup{margin-bottom:var(--space-4);}
+}

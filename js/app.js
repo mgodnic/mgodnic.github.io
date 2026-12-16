@@ -16,6 +16,11 @@
   // Placeholder text never reaches a visitor: an empty field, or one still
   // reading "TODO", is treated as absent and its section is left out.
   var real = function (t) { return !!t && !/^\s*TODO\b/.test(t); };
+  // a small phone holds less per screen, so long lists are cut into smaller pieces
+  var per = function (n) {
+    var small = typeof window.innerWidth === "number" && window.innerWidth <= 620 && window.innerHeight <= 780;
+    return small ? Math.round(n * 0.72) : n;
+  };
 
   /* What one page sets up on the window and the document ends when the next
      page is shown in its place (see go below), so nothing is wired twice. */
@@ -683,7 +688,7 @@
      selection is what to look at; this is proof of scale. Separating them onto
      two pages only made the second one easy to miss. */
   function record() {
-    var parts = chunk(S.archive.groups, 900, function (g) { return 160 + g.items.join(", ").length; });
+    var parts = chunk(S.archive.groups, per(900), function (g) { return 160 + g.items.join(", ").length; });
     return '<section class="band record" id="archive"><div class="slide">' +
       "<h2>The full record</h2>" +
       '<p class="lede">' + esc(S.archive.note) + "</p>" +
@@ -803,7 +808,7 @@
     var together = ctx && mine && p.context.length + p.roleDetail.length < 700;
     add("c-context", "Context", ctx ? [ctx + (together ? mine : "")] : []);
     if (mine && !together) add("c-role", "My role", ['<p class="cmid">' + esc(p.roleDetail) + "</p>"]);
-    add("c-approach", "Approach", chunk(steps, 950, len).map(function (g) { return g.map(para).join(""); }));
+    add("c-approach", "Approach", chunk(steps, per(950), len).map(function (g) { return g.map(para).join(""); }));
     add("c-material", "Material", rest.map(function (m) { return mediaHTML(p, m, SZ.plate); }));
     var credits = (p.credits || []).length ? '<dl class="cfacts ccred">' + p.credits.map(function (c) {
       return "<dt>" + esc(c[0]) + "</dt><dd>" + esc(c[1]) + "</dd>";
