@@ -660,8 +660,8 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
 
 /* ---------- contact dialog ----------
    A dark panel, like the radio: the two places on the site you operate rather
-   than read. Three fields and a consent line, nothing else — no borders, no
-   radii, and the one shadow this system permits. */
+   than read. Three fields and a consent line, nothing else. It floats under the
+   header (see the end of this file). */
 #contact-dialog{
   border:0;padding:0;background:transparent;
   max-width:min(460px,calc(100vw - var(--page-margin) * 2));width:100%;
@@ -1062,5 +1062,39 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
     width:calc((100% - 2 * var(--page-margin) - var(--sp-gap)) * 5 / 12 + 96px);
     bottom:calc(var(--sp-pad) - 48px);
     padding:0 48px 48px;
+  }
+}
+
+/* ---------- the contact panel floats ----------
+   Contact opens a floating window just under the header, on its right, with the
+   radio box's round corners and lift. It drops out of the bar and goes back up
+   into it. The page stays as it is around it; a click outside closes it. */
+#contact-dialog{
+  position:fixed;inset:auto;margin:0;
+  top:calc(var(--header-height) + 10px);
+  right:max(8px, calc(var(--page-margin) - var(--bar-in)), env(safe-area-inset-right, 0px));
+  width:min(400px, calc(100vw - 16px));max-width:none;max-height:none;
+  transform-origin:top right;
+}
+#contact-dialog::backdrop{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;}
+#contact-dialog > form,#contact-dialog > .cdone{
+  border-radius:16px;
+  padding:clamp(24px,2.2vw,30px);
+  max-height:calc(100vh - var(--header-height) - 20px);
+  max-height:calc(100svh - var(--header-height) - 20px);
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:none;
+  box-shadow:0 1px 2px rgba(0,0,0,.10),
+             0 8px 16px -6px rgba(0,0,0,.22),
+             0 28px 56px -20px rgba(0,0,0,.50);
+}
+#contact-dialog[open]{animation:cpanel-in .32s var(--ease-out);}
+#contact-dialog.closing{animation:cpanel-out .18s var(--ease-precise) forwards;}
+@keyframes cpanel-in{from{opacity:0;transform:translateY(-12px) scale(.96);}}
+@keyframes cpanel-out{to{opacity:0;transform:translateY(-10px) scale(.97);}}
+/* on a phone it takes the width of the bar above it */
+@media(max-width:620px){
+  #contact-dialog{
+    left:max(8px, calc(var(--page-margin) - var(--bar-in)));
+    width:auto;transform-origin:top center;
   }
 }

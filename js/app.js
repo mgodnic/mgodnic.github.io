@@ -150,7 +150,23 @@
       var first = form.querySelector("input");
       if (first) setTimeout(function () { first.focus(); }, 60);
     }
-    function close() { form.reset(); if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+    /* It goes back up into the header before it closes. Closed with the mouse,
+       the Contact link it returns to is not left outlined. */
+    function close(e) {
+      if (!dlg.open || dlg.classList.contains("closing")) return;
+      var byPointer = !!(e && e.detail > 0), finished = false, t;
+      function finish() {
+        if (finished) return;
+        finished = true; clearTimeout(t);
+        dlg.removeEventListener("animationend", finish);
+        dlg.classList.remove("closing");
+        form.reset(); if (dlg.close) dlg.close(); else dlg.removeAttribute("open");
+        if (byPointer && document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      }
+      dlg.addEventListener("animationend", finish);
+      t = setTimeout(finish, 300);
+      dlg.classList.add("closing");
+    }
 
     function showDone(how) {
       var sent = how === "sent";
@@ -166,8 +182,9 @@
       a.addEventListener("click", open);
     });
     dlg.querySelectorAll(".cclose").forEach(function (b) { b.addEventListener("click", close); });
-    // clicking the veil closes it
-    dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
+    // a click outside the panel closes it, and so does Escape, both with the animation
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) close(e); });
+    dlg.addEventListener("cancel", function (e) { e.preventDefault(); close(); });
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
