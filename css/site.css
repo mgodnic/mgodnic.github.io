@@ -5,8 +5,8 @@
    or mortar · tags, chips, badges · buttons (actions are text) · numbered sections ·
    accent colour or panels · shadows · uppercase micro-labels · drawn marks ·
    underlines or arrows (a link shows itself by tone).
-   The one exception is the glass of the header and footer: a soft shadow and a
-   faint light edge, so the frame sits in front and the page passes behind it.
+   The one exception is the glass of the header: a soft shadow and a faint
+   light edge, so it sits in front and the page passes behind it.
 
    Structure comes from space, scale and value. */
 
@@ -92,7 +92,7 @@
   --ease-out:cubic-bezier(.16,1,.3,1);
 }
 
-/* The dark version. The site is light; a visitor who picks "Dark" in the footer
+/* The dark version. The site is light; a visitor who picks "Dark" in the header
    gets this, remembered on their device (set on <html> before the first paint,
    see each page's head). Paper and ink trade places; the photographs stay as
    they are. */
@@ -775,55 +775,40 @@ footer{margin-top:clamp(96px,15vh,170px);padding-block:0 var(--space-9);backgrou
 
 
 /* ---------- the frame ----------
-   From 1001px the page is a frame: the header holds the top of the window, the
-   footer holds the foot, and on a spread the left half holds still between
-   them. Only the right half moves. The page itself still scrolls, so the wheel
-   works wherever the pointer is. A left half taller than the frame — only on a
-   short window — scrolls inside itself rather than being cut off. On a phone
-   there is no frame: the page scrolls as one and the footer ends it. */
+   From 1001px the header holds the top of the window and the page runs open to
+   its foot. On a spread the left half holds still and only the right half moves.
+   The page itself still scrolls, so the wheel works wherever the pointer is. A
+   left half taller than the window (only on a short one) scrolls inside itself
+   rather than being cut off. The footer is the last thing on the page, under the
+   right half; on a phone the page scrolls as one and the footer ends it. */
 @media(min-width:1001px){
-  footer{
-    position:fixed;left:0;right:0;bottom:0;z-index:200;
-    margin:0;padding:0;min-height:var(--footer-height);
-    display:flex;align-items:center;background:var(--surface-page);
-  }
+  footer{margin:0;padding:var(--space-7) 0;scroll-snap-align:end;}
   footer .fgrid{width:100%;align-items:baseline;flex-wrap:nowrap;}
   footer .fcol{flex-direction:row;align-items:baseline;gap:var(--space-6);}
   footer .fcol a{font-size:var(--fs-13);}
-  #main{padding-bottom:calc(var(--footer-height) + var(--space-9));}
+  #main.spread + footer .fgrid,#main:has(> .spread) + footer .fgrid{
+    padding-left:calc(var(--page-margin) + (100% - 2 * var(--page-margin) - var(--sp-gap)) * 5 / 12 + var(--sp-gap));}
+  #main{padding-bottom:0;}
   .sp-l{padding:0;}
   .sp-stick{
     position:fixed;
     top:calc(var(--header-height) + var(--sp-pad));
-    bottom:calc(var(--footer-height) + var(--space-4));
+    bottom:var(--sp-pad);
     left:var(--page-margin);
     width:calc((100% - 2 * var(--page-margin) - var(--sp-gap)) * 5 / 12);
     overflow:hidden;scrollbar-width:none;
-  }
-}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  @media(min-width:1001px){
-    footer{
-      background:color-mix(in srgb, var(--paper-light) 46%, transparent);
-      -webkit-backdrop-filter:blur(40px) saturate(1.9) brightness(1.05);
-      backdrop-filter:blur(40px) saturate(1.9) brightness(1.05);
-      box-shadow:inset 0 1px 0 color-mix(in srgb, var(--white) 45%, transparent),
-                 0 -16px 36px -20px color-mix(in srgb, var(--ink-deep) 34%, transparent);
-    }
   }
 }
 
 /* ---------- screens ----------
    The site moves like a reel. Every page is a run of screens, and each swipe,
    wheel turn or arrow key lands on the next one, never between two. A screen
-   is the window less the header and, from 1001px, the footer. A screen with
+   is the window less the header. A screen with
    more on it than fits (the full record, a long card on a phone) scrolls
    within itself before the next one takes over. */
 :root{--screen:calc(100vh - var(--header-height));}
-@media(min-width:1001px){:root{--screen:calc(100vh - var(--header-height) - var(--footer-height));}}
 @supports (height:100svh){
   :root{--screen:calc(100svh - var(--header-height));}
-  @media(min-width:1001px){:root{--screen:calc(100svh - var(--header-height) - var(--footer-height));}}
 }
 html{scroll-snap-type:y mandatory;scroll-padding-top:var(--header-height);}
 html.zoomed{scroll-snap-type:none;}
@@ -856,10 +841,6 @@ html.zoomed{scroll-snap-type:none;}
 .wslide .wy{text-align:left;margin-top:var(--space-2);}
 .asearch{font-family:var(--font-sans);font-size:var(--fs-15);background:none;border:0;
   border-bottom:1px solid var(--text-tertiary);color:var(--text-primary);padding:7px 2px;min-width:260px;}
-@media(min-width:1001px){
-  html{scroll-padding-bottom:var(--footer-height);}
-  #main{padding-bottom:var(--footer-height);}
-}
 /* on a phone the left half (the card, the title) is the first screen */
 @media(max-width:1000px){
   .spread > .sp-l{min-height:var(--screen);display:flex;flex-direction:column;justify-content:center;
@@ -1060,24 +1041,22 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
   background:none;border:0;padding:0;cursor:pointer;text-align:left;white-space:nowrap;
   transition:opacity var(--dur-fast) var(--ease-precise);}
 .mode:hover{opacity:.5;}
-@media(min-width:1001px){footer .mode{font-size:var(--fs-13);}}
+.nav .mode{font-size:var(--fs-13);color:var(--text-quiet);}
+@media(min-width:621px){footer .mode{display:none;}}
+@media(max-width:620px){.nav-mode{display:none;}}
 html.dark .skip:focus{background:var(--surface-page);}
-/* the glass turns smoked: the same blur, a dark tint and a fainter edge */
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  html.dark .nav{
-    background:color-mix(in srgb, var(--night) 58%, transparent);
-    -webkit-backdrop-filter:blur(40px) saturate(1.6) brightness(.9);
-    backdrop-filter:blur(40px) saturate(1.6) brightness(.9);
-    box-shadow:inset 0 -1px 0 rgba(255,255,255,.06), 0 16px 36px -20px rgba(0,0,0,.7);
-  }
-  @media(min-width:1001px){
-    html.dark footer{
-      background:color-mix(in srgb, var(--night) 58%, transparent);
-      -webkit-backdrop-filter:blur(40px) saturate(1.6) brightness(.9);
-      backdrop-filter:blur(40px) saturate(1.6) brightness(.9);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 -16px 36px -20px rgba(0,0,0,.7);
-    }
-  }
+/* In the dark version the header stays light: it keeps the light palette and
+   is solid, so the dark page passing underneath does not grey it, and Safari
+   paints the strip under the clock in the same light. */
+html.dark .nav{
+  color-scheme:light;
+  --text-primary:var(--black);--text-secondary:var(--black);
+  --text-tertiary:var(--black);--text-quiet:var(--black);
+  --surface-page:var(--paper);--focus-ring:var(--black);
+  --selection-bg:var(--ink);--selection-fg:var(--paper);
+  color:var(--black);
+  background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:0 16px 36px -20px rgba(0,0,0,.7);
 }
 /* the radio box stays the inverse of the page: on the dark page it is light */
 html.dark .radio{background:var(--paper);color:var(--ink);--focus-ring:var(--ink);}
@@ -1087,3 +1066,5 @@ html.dark .radio-q,html.dark .radio-now,
 html.dark .radio-btn[data-state="connecting"],html.dark .radio-btn[data-state="error"]{color:var(--sage-deep);}
 /* the contact panel lifts a step off the dimmed dark page */
 html.dark #contact-dialog > form,html.dark #contact-dialog > .cdone{background:#1f1f1f;}
+/* a narrow tablet holds the menu, the radio and the switch on one line */
+@media(min-width:621px) and (max-width:800px){.nav ul{gap:var(--space-5);}}

@@ -297,12 +297,13 @@
       items.map(function (i) {
         var cur = i[0] === active ? ' aria-current="page"' : "";
         return '<li><a href="' + i[0] + '"' + cur + '>' + i[1] + "</a></li>";
-      }).join("") + "</ul></nav>";
+      }).join("") + '<li class="nav-mode">' + modeButton() + "</li></ul></nav>";
   }
 
   /* ---------- light and dark ----------
      The choice is kept on the device. The class is put on <html> by each page's
-     head before anything is drawn; the button in the footer flips it. */
+     head before anything is drawn; the button in the header (on a phone, in
+     the footer) flips it. */
   function isDark() {
     var r = document.documentElement;
     return !!(r && r.classList && r.classList.contains("dark"));
@@ -313,8 +314,7 @@
       ' version">' + (dark ? "Light" : "Dark") + "</button>";
   }
   function paintMode() {
-    var dark = isDark(), m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", dark ? "#121212" : "#e8e8e8");
+    var dark = isDark();   // the header stays light, so the browser's own colour stays light too
     [].forEach.call(document.querySelectorAll(".mode"), function (b) {
       b.textContent = dark ? "Light" : "Dark";
       b.setAttribute("aria-label", "Switch to the " + (dark ? "light" : "dark") + " version");
