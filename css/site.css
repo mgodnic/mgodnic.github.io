@@ -25,6 +25,8 @@
   --ink:#000000;
   --ink-deep:#000000;
   --black:#000000;
+  /* the one colour that is not a photograph's: the greeting on the home page */
+  --signal:#f02a00;
 
   --text-primary:var(--black);
   --text-secondary:var(--black);
@@ -1078,9 +1080,20 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
 }
 @media(max-width:620px){.nav{padding-top:10px;}}
 /* from a tablet up the bar is only as long as what it holds, and sits on the
-   left: the name, a clear gap, then the menu */
+   right, its last word on the page margin: the name, a clear gap, the menu */
 @media(min-width:621px){
-  .nav{right:auto;justify-content:flex-start;gap:var(--space-8);}
+  .nav{left:auto;justify-content:flex-start;gap:var(--space-8);}
+}
+/* on the home page the name is in the greeting, so the bar holds only the
+   menu, on a phone too */
+.nav.nav-bare{left:auto;}
+
+/* the greeting above the opening line: the name's face and size, in red */
+.hello{
+  margin:0 0 var(--space-5);
+  font-family:var(--font-sans);font-weight:var(--weight-regular);
+  font-size:var(--fs-18);letter-spacing:var(--track-serif);line-height:1.2;
+  color:var(--signal);
 }
 /* the current page is set in the hand, whose letters stand taller than the
    text face's; it is lowered a little so it sits level with the others */

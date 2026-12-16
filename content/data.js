@@ -190,6 +190,8 @@ window.SITE = {
     /* What the home page shows above the work. Keep it short — this is the
        thirty-second version for someone deciding whether to keep reading. */
     home: {
+      /* set in red above the opening line on the home page */
+      greeting: "Hi, I’m Mitja.",
       statement: "I'm an art director and executive producer, eight years a partner at a design, communication and production studio in Ljubljana, for ministries, national museums and companies across the region. Before that, a journalist, and four years inside European institutions.",
       capabilities: [
         { title: "Direction", text: "Concept, art direction and brand architecture: naming, identity systems, campaign ideas that hold across print, screen, film and space." },

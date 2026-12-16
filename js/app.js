@@ -326,10 +326,12 @@
   }
 
   /* ---------- chrome ---------- */
-  function nav(active) {
+  // bare: the home page greets by name in the page itself, so its bar holds
+  // only the menu
+  function nav(active, bare) {
     var items = [["work.html", "Work"], ["video.html", "Video"], ["profile.html", "Profile"], ["#contact", "Contact"]];
-    return '<nav class="nav shell" aria-label="Primary">' +
-      '<a class="id" href="index.html">' + esc(S.profile.name) + '<span>' + esc(S.profile.role) + '</span></a><ul>' +
+    return '<nav class="nav shell' + (bare ? " nav-bare" : "") + '" aria-label="Primary">' +
+      (bare ? "" : '<a class="id" href="index.html">' + esc(S.profile.name) + '<span>' + esc(S.profile.role) + "</span></a>") + "<ul>" +
       '<li class="nav-radio" hidden><button type="button" class="radio-mini"></button></li>' +
       items.map(function (i) {
         var cur = i[0] === active ? ' aria-current="page"' : "";
@@ -673,7 +675,7 @@
       return (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0);
     }).slice(0, 4);
 
-    var left = '<header class="hero">' + thesisHTML(pr) +
+    var left = '<header class="hero">' + (H.greeting ? '<p class="hello">' + esc(H.greeting) + "</p>" : "") + thesisHTML(pr) +
       '<p class="sp-statement">' + esc(H.statement || "") + "</p>" + radioLine(pr) + "</header>";
 
     var right =
@@ -696,7 +698,7 @@
 
       '<section class="slide"><h2>Career Path</h2><ul class="tl brief">' + careerBrief(S.career.length) + "</ul></section>";
 
-    return nav("index.html") + spread(left, right, "sp-home") + footer();
+    return nav("index.html", true) + spread(left, right, "sp-home") + footer();
   }
 
   /* ---------- work ---------- */
