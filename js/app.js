@@ -101,6 +101,18 @@
       : '<span class="photo">' + img + "</span>";
   }
 
+  /* Full years from a date (YYYY-MM-DD) to today: a figure that keeps itself
+     up to date, as in "More than {years} years". */
+  function yearsSince(iso) {
+    var p = String(iso).split("-").map(Number), now = new Date();
+    var y = now.getFullYear() - p[0], m = now.getMonth() + 1;
+    if (m < p[1] || (m === p[1] && now.getDate() < p[2])) y--;
+    return y;
+  }
+  function achievement(t) {
+    return typeof t === "string" ? t : String(t.text).replace("{years}", yearsSince(t.since));
+  }
+
   /* ---------- contact dialog ---------- */
   function contactDialog() {
     var c = S.profile.contact;
@@ -1022,7 +1034,7 @@
         '<h1 class="pp-h1"><span class="pp-name">' + esc(pr.name) + ", </span>" + esc(pr.role) + "</h1>" +
         (pr.positioning ? '<p class="pp-about">' + esc(pr.positioning) + "</p>" : "") +
         ((pr.achievements || []).length ? '<h2 class="pp-sub">Highlights</h2><ul class="pp-list">' +
-          pr.achievements.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
+          pr.achievements.map(function (t) { return "<li>" + esc(achievement(t)) + "</li>"; }).join("") + "</ul>" : "") +
         '<p class="plinks">' +
         (pr.cv ? '<a class="go" href="' + esc(pr.cv) + '" download>Download CV (PDF)</a>' : "") + "</p>"));
 

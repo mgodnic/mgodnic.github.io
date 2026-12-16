@@ -82,6 +82,10 @@ window.SITE = {
        line: the screen has to hold all of it. */
     field: "Brand systems, campaigns, live events and film",
     achievements: [
+      /* counts itself: full years since 16 Dec 2017, so it read 9 on
+         16 Dec 2026 and goes up by one on that date every year */
+      { text: "More than {years} years as partner running Top Stories, bringing together production, creative direction and leadership",
+        since: "2017-12-16" },
       "Silver, Slovenian Advertising Festival 2025, for Triglav",
       "78.8% average viewership for Triglav's internal films",
       "SAP Central and Eastern Europe's annual events, four years running",
