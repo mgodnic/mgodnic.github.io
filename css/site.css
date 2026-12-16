@@ -922,15 +922,19 @@ html.zoomed{scroll-snap-type:none;}
 .vhead h1.lede{margin:0;font-size:clamp(28px,2.6vw,42px);}
 .vhead .vintro{margin-top:var(--space-3);font-size:var(--fs-16);line-height:1.5;max-width:var(--measure-prose);}
 @media(min-width:1001px){
-  .vfilm.slide{--filmw:calc((var(--screen) - 2 * var(--sp-pad)) * 16 / 9);
+  /* every film leaves room for the title line, so all of them are one size and
+     the first one still fits under the page title */
+  .vfilm.slide{--vtop:4.5rem;--filmw:calc((var(--screen) - 2 * var(--sp-pad) - var(--vtop)) * 16 / 9);
     grid-template-columns:minmax(0,min(var(--filmw),68%)) minmax(260px,1fr);}
   .vfilm.slide > .embed{max-width:none;}
-  /* the first film is the same size as the rest; the page title sits beside it,
-     over the film's own notes */
-  .vfirst.slide{grid-template-rows:auto auto;row-gap:var(--space-6);}
-  .vfirst.slide > .embed{grid-column:1;grid-row:1 / span 2;align-self:center;}
-  .vfirst.slide .vhead{grid-column:2;grid-row:1;align-self:end;margin:0;}
-  .vfirst.slide .vmeta{grid-column:2;grid-row:2;align-self:start;}
+  /* the page title runs across the top of the first screen, the intro beside it */
+  .vfirst.slide{grid-template-rows:auto auto;row-gap:var(--space-5);}
+  .vfirst.slide .vhead{grid-column:1 / -1;grid-row:1;margin:0;
+    display:flex;align-items:baseline;column-gap:var(--gap-column);}
+  .vfirst.slide .vhead h1.lede{flex:none;}
+  .vfirst.slide .vhead .vintro{margin:0;max-width:none;}
+  .vfirst.slide > .embed{grid-column:1;grid-row:2;}
+  .vfirst.slide .vmeta{grid-column:2;grid-row:2;}
 }
 
 /* ---------- the left half holds still ----------
