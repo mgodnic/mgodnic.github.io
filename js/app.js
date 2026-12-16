@@ -987,8 +987,7 @@
         ((pr.achievements || []).length ? '<h2 class="pp-sub">Highlights</h2><ul class="pp-list">' +
           pr.achievements.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
         '<p class="plinks">' +
-        (pr.cv ? '<a class="go" href="' + esc(pr.cv) + '" download>Download CV (PDF)</a>' : "") +
-        '<a class="go" href="#contact">Get in touch</a></p>'));
+        (pr.cv ? '<a class="go" href="' + esc(pr.cv) + '" download>Download CV (PDF)</a>' : "") + "</p>"));
 
     // 2: career path and education, by name and role only
     var career = S.career.slice().sort(function (a, b) {
