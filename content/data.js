@@ -86,7 +86,7 @@ window.SITE = {
          16 Dec 2026 and goes up by one on that date every year */
       { text: "More than {years} years as partner running Top Stories, bringing together production, creative direction and leadership",
         since: "2017-12-16" },
-      "Silver, Slovenian Advertising Festival 2025, for Triglav Insurance Group",
+      "Silver, Slovenian Advertising Festival 2025, and Bronze, European Excellence Awards 2026, for Triglav Insurance Group",
       "Producing SAP Central and Eastern Europe's annual events, four years running",
       "More than 130 clients in my career, across the private and public sectors, from corporations to start-ups"
     ],
@@ -332,6 +332,7 @@ window.SITE = {
   ],
 
   recognition: [
+    { year: "2026", what: "Bronze, European Excellence Awards, Employee Voice & Advocacy", forWhat: "Triglav Insurance, Triglav Brand Awards" },
     { year: "2025", what: "Silver, Slovenian Advertising Festival", forWhat: "Triglav Insurance, internal communication formats" },
     { year: "2025", what: "Finalist, Marketing Excellence", forWhat: "Triglav Insurance" }
   ],
@@ -684,6 +685,7 @@ window.SITE = {
         "New formats averaged 50% higher viewership than 2023",
         "18 episodes of Triglav Ekspres produced",
         "Silver, Slovenian Advertising Festival",
+        "Bronze, European Excellence Awards 2026, Employee Voice & Advocacy, for the Triglav Brand Awards",
         "Finalist, Marketing Excellence"
       ],
       links: [["Case study", "https://capital-h.eu/triglav_case_study/Triglav%20Case%20Study.dc.html"]],
