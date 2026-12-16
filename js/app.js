@@ -498,8 +498,17 @@
       state === "playing" ? "Pause " + station :
       state === "error" ? station + " is not answering" :
       "Play " + station;
+    var short =
+      state === "connecting" ? "Connecting…" :
+      state === "playing" ? "Pause" :
+      state === "error" ? "Not answering" : "Play";
     document.querySelectorAll(".radio-btn, .radio-mini").forEach(function (b) {
-      b.dataset.state = state; b.textContent = text;
+      b.dataset.state = state;
+      if (b.classList.contains("radio-mini")) {
+        // the bar has less room on a narrow phone: there it shows the short form
+        b.innerHTML = '<span class="rfull">' + esc(text) + '</span><span class="rshort">' + esc(short) + "</span>";
+        b.setAttribute("aria-label", text);
+      } else b.textContent = text;
     });
     // the bar carries the control on every page but the one with the radio on it
     var li = document.querySelector(".nav-radio");
