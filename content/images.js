@@ -8,25 +8,7 @@ window.IMAGES = {
    1080
   ]
  },
- "assets/ekultura/event-01.jpg": {
-  "r": 1.5,
-  "w": [
-   640,
-   1280,
-   1920,
-   2400
-  ]
- },
- "assets/ekultura/event-02.jpg": {
-  "r": 1.5,
-  "w": [
-   640,
-   1280,
-   1920,
-   2400
-  ]
- },
- "assets/ekultura/event-03.jpg": {
+ "assets/ekultura/cloth.jpg": {
   "r": 1.5,
   "w": [
    640,
@@ -44,12 +26,49 @@ window.IMAGES = {
    2400
   ]
  },
- "assets/ekultura/tote.jpg": {
-  "r": 0.5827,
+ "assets/ekultura/leaflet.jpg": {
+  "r": 1.7778,
   "w": [
    640,
    1280,
-   1282
+   1920,
+   2400
+  ]
+ },
+ "assets/ekultura/one-pagers.jpg": {
+  "r": 1.5,
+  "w": [
+   640,
+   1280,
+   1920,
+   2400
+  ]
+ },
+ "assets/ekultura/social-archive.jpg": {
+  "r": 1.6417,
+  "w": [
+   640,
+   1280,
+   1920,
+   2218
+  ]
+ },
+ "assets/ekultura/social-launch.jpg": {
+  "r": 1.6395,
+  "w": [
+   640,
+   1280,
+   1920,
+   2215
+  ]
+ },
+ "assets/ekultura/tote-worn.jpg": {
+  "r": 1.5,
+  "w": [
+   640,
+   1280,
+   1920,
+   2400
   ]
  },
  "assets/equality_key.png": {
@@ -129,13 +148,6 @@ window.IMAGES = {
   "w": [
    640,
    1080
-  ]
- },
- "assets/key-images/mk.png": {
-  "r": 1.0,
-  "w": [
-   640,
-   1000
   ]
  },
  "assets/key-images/triglav.jpg": {

@@ -608,7 +608,7 @@ window.SITE = {
 
     {
       id: "ekultura",
-      homeImage: "assets/ekultura/tote.jpg", homeFocus: "50% 66%",
+      homeImage: "assets/ekultura/tote-worn.jpg", homeFocus: "50% 55%",
       pageTitle: "e-Kultura, national culture portal launch",
       pageDescription: "The launch of e-Kultura, Slovenia's national culture portal, for the Ministry of Culture, held together by one typographic joke. Executive Producer, 2026.",
       tile: "#d6fa53",
@@ -638,15 +638,15 @@ window.SITE = {
         "Three one-pagers, a perforated leaflet-index, digital banners and a social system",
         "Merchandise carrying the campaign line"
       ],
-      images: [
-        "assets/key-images/mk.png",
-        "assets/ekultura/tote.jpg",
-        "assets/ekultura/event-03.jpg",
-        "assets/ekultura/event-04.jpg",
-        "assets/ekultura/event-01.jpg",
-        "assets/ekultura/event-02.jpg"
+      images: ["assets/ekultura/tote-worn.jpg"],
+      gallery: [
+        { src: "assets/ekultura/one-pagers.jpg", caption: "Three one-pagers: for the public, for creators and for institutions" },
+        { src: "assets/ekultura/leaflet.jpg", caption: "The perforated leaflet-index, both sides" },
+        { src: "assets/ekultura/cloth.jpg", caption: "Microfibre cloth carrying the campaign line" },
+        { src: "assets/ekultura/social-archive.jpg", caption: "Social posts built on archive portraits and the logo's pixel mark" },
+        { src: "assets/ekultura/social-launch.jpg", caption: "Posts for the day the portal went live" },
+        { src: "assets/ekultura/event-04.jpg", caption: "The launch conference, 19 June 2026" }
       ],
-      fit: "contain", plateBg: "#cd5528",
     },
 
     {
