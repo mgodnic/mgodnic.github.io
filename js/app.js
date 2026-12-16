@@ -960,87 +960,67 @@
      who, what, where, which languages, the CV and the ways to get in touch,
      with an index of the page at its foot. The right half runs the record
      first — career, education, awards — and the person after it. */
+  /* Four screens, as drawn: the portrait with about and highlights; career
+     and education; how I work and background; the photographs. */
   function profile() {
     var pr = S.profile, c = pr.contact || {};
     var endOf = function (x) { return parseInt(x.to, 10) || parseInt(x.from, 10) || 0; };
-    var row = function (yr, head, sub, note) {
+    var row = function (yr, head, sub) {
       return '<li><span class="yr">' + esc(yr || "") + "</span><div>" +
         '<div class="org">' + esc(head) + "</div>" +
-        (sub ? '<div class="rl">' + esc(sub) + "</div>" : "") +
-        (note ? '<div class="nt">' + esc(note) + "</div>" : "") + "</div></li>";
-    };
-    var list = function (rows) { return rows.length ? '<ul class="tl">' + rows.join("") + "</ul>" : ""; };
-
-    var secs = [];
-    var add = function (id, title, slides) {
-      slides = (slides || []).filter(Boolean);
-      if (slides.length) secs.push({ id: id, title: title, slides: slides });
+        (sub ? '<div class="rl">' + esc(sub) + "</div>" : "") + "</div></li>";
     };
     var para = function (t) { return "<p>" + esc(t) + "</p>"; };
-    var len = function (t) { return String(t).length; };
-    var careerRows = S.career.slice().sort(function (a, b) {
-      return endOf(b) - endOf(a) || (parseInt(b.from, 10) || 0) - (parseInt(a.from, 10) || 0);
-    });
-    var langs = (pr.languages || []).map(function (l) {
-      return esc(l.name) + (l.level ? " (" + esc(l.level.toLowerCase()) + ")" : "");
-    }).join(", ");
-    add("p-about", "About", [(pr.intro || []).map(para).join("") +
-      '<dl class="cfacts">' +
-      (pr.now ? "<dt>Now</dt><dd>" + esc(pr.now) + "</dd>" : "") +
-      (pr.based ? "<dt>Based</dt><dd>" + esc(pr.based) + (c.note ? '<span class="cn">' + esc(c.note) + "</span>" : "") + "</dd>" : "") +
-      (langs ? "<dt>Languages</dt><dd>" + langs + "</dd>" : "") + "</dl>"]);
-    add("p-career", "Career", chunk(careerRows, 700, function (x) { return 120 + len(x.note || ""); }).map(function (g) {
-      return list(g.map(function (x) {
-        return row((x.from || "") + (x.to ? "–" + x.to : ""), x.org, x.role + (x.place ? ", " + x.place : ""), x.note);
-      }));
-    }));
-    add("p-education", "Education and awards", [list((S.education || []).map(function (e) { return row(e.year, e.award, e.org, e.note); })
-      .concat((S.recognition || []).map(function (r) { return row(r.year, r.what, r.forWhat); })))]);
-    var m = pr.method || {};
-    add("p-method", "How I work", [
-      (m.fast ? para(m.fast) : "") +
-      (m.slow ? "<p>" + esc(m.slow) + (m.wants ? " " + esc(m.wants) : "") + "</p>" : "") +
-      (m.best ? para(m.best) : "") + (pr.leading ? para(pr.leading) : "")]);
-    add("p-background", "Background", chunk(pr.origin || [], 1000, len).map(function (g) { return g.map(para).join(""); })
-      .concat((pr.taste || []).length ? ["<h3>Outside work</h3><ul class=\"plain\">" +
-        pr.taste.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>"] : []));
-    var P = pr.photographs;
-    add("p-photos", (P && P.title) || "Photographs", P ? (P.posts || []).slice(0, P.limit || 9).map(function (x) {
-      x = typeof x === "string" ? { src: x } : x;
-      return '<figure class="cm cm-img"><div class="cm-frame"><img ' + imgSrc(x.src, SZ.plate) + ' alt="' + esc(x.alt || "") +
-        '" loading="lazy" data-zoom></div></figure>';
-    }) : []);
-    var photoNote = P && P.note ? '<p class="small">' + esc(P.note) + "</p>" : "";
+    var col = function (cls, html) { return '<div class="pcol' + (cls ? " " + cls : "") + '">' + html + "</div>"; };
+    var screen = function (id, cls, label, html) {
+      return '<section class="slide pscreen ' + cls + '"' + (id ? ' id="' + id + '"' : "") +
+        (label ? ' aria-label="' + esc(label) + '"' : "") + ">" + html + "</section>";
+    };
 
-    // The first screen, as drawn: the portrait on the left; on the right the
-    // positioning, then the title and field of work, then achievements and skills.
-    var hero = '<section class="slide phero" aria-label="' + esc(pr.name) + '">' +
-      '<div class="pp-a">' +
-      (pr.portrait ? '<figure class="pp-portrait"><img ' + imgSrc(pr.portrait, SZ.portrait) +
+    // 1: portrait, about, highlights
+    var s1 = screen("", "p1 psplit", pr.name,
+      col("pc-photo", pr.portrait ? '<figure class="pp-portrait"><img ' + imgSrc(pr.portrait, SZ.portrait) +
         ' alt="Portrait of ' + esc(pr.name) + '" fetchpriority="high" data-zoom></figure>' : "") +
-      '<div class="pp-title"><h1 class="pp-h1"><span class="pp-name">' + esc(pr.name) + ", </span>" + esc(pr.role) + "</h1>" +
-      (pr.field ? '<p class="pp-field">' + esc(pr.field) + "</p>" : "") +
-      '<p class="plinks">' +
-      (pr.cv ? '<a class="go" href="' + esc(pr.cv) + '" download>Download CV (PDF)</a>' : "") +
-      '<a class="go" href="#contact">Get in touch</a>' +
-      (c.linkedin ? '<a class="go" href="' + esc(c.linkedin) + '" rel="noopener">LinkedIn</a>' : "") + "</p></div></div>" +
-      '<div class="pp-b">' +
-      (pr.positioning ? '<p class="pp-intro">' + esc(pr.positioning) + "</p>" : "") +
-      '<div class="pp-ach">' +
-      ((pr.achievements || []).length ? '<h2 class="pp-label">Achievements</h2><ul class="pp-list">' +
-        pr.achievements.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
-      ((pr.skills || []).length ? '<h2 class="pp-label">Skills</h2><p class="pp-skills">' +
-        pr.skills.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</p>" : "") +
-      "</div></div></section>";
+      col("pc-about",
+        '<h1 class="pp-h1"><span class="pp-name">' + esc(pr.name) + ", </span>" + esc(pr.role) + "</h1>" +
+        (pr.positioning ? '<p class="pp-about">' + esc(pr.positioning) + "</p>" : "") +
+        ((pr.achievements || []).length ? '<h2 class="pp-sub">Highlights</h2><ul class="pp-list">' +
+          pr.achievements.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
+        '<p class="plinks">' +
+        (pr.cv ? '<a class="go" href="' + esc(pr.cv) + '" download>Download CV (PDF)</a>' : "") +
+        '<a class="go" href="#contact">Get in touch</a></p>'));
 
-    var rest = secs.map(function (x) {
-      return '<section id="' + x.id + '">' + x.slides.map(function (h, j) {
-        return '<div class="slide pslide"><div class="ps-l"><h2>' + esc(x.title) + "</h2>" +
-          (x.id === "p-photos" && !j ? photoNote : "") + '</div><div class="ps-r">' + h + "</div></div>";
-      }).join("") + "</section>";
-    }).join("");
+    // 2: career path and education, by name and role only
+    var career = S.career.slice().sort(function (a, b) {
+      return endOf(b) - endOf(a) || (parseInt(b.from, 10) || 0) - (parseInt(a.from, 10) || 0);
+    }).map(function (x) {
+      return row((x.from || "") + (x.to ? "–" + x.to : ""), x.org, x.role);
+    });
+    // on a phone the list is too long for one screen: its tail goes with education
+    var cut = Math.ceil(career.length * 0.6);
+    var edu = (S.education || []).map(function (e) { return row(e.year, e.award, e.org); }).join("");
+    var s2 = screen("p-career", "p2 psplit", "",
+      col("pc-a", "<h2>Career path</h2><ul class=\"tl ptl\">" + career.slice(0, cut).join("") + "</ul>") +
+      col("pc-rest",
+        (career.length > cut ? '<ul class="tl ptl pc-b">' + career.slice(cut).join("") + "</ul>" : "") +
+        (edu ? '<div class="pc-c"><h2>Education</h2><ul class="tl ptl">' + edu + "</ul></div>" : "")));
 
-    return nav("profile.html") + '<main id="main" class="shell sp-profile">' + hero + rest + "</main>" + footer();
+    // 3: how I work and background
+    var s3 = screen("p-work", "p3 psplit", "",
+      col("", "<h2>How I work</h2>" + (pr.howIWork || []).map(para).join("")) +
+      col("", "<h2>Background</h2>" + (pr.background || []).map(para).join("")));
+
+    // 4: the photographs, as one grid
+    var P = pr.photographs;
+    var posts = P ? (P.posts || []).slice(0, P.limit || 9) : [];
+    var s4 = posts.length ? screen("p-photos", "p4", "",
+      col("", "<h2>" + esc(P.title || "Photographs") + "</h2>" + (P.note ? '<p class="small">' + esc(P.note) + "</p>" : "")) +
+      col("pgrid", posts.map(function (x) {
+        x = typeof x === "string" ? { src: x } : x;
+        return '<figure class="pg"><img ' + imgSrc(x.src, SZ.plate) + ' alt="' + esc(x.alt || "") + '" loading="lazy" data-zoom></figure>';
+      }).join(""))) : "";
+
+    return nav("profile.html") + '<main id="main" class="shell sp-profile">' + s1 + s2 + s3 + s4 + "</main>" + footer();
   }
 
   /* ---------- lens ---------- */

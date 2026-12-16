@@ -115,6 +115,18 @@ window.SITE = {
       "Solo travel: USA, Japan, Peru, and many more to come.",
       "Running, gym and tennis, every week."
     ],
+    /* The third screen of the profile, two short columns side by side. Keep
+       each to about 600 characters: the screen has to hold both. */
+    howIWork: [
+      "I carry work the whole way: idea, art concept, execution, production, post and distribution. Knowing every step lets me hold a whole project in my head and say early, with reasons, what it should become.",
+      "I'm fast at execution, especially anything I can carry end to end myself. I have no patience for long meetings that produce nothing. I want concrete ideas, deep thinking and solid references.",
+      "I led a team of up to ten and never wanted it bigger. The studio stayed boutique and worked almost entirely on referral."
+    ],
+    background: [
+      "I'm from a small town near Trieste, on the Karst: vineyards, olive trees and sea views. Italian culture was strong in my family and in the region, and Rome and Milan only made it stronger.",
+      "A curious child who couldn't choose, I studied journalism, the one subject that let me be curious about several things at once. My second option was architecture.",
+      "I speak Slovenian, Italian and English. Outside work, it's festival cinema, NTS, architecture books, long walks, solo travel, running and tennis."
+    ],
     languages: [
       { name: "Slovenian", level: "Native" },
       { name: "Italian", level: "Proficient" },
