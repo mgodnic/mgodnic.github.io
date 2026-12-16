@@ -1110,12 +1110,12 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
 /* the bar fills the status bar area; its name and links sit below it */
 /* ---------- the header floats ----------
    A slim, round bar of glass held off the edges of the window, one line of type
-   set in its middle. The page passes behind it and shows around it. Its text
-   lines up with the page's own margin. */
+   set in its middle. The page passes behind it and shows around it. Its edges
+   line up with the page's column, on the page margin. */
 .nav{
   top:calc(var(--bar-top) + var(--safe-top));
-  left:max(8px, calc(var(--page-margin) - var(--bar-in)), env(safe-area-inset-left, 0px));
-  right:max(8px, calc(var(--page-margin) - var(--bar-in)), env(safe-area-inset-right, 0px));
+  left:max(var(--page-margin), env(safe-area-inset-left, 0px));
+  right:max(var(--page-margin), env(safe-area-inset-right, 0px));
   /* the name and the menu share a baseline; this puts the middle of their
      capitals on the middle of the bar */
   padding:10px var(--bar-in) 0;
@@ -1123,7 +1123,7 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
 }
 @media(max-width:620px){.nav{padding-top:10px;}}
 /* from a tablet up the bar is only as long as what it holds, and sits on the
-   right, its last word on the page margin: the name, a clear gap, the menu */
+   right, its edge on the page margin: the name, a clear gap, the menu */
 @media(min-width:621px){
   .nav{left:auto;justify-content:flex-start;gap:var(--space-8);}
 }
@@ -1190,8 +1190,8 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
 #contact-dialog{
   position:fixed;inset:auto;margin:0;
   top:calc(var(--header-height) + 10px);
-  right:max(8px, calc(var(--page-margin) - var(--bar-in)), env(safe-area-inset-right, 0px));
-  width:min(400px, calc(100vw - 16px));max-width:none;max-height:none;
+  right:max(var(--page-margin), env(safe-area-inset-right, 0px));
+  width:min(400px, calc(100vw - 2 * var(--page-margin)));max-width:none;max-height:none;
   transform-origin:top right;
 }
 #contact-dialog::backdrop{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;}
@@ -1212,7 +1212,7 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
 /* on a phone it takes the width of the bar above it */
 @media(max-width:620px){
   #contact-dialog{
-    left:max(8px, calc(var(--page-margin) - var(--bar-in)));
+    left:max(var(--page-margin), env(safe-area-inset-left, 0px));
     width:auto;transform-origin:top center;
   }
 }
