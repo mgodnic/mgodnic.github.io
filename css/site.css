@@ -1155,3 +1155,6 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
   }
   .hwpair .plate img{width:100%;height:100%;object-fit:cover;}
 }
+
+/* a figure in the highlights, written by hand (words between slashes in data.js) */
+.pp-list .hand{font-family:var(--font-serif);font-weight:var(--weight-regular);font-size:1.2em;line-height:1;}

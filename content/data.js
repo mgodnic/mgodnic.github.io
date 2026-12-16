@@ -82,13 +82,14 @@ window.SITE = {
        line: the screen has to hold all of it. */
     field: "Brand systems, campaigns, live events and film",
     achievements: [
-      /* counts itself: full years since 16 Dec 2017, so it read 9 on
-         16 Dec 2026 and goes up by one on that date every year */
-      { text: "{years}+ years as co-founder, bringing together production, creative direction and leadership",
+      /* Words between slashes are set in the handwriting font. {years} counts
+         itself: full years since 16 Dec 2017, so it read 9 on 16 Dec 2026 and
+         goes up by one on that date every year. */
+      { text: "/{years}+/ years as co-founder, bringing together production, creative direction and leadership",
         since: "2017-12-16" },
-      "Silver, Slovenian Advertising Festival 2025, and Bronze, European Excellence Awards 2026, for Triglav Insurance Group",
-      "Producing SAP Central and Eastern Europe's annual events, four years running",
-      "More than 130 clients in my career, across the private and public sectors, from corporations to start-ups"
+      "/Silver & Bronze/ for Triglav Insurance Group",
+      "/4+/ years running in producing SAP Central and Eastern Europe's annual events",
+      "/130+/ clients in my career, across the private and public sectors, from corporations to start-ups"
     ],
     skills: ["Concept and art direction", "Brand identity and naming",
              "Film and live-event production", "Leading teams of up to ten"],
