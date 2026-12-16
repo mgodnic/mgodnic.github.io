@@ -17,6 +17,18 @@
   // reading "TODO", is treated as absent and its section is left out.
   var real = function (t) { return !!t && !/^\s*TODO\b/.test(t); };
 
+  /* What one page sets up on the window and the document ends when the next
+     page is shown in its place (see go below), so nothing is wired twice. */
+  var life = { signal: undefined, ends: [] };
+  var on = function (target, type, fn) { target.addEventListener(type, fn, life.signal ? { signal: life.signal } : false); };
+  var onEnd = function (fn) { life.ends.push(fn); };
+  function newLife() {
+    if (life.ctl) life.ctl.abort();
+    life.ends.forEach(function (fn) { try { fn(); } catch (e) {} });
+    var ctl = window.AbortController ? new AbortController() : null;
+    life = { ctl: ctl, signal: ctl ? ctl.signal : undefined, ends: [] };
+  }
+
   /* Fast images. optimize-images.py writes WebP copies of each original at a
      few widths and lists them in content/images.js; the browser then picks the
      one that suits the screen. data.js always names the original, and an image
@@ -276,6 +288,7 @@
     var items = [["work.html", "Work"], ["video.html", "Video"], ["profile.html", "Profile"], ["#contact", "Contact"]];
     return '<nav class="nav shell" aria-label="Primary">' +
       '<a class="id" href="index.html">' + esc(S.profile.name) + '<span>' + esc(S.profile.role) + '</span></a><ul>' +
+      '<li class="nav-radio" hidden><button type="button" class="radio-mini"></button></li>' +
       items.map(function (i) {
         var cur = i[0] === active ? ' aria-current="page"' : "";
         return '<li><a href="' + i[0] + '"' + cur + '>' + i[1] + "</a></li>";
@@ -357,7 +370,7 @@
     fit();
 
     var rt;
-    window.addEventListener("resize", function () {
+    on(window, "resize", function () {
       clearTimeout(rt); rt = setTimeout(fit, 180);
     });
 
@@ -417,9 +430,10 @@
     }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
 
-    document.addEventListener("visibilitychange", function () {
+    on(document, "visibilitychange", function () {
       document.hidden ? stop() : start();
     });
+    onEnd(stop);
     h.addEventListener("mouseenter", stop);
     h.addEventListener("mouseleave", start);
     start();
@@ -464,27 +478,59 @@
       '<span class="radio-now" hidden></span></p>';
   }
 
-  function wireRadio() {
-    var btn = document.querySelector(".radio-btn");
-    if (!btn) return;
-    var R = S.profile.radio;
-    var audio = null;
-    var station = R.station || "the stream";
+  /* The stream outlives the page: while it plays, links show the next page in
+     place of this one (see go below), so the sound runs on. */
+  var radio = { audio: null, state: "idle" };
+  var radioOn = function () { return !!radio.audio && (radio.state === "playing" || radio.state === "connecting"); };
 
-    function label(state) {
-      btn.dataset.state = state;
-      btn.textContent =
-        state === "connecting" ? "Connecting…" :
-        state === "playing" ? "Pause " + station :
-        state === "error" ? station + " is not answering" :
-        "Play " + station;
+  function radioLabel(state) {
+    radio.state = state;
+    var station = (S.profile.radio || {}).station || "the stream";
+    var text =
+      state === "connecting" ? "Connecting…" :
+      state === "playing" ? "Pause " + station :
+      state === "error" ? station + " is not answering" :
+      "Play " + station;
+    document.querySelectorAll(".radio-btn, .radio-mini").forEach(function (b) {
+      b.dataset.state = state; b.textContent = text;
+    });
+    // the bar carries the control on every page but the one with the radio on it
+    var li = document.querySelector(".nav-radio");
+    if (li) li.hidden = !radio.audio || !!document.querySelector(".radio-btn");
+  }
+
+  function radioToggle() {
+    var R = S.profile.radio;
+    if (radio.audio && !radio.audio.paused) { radio.audio.pause(); radioLabel("idle"); return; }
+    if (!radio.audio) {
+      var au = radio.audio = new Audio();
+      au.preload = "none";
+      au.addEventListener("playing", function () { radioLabel("playing"); });
+      au.addEventListener("waiting", function () { radioLabel("connecting"); });
+      au.addEventListener("error", function () { radioLabel("error"); radio.audio = null; });
+      au.addEventListener("stalled", function () { radioLabel("error"); });
     }
+    radioLabel("connecting");
+    // a live stream has no position to resume from: ask for it fresh each time
+    radio.audio.src = R.url + (R.url.indexOf("?") > -1 ? "&" : "?") + "t=" + Date.now();
+    var p = radio.audio.play();
+    if (p && p.catch) p.catch(function () { radioLabel("error"); });
+  }
+
+  function wireRadio() {
+    var R = S.profile.radio;
+    if (!R || !R.url) return;
+    document.querySelectorAll(".radio-btn, .radio-mini").forEach(function (b) { b.addEventListener("click", radioToggle); });
+    radioLabel(radio.state);
+    if (!document.querySelector(".radio-btn")) return;
 
     /* What is actually on air, read straight from NTS. It is one small public
        request and it fails quietly: if it does not answer, the line never
        appears and the control behaves exactly as before. Show titles are other
        people's words, so they go in as text, never as markup. */
     var nowEl = document.querySelector(".radio-now");
+    var again = null;
+    onEnd(function () { clearTimeout(again); });
     function loadListing() {
       if (!R.apiUrl || !nowEl) return;
       fetch(R.apiUrl).then(function (r) {
@@ -494,13 +540,12 @@
         var ch = (d.results || []).filter(function (c) {
           return String(c.channel_name) === String(R.channel || "1");
         })[0];
-        var on = ch && ch.now;
-        if (!on) return;
-        var det = (on.embeds && on.embeds.details) || {};
-        var show = det.name || on.broadcast_title;
+        var now = ch && ch.now;
+        if (!now) return;
+        var det = (now.embeds && now.embeds.details) || {};
+        var show = det.name || now.broadcast_title;
         if (!show) return;
-        // show and place on their own lines: a mid-dot at the end of a wrapped
-        // line reads as a mistake, and show titles are long more often than not
+        // show and place on their own lines
         nowEl.textContent = "";
         var a = document.createElement("span");
         a.className = "radio-show";
@@ -514,30 +559,12 @@
         }
         nowEl.hidden = false;
         // look again when this show ends, and not more than once an hour
-        var ends = Date.parse(on.end_timestamp);
-        if (ends) setTimeout(loadListing,
+        var ends = Date.parse(now.end_timestamp);
+        if (ends) again = setTimeout(loadListing,
           Math.min(Math.max(ends - Date.now() + 5000, 60000), 3600000));
       }).catch(function () { /* no listing, no line */ });
     }
     loadListing();
-
-    btn.addEventListener("click", function () {
-      if (audio && !audio.paused) { audio.pause(); label("idle"); return; }
-
-      if (!audio) {
-        audio = new Audio();
-        audio.preload = "none";
-        audio.addEventListener("playing", function () { label("playing"); });
-        audio.addEventListener("waiting", function () { label("connecting"); });
-        audio.addEventListener("error", function () { label("error"); audio = null; });
-        audio.addEventListener("stalled", function () { label("error"); });
-      }
-      label("connecting");
-      // a live stream has no position to resume from: ask for it fresh each time
-      audio.src = R.url + (R.url.indexOf("?") > -1 ? "&" : "?") + "t=" + Date.now();
-      var p = audio.play();
-      if (p && p.catch) p.catch(function () { label("error"); });
-    });
   }
 
   /* ---------- home ---------- */
@@ -816,8 +843,8 @@
     return nav("work.html") + spread(left, right, "sp-project case", "article") + footer();
   }
 
-  /* Click a picture to see it large, on paper, as it sits on the page. ← → move
-     through the case's pictures; Esc or a click closes. */
+  /* Click a picture to see it large, on paper, as it sits on the page. The
+     arrow keys move through the case's pictures; Esc or a click closes. */
   function wireZoom() {
     var all = [].slice.call(document.querySelectorAll("img[data-zoom]"));
     if (!all.length) return;
@@ -825,9 +852,10 @@
     box.className = "zoom"; box.hidden = true;
     box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Picture");
     box.innerHTML = '<figure><img alt=""><figcaption class="cap"></figcaption></figure>' +
-      '<p class="zbar"><button type="button" class="zp">← Previous</button><span class="zn"></span>' +
-      '<button type="button" class="zx">Next →</button><button type="button" class="zc">Close</button></p>';
+      '<p class="zbar"><button type="button" class="zp">Previous</button><span class="zn"></span>' +
+      '<button type="button" class="zx">Next</button><button type="button" class="zc">Close</button></p>';
     document.body.appendChild(box);
+    onEnd(function () { box.remove(); document.documentElement.classList.remove("zoomed"); });
     var big = box.querySelector("img"), cap = box.querySelector("figcaption"), num = box.querySelector(".zn");
     var list = [], at = 0, back = null;
     function largest(im) {
@@ -859,7 +887,7 @@
     box.querySelector(".zx").addEventListener("click", function (e) { e.stopPropagation(); show(at + 1); });
     box.querySelector(".zc").addEventListener("click", close);
     box.addEventListener("click", function (e) { if (e.target === box || e.target === big.parentNode) close(); });
-    document.addEventListener("keydown", function (e) {
+    on(document, "keydown", function (e) {
       if (box.hidden) return;
       if (e.key === "Escape") { e.preventDefault(); close(); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); show(at - 1); }
@@ -872,15 +900,15 @@
     if (!document.querySelector(".case")) { if (document.querySelector("img[data-zoom]")) wireZoom(); return; }
     wireZoom();
 
-    // ← → move between projects, unless a picture is open or someone is typing
+    // the arrow keys move between projects, unless a picture is open or someone is typing
     var nx = document.querySelector("[data-case-next]"), pv = document.querySelector("[data-case-prev]");
-    document.addEventListener("keydown", function (e) {
+    on(document, "keydown", function (e) {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
       if (document.documentElement.classList.contains("zoomed") || document.querySelector("dialog[open]")) return;
       var t = e.target;
       if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      if (e.key === "ArrowRight" && nx) location.href = nx.getAttribute("href");
-      else if (e.key === "ArrowLeft" && pv) location.href = pv.getAttribute("href");
+      if (e.key === "ArrowRight" && nx) follow(nx.getAttribute("href"));
+      else if (e.key === "ArrowLeft" && pv) follow(pv.getAttribute("href"));
     });
 
     // the index follows the reading: the section at the reading line is current
@@ -896,6 +924,7 @@
       });
     }, { rootMargin: "-42% 0px -52% 0px" });
     [].forEach.call(document.querySelectorAll(".csec"), function (sec) { io.observe(sec); });
+    onEnd(function () { io.disconnect(); });
   }
 
   /* ---------- video production ---------- */
@@ -1068,6 +1097,7 @@
                             : "https://www.youtube.com/watch?v=" + id, "_blank", "noopener");
           return;
         }
+        if (radioOn()) { radio.audio.pause(); radioLabel("idle"); }
         var src = vimeo
           ? "https://player.vimeo.com/video/" + id + "?autoplay=1&badge=0&autopause=0&player_id=0&app_id=58479"
           : "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
@@ -1124,8 +1154,8 @@
   var views = { home: home, work: work, project: project, profile: profile, video: videoPage, lens: lens };
   // build.py calls this to write each page's HTML into its file.
   window.SiteRender = function (view) { return (views[view] || home)() + contactDialog(); };
-  document.addEventListener("DOMContentLoaded", function () {
-    document.body.classList.add("js");
+  function render(y) {
+    newLife();
     var v = document.body.dataset.view;
     mount("app", (views[v] || home)() + contactDialog());
     wire();
@@ -1135,9 +1165,66 @@
     wireCase();
     // The page is rendered after the browser has already handled the URL hash,
     // so an anchor arriving with the request has nothing to scroll to yet.
-    if (location.hash.length > 1) {
-      var target = document.getElementById(location.hash.slice(1));
-      if (target) target.scrollIntoView({ block: "start" });
-    }
+    var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView({ block: "start", behavior: "instant" });
+    else if (y != null) window.scrollTo({ top: y, behavior: "instant" });
+  }
+
+  /* While the radio plays, a link on the site does not load a new page: the
+     next page's file is read and shown in place of this one, so the stream is
+     never cut. With the radio off, links behave as they always have. */
+  var shown = location.pathname + location.search;
+  var HEAD = ['meta[name="description"]', 'link[rel="canonical"]', 'meta[name="robots"]',
+    'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[property="og:url"]',
+    'meta[property="og:image"]', 'meta[property="og:image:alt"]',
+    'meta[name="twitter:title"]', 'meta[name="twitter:description"]',
+    'meta[name="twitter:image"]', 'meta[name="twitter:image:alt"]'];
+  function go(href, push, y) {
+    if (push) history.replaceState({ soft: 1, y: window.scrollY }, "");
+    fetch(href).then(function (r) {
+      if (!r.ok) throw new Error();
+      return r.text();
+    }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, "text/html");
+      if (!doc.body || !doc.body.dataset.view) throw new Error();
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      if (push) history.pushState({ soft: 1, y: 0 }, "", href);
+      shown = location.pathname + location.search;
+      document.title = doc.title;
+      HEAD.forEach(function (sel) {
+        var a = document.head.querySelector(sel), b = doc.head.querySelector(sel);
+        if (a && b) a.replaceWith(b);
+        else if (a) a.remove();
+        else if (b) document.head.appendChild(b);
+      });
+      Object.keys(document.body.dataset).forEach(function (k) { delete document.body.dataset[k]; });
+      Object.keys(doc.body.dataset).forEach(function (k) { document.body.dataset[k] = doc.body.dataset[k]; });
+      render(y || 0);
+    }).catch(function () { location.href = href; });
+  }
+  function follow(href) {
+    var url = new URL(href, location.href);
+    if (radioOn() && url.origin === location.origin) go(url.href, true);
+    else location.href = href;
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    document.body.classList.add("js");
+    render(null);
+
+    document.addEventListener("click", function (e) {
+      if (!radioOn() || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || a.target || a.hasAttribute("download")) return;
+      var url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || !/(\/|\.html)$/.test(url.pathname)) return;
+      if (url.pathname + url.search === shown) return;      // a place on this page
+      e.preventDefault();
+      go(url.href, true);
+    });
+    window.addEventListener("popstate", function (e) {
+      if (location.pathname + location.search === shown) return;
+      go(location.href, false, e.state && e.state.y);
+    });
   });
 })();

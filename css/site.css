@@ -565,10 +565,10 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
    All text is black, links included. A link answers the pointer by fading
    back, the way a printed page answers a finger; where you are — the page in
    the menu, the filter that is on, the section being read — is set heavier. */
-.nav a,.fcol a,.filters button,.go,.wentry .u,.radio-btn,.csend,.cclose,.cindex a{
+.nav a,.radio-mini,.fcol a,.filters button,.go,.wentry .u,.radio-btn,.csend,.cclose,.cindex a{
   transition:opacity var(--dur-fast) var(--ease-precise),color var(--dur-fast) var(--ease-precise);
 }
-.nav a:hover,.fcol a:hover,.filters button:hover,.go:hover,.wentry:hover .u,.cindex a:hover{opacity:.5;}
+.nav a:hover,.radio-mini:hover,.fcol a:hover,.filters button:hover,.go:hover,.wentry:hover .u,.cindex a:hover{opacity:.5;}
 .nav a[aria-current="page"],.filters button[aria-pressed="true"],.cindex a[aria-current]{font-weight:700;}
 .filters button{display:inline;padding-top:0;}
 .go{display:inline;margin-top:0;color:var(--text-primary);white-space:nowrap;}
@@ -976,3 +976,9 @@ html.zoomed{scroll-snap-type:none;}
 /* a project: the name and the client sit under the headline, as a plain line */
 .cby{margin:var(--space-3) 0 0;font-size:var(--fs-15);color:var(--text-primary);max-width:none;}
 .case .cby + .premise{margin-top:var(--space-4);}
+/* while the radio plays, the bar carries its control on every other page */
+.nav-radio[hidden]{display:none;}
+.radio-mini{font:inherit;font-size:var(--fs-13);line-height:1.55;color:var(--text-primary);
+  background:none;border:0;padding:0;cursor:pointer;white-space:nowrap;}
+@media(max-width:620px){.radio-mini{font-size:var(--fs-12);}}
+@media(max-width:480px){.radio-mini{font-size:var(--fs-11);}}
