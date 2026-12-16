@@ -92,24 +92,8 @@
   --ease-out:cubic-bezier(.16,1,.3,1);
 }
 
-/* The dark version. The site is light; a visitor who picks "Dark" in the header
-   gets this, remembered on their device (set on <html> before the first paint,
-   see each page's head). Paper and ink trade places; the photographs stay as
-   they are. */
-html.dark{
-  color-scheme:dark;
-  --night:#121212;
-  --text-primary:var(--paper);
-  --text-secondary:var(--paper);
-  --text-tertiary:var(--paper);
-  --text-quiet:var(--paper);
-  --text-disabled:var(--sage-deep);
-  --surface-page:var(--night);
-  --surface-plate:#1f1f1f;
-  --focus-ring:var(--paper);
-  --selection-bg:var(--paper);
-  --selection-fg:var(--ink);
-}
+/* This site does not follow the operating system's colour scheme. It is a
+   printed page: one palette, the same on every device, in every light. */
 @media (prefers-reduced-motion:reduce){
   :root{--dur-fast:0ms;--dur-base:0ms;--dur-slow:0ms;}
   html{scroll-behavior:auto;}
@@ -1035,36 +1019,3 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
 .nav{padding-top:calc(var(--space-5) + var(--safe-top));}
 @media(max-width:620px){.nav{padding-top:calc(var(--space-3) + var(--safe-top));}}
 
-/* ---------- the dark version ---------- */
-.mode{font:inherit;font-family:var(--font-body);font-weight:var(--weight-regular);
-  font-size:var(--fs-16);line-height:1.67;color:var(--text-primary);
-  background:none;border:0;padding:0;cursor:pointer;text-align:left;white-space:nowrap;
-  transition:opacity var(--dur-fast) var(--ease-precise);}
-.mode:hover{opacity:.5;}
-.nav .mode{font-size:var(--fs-13);color:var(--text-quiet);}
-@media(min-width:621px){footer .mode{display:none;}}
-@media(max-width:620px){.nav-mode{display:none;}}
-html.dark .skip:focus{background:var(--surface-page);}
-/* In the dark version the header stays light: it keeps the light palette and
-   is solid, so the dark page passing underneath does not grey it, and Safari
-   paints the strip under the clock in the same light. */
-html.dark .nav{
-  color-scheme:light;
-  --text-primary:var(--black);--text-secondary:var(--black);
-  --text-tertiary:var(--black);--text-quiet:var(--black);
-  --surface-page:var(--paper);--focus-ring:var(--black);
-  --selection-bg:var(--ink);--selection-fg:var(--paper);
-  color:var(--black);
-  background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;
-  box-shadow:0 16px 36px -20px rgba(0,0,0,.7);
-}
-/* the radio box stays the inverse of the page: on the dark page it is light */
-html.dark .radio{background:var(--paper);color:var(--ink);--focus-ring:var(--ink);}
-html.dark .radio-btn{color:var(--ink);}
-html.dark .radio-btn:hover,html.dark .radio-btn:focus-visible{color:var(--sage-deep);}
-html.dark .radio-q,html.dark .radio-now,
-html.dark .radio-btn[data-state="connecting"],html.dark .radio-btn[data-state="error"]{color:var(--sage-deep);}
-/* the contact panel lifts a step off the dimmed dark page */
-html.dark #contact-dialog > form,html.dark #contact-dialog > .cdone{background:#1f1f1f;}
-/* a narrow tablet holds the menu, the radio and the switch on one line */
-@media(min-width:621px) and (max-width:800px){.nav ul{gap:var(--space-5);}}

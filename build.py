@@ -201,7 +201,7 @@ def project_ld(base, url, p, desc, img):
 
 # ---------------------------------------------------------------- 3b. write pages
 APP = re.compile(r'<div id="app">(?:<!-- built -->.*?<!-- /built -->)?</div>', re.S)
-EARLY_JS = '<script>document.documentElement.className += " js";try{if(localStorage.getItem("mode")==="dark")document.documentElement.className += " dark";}catch(e){}</script>'
+EARLY_JS = '<script>document.documentElement.className += " js";</script>'
 
 
 def inject(doc, body):

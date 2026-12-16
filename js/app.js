@@ -297,38 +297,12 @@
       items.map(function (i) {
         var cur = i[0] === active ? ' aria-current="page"' : "";
         return '<li><a href="' + i[0] + '"' + cur + '>' + i[1] + "</a></li>";
-      }).join("") + '<li class="nav-mode">' + modeButton() + "</li></ul></nav>";
-  }
-
-  /* ---------- light and dark ----------
-     The choice is kept on the device. The class is put on <html> by each page's
-     head before anything is drawn; the button in the header (on a phone, in
-     the footer) flips it. */
-  function isDark() {
-    var r = document.documentElement;
-    return !!(r && r.classList && r.classList.contains("dark"));
-  }
-  function modeButton() {
-    var dark = isDark();
-    return '<button type="button" class="mode" aria-label="Switch to the ' + (dark ? "light" : "dark") +
-      ' version">' + (dark ? "Light" : "Dark") + "</button>";
-  }
-  function paintMode() {
-    var dark = isDark();   // the header stays light, so the browser's own colour stays light too
-    [].forEach.call(document.querySelectorAll(".mode"), function (b) {
-      b.textContent = dark ? "Light" : "Dark";
-      b.setAttribute("aria-label", "Switch to the " + (dark ? "light" : "dark") + " version");
-    });
-  }
-  function setMode(dark) {
-    document.documentElement.classList.toggle("dark", dark);
-    try { localStorage.setItem("mode", dark ? "dark" : "light"); } catch (e) {}
-    paintMode();
+      }).join("") + "</ul></nav>";
   }
 
   function footer() {
     var c = S.profile.contact;
-    return '<footer><div class="shell fgrid">' + modeButton() +
+    return '<footer><div class="shell fgrid">' +
       '<div class="fcol">' +
       '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>" +
       (c.linkedin ? '<a href="' + esc(c.linkedin) + '" rel="noopener">LinkedIn</a>' : "") +
@@ -1244,11 +1218,6 @@
   document.addEventListener("DOMContentLoaded", function () {
     document.body.classList.add("js");
     render(null);
-    paintMode();
-    document.addEventListener("click", function (e) {
-      var b = e.target.closest && e.target.closest(".mode");
-      if (b) setMode(!isDark());
-    });
 
     document.addEventListener("click", function (e) {
       if (!radioOn() || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
