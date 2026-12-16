@@ -1077,6 +1077,11 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
   border-radius:999px;
 }
 @media(max-width:620px){.nav{padding-top:10px;}}
+/* from a tablet up the bar is only as long as what it holds, and sits on the
+   left: the name, a clear gap, then the menu */
+@media(min-width:621px){
+  .nav{right:auto;justify-content:flex-start;gap:var(--space-8);}
+}
 /* the current page is set in the hand, whose letters stand taller than the
    text face's; it is lowered a little so it sits level with the others */
 .nav a[aria-current]{position:relative;top:.25em;}
