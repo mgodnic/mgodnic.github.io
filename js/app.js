@@ -947,7 +947,6 @@
       return '<article class="vfilm slide' + (i ? "" : " vfirst") + '">' + (i ? "" : head) + filmFacade(f, f.title) +
         '<div class="vmeta"><div>' +
         '<h2 class="vtitle">' + esc(f.title) + "</h2>" +
-        (f.titleOriginal ? '<p class="vorig">' + esc(f.titleOriginal) + "</p>" : "") +
         '<p class="vclient">' + esc(meta) + "</p></div>" +
         '<div><p class="vdesc' + (missing ? " todo-row" : "") + '">' +
         (missing && todo ? '<span class="todo">needs your line</span> ' : "") +
