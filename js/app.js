@@ -312,13 +312,15 @@
      a fixed accessible name, so assistive technology reads one stable sentence
      rather than narrating every swap, and the still version is what ships in
      the HTML for anything that never runs this file. */
+  // the headline always turns its line after the comma: "and" starts the second line
+  var breakAfterComma = function (t) { return esc(t).replace(/,\s+/, ",<br>"); };
   function thesisHTML(pr) {
     var T = pr.thesisLive;
-    if (!T) return '<h1 class="lede">' + esc(pr.thesis) + "</h1>";
+    if (!T) return '<h1 class="lede">' + breakAfterComma(pr.thesis) + "</h1>";
     return '<h1 class="lede thesis-live" aria-label="' + esc(pr.thesis) + '">' +
       esc(T.opening) +
       '<span class="swap" data-slot="subject">' + esc(T.subjects[0]) + "</span>" +
-      esc(T.middle) +
+      breakAfterComma(T.middle) +
       '<span class="swap" data-slot="ending">' + esc(T.endings[0]) + "</span>" +
       esc(T.closing) + "</h1>";
   }
