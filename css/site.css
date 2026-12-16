@@ -444,7 +444,7 @@ ul.plain li{margin-bottom:var(--space-2);}
    card is taller than the window, only the card scrolls, the index stays. */
 @media(min-width:1001px){
   .case .sp-stick{display:flex;flex-direction:column;gap:var(--space-5);overflow:hidden;}
-  .ccard{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;}
+  .ccard{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;}
   .cfoot{flex:none;display:flex;flex-direction:column;gap:var(--space-4);}
 }
 @media(min-width:1001px) and (max-height:800px){
@@ -795,7 +795,7 @@ footer{margin-top:clamp(96px,15vh,170px);padding-block:0 var(--space-9);backgrou
     bottom:calc(var(--footer-height) + var(--space-4));
     left:var(--page-margin);
     width:calc((100% - 2 * var(--page-margin) - var(--sp-gap)) * 5 / 12);
-    overflow-y:auto;scrollbar-width:thin;
+    overflow-y:auto;scrollbar-width:none;
   }
 }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
@@ -1011,3 +1011,61 @@ html.zoomed{scroll-snap-type:none;}
 .sp-home .worklist .wt{font-size:var(--fs-21);}
 .wslide .plate{max-height:calc(var(--screen) - 2 * var(--sp-pad) - 15rem);}
 @media(max-width:520px){.spread .results{gap:var(--space-5);}}
+
+/* ---------- no scrollbars ----------
+   Every page moves a screen at a time; a bar at the edge only gets in the way.
+   Everything still scrolls by wheel, touch and keys. */
+*{scrollbar-width:none;}
+::-webkit-scrollbar{display:none;width:0;height:0;}
+
+/* ---------- the profile ----------
+   The first screen as drawn: the portrait on the left; on the right the
+   positioning at the top, the title and field of work in the middle, the
+   achievements and skills at the foot. Every screen after it keeps the same
+   two columns: what it is on the left, as wide as the portrait, the content
+   on the right. On a phone the first screen becomes two: the portrait with the
+   title, then the rest. */
+.sp-profile{--pcols:minmax(0,1fr) minmax(0,1.08fr);--pgap:clamp(40px,5vw,96px);}
+.phero.slide{display:grid;grid-template-columns:var(--pcols);grid-template-rows:auto auto auto;align-content:space-between;
+  grid-template-areas:"p i" "p t" "p a";column-gap:var(--pgap);row-gap:var(--space-4);}
+.pp-a,.pp-b{display:contents;}
+.pp-portrait{grid-area:p;margin:0;height:calc(var(--screen) - 2 * var(--sp-pad));background:var(--surface-plate);overflow:hidden;}
+.pp-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%;cursor:zoom-in;}
+.pp-intro{grid-area:i;align-self:start;margin:0;max-width:none;font-family:var(--font-serif);
+  font-size:clamp(16px,min(1.55vw,2.5vh),25px);line-height:1.38;letter-spacing:var(--track-title);color:var(--text-primary);}
+.pp-title{grid-area:t;align-self:center;}
+.pp-h1{margin:0;font-family:var(--font-serif);font-weight:var(--weight-regular);
+  font-size:clamp(24px,min(2.7vw,4.4vh),44px);line-height:1.1;letter-spacing:var(--track-title);}
+.pp-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;}
+.pp-field{margin:var(--space-3) 0 0;font-size:var(--fs-16);max-width:none;}
+.pp-title .plinks{margin-top:var(--space-4);}
+.pp-ach{grid-area:a;align-self:end;}
+.pp-label{margin:0 0 var(--space-2);font-family:var(--font-body);font-size:var(--fs-13);font-weight:var(--weight-regular);letter-spacing:0;}
+.pp-list{list-style:none;margin:0 0 var(--space-4);padding:0;max-width:none;font-size:clamp(13px,1.85vh,15px);line-height:1.45;}
+.pp-list li{margin:0 0 4px;}
+.pp-skills{margin:0;max-width:none;font-size:clamp(13px,1.85vh,15px);line-height:1.55;}
+.pp-skills span:not(:last-child)::after{content:" · ";}
+.pslide.slide{display:grid;grid-template-columns:var(--pcols);column-gap:var(--pgap);align-content:center;align-items:start;}
+.ps-l h2{margin:0;}
+.ps-l .small{margin-top:var(--space-3);}
+.ps-r > :first-child{margin-top:0;}
+.ps-r .cfacts{margin-top:var(--space-6);}
+@media(max-width:1000px){
+  .phero.slide{display:block;min-height:0;padding:0;scroll-snap-align:none;}
+  .pp-a,.pp-b{display:flex;flex-direction:column;justify-content:center;gap:var(--space-6);
+    min-height:var(--screen);padding-block:var(--sp-pad);scroll-snap-align:start;scroll-snap-stop:always;}
+  .pp-portrait{height:calc(var(--screen) - 2 * var(--sp-pad) - 15rem);}
+  .pslide.slide{grid-template-columns:1fr;row-gap:var(--space-5);}
+}
+
+/* ---------- video: every screen a film; the first carries the page title ---------- */
+.vhead{margin:0 0 var(--space-5);}
+.vhead h1.lede{margin:0;font-size:clamp(28px,2.6vw,42px);}
+.vhead .vintro{margin-top:var(--space-3);font-size:var(--fs-16);line-height:1.5;max-width:var(--measure-prose);}
+@media(min-width:1001px){
+  .vfilm.slide{--filmw:calc((var(--screen) - 2 * var(--sp-pad)) * 16 / 9);
+    grid-template-columns:minmax(0,min(var(--filmw),68%)) minmax(260px,1fr);}
+  .vfirst.slide{--filmw:calc((var(--screen) - 2 * var(--sp-pad) - 11rem) * 16 / 9);row-gap:var(--space-5);}
+  .vfilm.slide > .embed{max-width:none;}
+  .vfilm.slide .vhead{grid-column:1 / -1;margin:0;}
+}

@@ -77,6 +77,21 @@ window.SITE = {
     now: "Closing eight years as partner at Top Stories. Looking for the next thing, in design, art, architecture and fashion.",
     /* The first lines of the profile page: what I do, for whom, and how. */
     positioning: "I take an idea from concept to the finished thing (campaigns, live events, film and brand systems) and run the production that gets it made. Eight years as partner of a Ljubljana studio, for SAP, Novartis, Triglav, ministries and national cultural institutions.",
+    /* The first screen of the profile: the portrait on the left; on the right
+       the positioning above, the title and field of work in the middle, and
+       the main achievements and skills below. Keep each achievement to one
+       line: the screen has to hold all of it. */
+    field: "Brand systems, campaigns, live events and film",
+    achievements: [
+      "Silver, Slovenian Advertising Festival 2025, for Triglav",
+      "Finalist, Marketing Excellence 2025, for Triglav",
+      "78.8% average viewership for Triglav's monthly internal films",
+      "SAP Central and Eastern Europe's annual events, four years running",
+      "About 130 client organisations as partner of Top Stories"
+    ],
+    skills: ["Concept and art direction", "Brand architecture, naming and identity",
+             "Campaigns across print, screen, film and space", "Film and live-event production",
+             "Crews, budgets and schedules", "Leading teams of up to ten"],
     /* A CV to download from the profile page. Delete the line to hide the link. */
     cv: "assets/Mitja-Godnic-CV.pdf",
     intro: [

@@ -910,10 +910,12 @@
     var films = (V.films || []).filter(function (f) { return f.visible !== false; });
     var todo = document.body.dataset.todo === "on";
 
-    var list = films.map(function (f) {
+    var head = '<header class="vhead"><h1 class="lede">' + esc(V.title || "Video Production") + "</h1>" +
+      (V.intro ? '<p class="lede vintro">' + esc(V.intro) + "</p>" : "") + "</header>";
+    var list = films.map(function (f, i) {
       var meta = [f.client, f.year, f.duration, f.language].filter(Boolean).join(" · ");
       var missing = /^TODO/.test(f.description || "");
-      return '<article class="vfilm slide">' + filmFacade(f, f.title) +
+      return '<article class="vfilm slide' + (i ? "" : " vfirst") + '">' + (i ? "" : head) + filmFacade(f, f.title) +
         '<div class="vmeta"><div>' +
         '<h2 class="vtitle">' + esc(f.title) + "</h2>" +
         (f.titleOriginal ? '<p class="vorig">' + esc(f.titleOriginal) + "</p>" : "") +
@@ -925,8 +927,6 @@
     }).join("");
 
     return nav("video.html") + '<main id="main" class="shell reel">' +
-      '<header class="hero slide"><h1 class="lede">' + esc(V.title || "Video Production") + "</h1>" +
-      (V.intro ? '<p class="lede vintro">' + esc(V.intro) + "</p>" : "") + "</header>" +
       '<section class="band vlist">' + list + "</section>" +
       (V.note && todo ? '<p class="small todo-row" style="margin-top:var(--space-8)">' +
         '<span class="todo">still needed</span> ' + esc(V.note) + "</p>" : "") +
@@ -1119,10 +1119,14 @@
     var careerRows = S.career.slice().sort(function (a, b) {
       return endOf(b) - endOf(a) || (parseInt(b.from, 10) || 0) - (parseInt(a.from, 10) || 0);
     });
-    add("p-about", "About", [
-      pr.portrait ? '<figure class="cm cm-img cportrait"><div class="cm-frame"><img ' + imgSrc(pr.portrait, SZ.portrait) +
-        ' alt="Portrait of ' + esc(pr.name) + '" fetchpriority="high" data-zoom></div></figure>' : "",
-      (pr.intro || []).map(para).join("")]);
+    var langs = (pr.languages || []).map(function (l) {
+      return esc(l.name) + (l.level ? " (" + esc(l.level.toLowerCase()) + ")" : "");
+    }).join(", ");
+    add("p-about", "About", [(pr.intro || []).map(para).join("") +
+      '<dl class="cfacts">' +
+      (pr.now ? "<dt>Now</dt><dd>" + esc(pr.now) + "</dd>" : "") +
+      (pr.based ? "<dt>Based</dt><dd>" + esc(pr.based) + (c.note ? '<span class="cn">' + esc(c.note) + "</span>" : "") + "</dd>" : "") +
+      (langs ? "<dt>Languages</dt><dd>" + langs + "</dd>" : "") + "</dl>"]);
     add("p-career", "Career", chunk(careerRows, 420, function (x) { return 120 + len(x.note || ""); }).map(function (g) {
       return list(g.map(function (x) {
         return row((x.from || "") + (x.to ? "–" + x.to : ""), x.org, x.role + (x.place ? " · " + x.place : ""), x.note);
@@ -1141,41 +1145,42 @@
       .concat((pr.taste || []).length ? ["<h3>Outside work</h3><ul class=\"plain\">" +
         pr.taste.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>"] : []));
     var P = pr.photographs;
-    add("p-photos", (P && P.title) || "Photographs", P ? (P.posts || []).slice(0, P.limit || 9).map(function (x, i) {
+    add("p-photos", (P && P.title) || "Photographs", P ? (P.posts || []).slice(0, P.limit || 9).map(function (x) {
       x = typeof x === "string" ? { src: x } : x;
-      return (i === 0 && P.note ? '<p class="small">' + esc(P.note) + "</p>" : "") +
-        '<figure class="cm cm-img"><div class="cm-frame"><img ' + imgSrc(x.src, SZ.plate) + ' alt="' + esc(x.alt || "") +
+      return '<figure class="cm cm-img"><div class="cm-frame"><img ' + imgSrc(x.src, SZ.plate) + ' alt="' + esc(x.alt || "") +
         '" loading="lazy" data-zoom></div></figure>';
     }) : []);
+    var photoNote = P && P.note ? '<p class="small">' + esc(P.note) + "</p>" : "";
 
-    var langs = (pr.languages || []).map(function (l) {
-      return esc(l.name) + (l.level ? " (" + esc(l.level.toLowerCase()) + ")" : "");
-    }).join(", ");
-    var left =
-      '<div class="ccard">' +
-      '<p class="eyebrow">' + esc(pr.role) + "</p>" +
-      '<h1 class="display">' + esc(pr.name) + "</h1>" +
-      (pr.positioning ? '<p class="premise">' + esc(pr.positioning) + "</p>" : "") +
-      '<dl class="cfacts">' +
-      (pr.now ? "<dt>Now</dt><dd>" + esc(pr.now) + "</dd>" : "") +
-      (pr.based ? "<dt>Based</dt><dd>" + esc(pr.based) + (c.note ? '<span class="cn">' + esc(c.note) + "</span>" : "") + "</dd>" : "") +
-      (langs ? "<dt>Languages</dt><dd>" + langs + "</dd>" : "") + "</dl>" +
+    // The first screen, as drawn: the portrait on the left; on the right the
+    // positioning, then the title and field of work, then achievements and skills.
+    var hero = '<section class="slide phero" aria-label="' + esc(pr.name) + '">' +
+      '<div class="pp-a">' +
+      (pr.portrait ? '<figure class="pp-portrait"><img ' + imgSrc(pr.portrait, SZ.portrait) +
+        ' alt="Portrait of ' + esc(pr.name) + '" fetchpriority="high" data-zoom></figure>' : "") +
+      '<div class="pp-title"><h1 class="pp-h1"><span class="pp-name">' + esc(pr.name) + ", </span>" + esc(pr.role) + "</h1>" +
+      (pr.field ? '<p class="pp-field">' + esc(pr.field) + "</p>" : "") +
       '<p class="plinks">' +
       (pr.cv ? '<a class="go" href="' + esc(pr.cv) + '" download>Download CV (PDF)</a>' : "") +
       '<a class="go" href="#contact">Get in touch</a>' +
-      (c.linkedin ? '<a class="go" href="' + esc(c.linkedin) + '" rel="noopener">LinkedIn</a>' : "") + "</p></div>" +
-      '<div class="cfoot"><nav class="cindex" aria-label="On this page">' +
-      secs.map(function (x, i) {
-        return '<a href="#' + x.id + '"' + (i === 0 ? ' aria-current="true"' : "") + ">" + esc(x.title) + "</a>";
-      }).join("") + "</nav></div>";
+      (c.linkedin ? '<a class="go" href="' + esc(c.linkedin) + '" rel="noopener">LinkedIn</a>' : "") + "</p></div></div>" +
+      '<div class="pp-b">' +
+      (pr.positioning ? '<p class="pp-intro">' + esc(pr.positioning) + "</p>" : "") +
+      '<div class="pp-ach">' +
+      ((pr.achievements || []).length ? '<h2 class="pp-label">Achievements</h2><ul class="pp-list">' +
+        pr.achievements.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
+      ((pr.skills || []).length ? '<h2 class="pp-label">Skills</h2><p class="pp-skills">' +
+        pr.skills.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</p>" : "") +
+      "</div></div></section>";
 
-    var right = secs.map(function (x, i) {
-      return '<section id="' + x.id + '" class="csec">' + x.slides.map(function (h, j) {
-        return slide((i && !j ? "<h2>" + esc(x.title) + "</h2>" : "") + h);
+    var rest = secs.map(function (x) {
+      return '<section id="' + x.id + '">' + x.slides.map(function (h, j) {
+        return '<div class="slide pslide"><div class="ps-l"><h2>' + esc(x.title) + "</h2>" +
+          (x.id === "p-photos" && !j ? photoNote : "") + '</div><div class="ps-r">' + h + "</div></div>";
       }).join("") + "</section>";
     }).join("");
 
-    return nav("profile.html") + spread(left, right, "sp-profile case") + footer();
+    return nav("profile.html") + '<main id="main" class="shell sp-profile">' + hero + rest + "</main>" + footer();
   }
 
   /* ---------- lens ---------- */
