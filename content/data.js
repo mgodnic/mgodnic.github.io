@@ -383,6 +383,7 @@ window.SITE = {
 
     {
       id: "sap",
+      homeImage: "assets/sap/partner-kickoff-2023.jpg",
       pageTitle: "SAP CEE annual events, film and art direction",
       pageDescription: "Three annual events for SAP Central and Eastern Europe, each built on one idea across film, stage, print and an app. Head of Production and Art Direction.",
       title: "SAP CEE",
@@ -433,6 +434,7 @@ window.SITE = {
 
     {
       id: "nacionalni-dan-stripa",
+      homeImage: "assets/nds/live-illustration.jpg",
       pageTitle: "National Comics Day (Nacionalni dan stripa)",
       pageDescription: "Slovenia's first National Comics Day for the Ministry of Culture: one campaign across print, outdoor, film and three live events. Executive Producer, 2025.",
       title: "National Comics Day",
@@ -556,7 +558,7 @@ window.SITE = {
       links: [["Case study (in Slovenian)", "https://dobrezgodbe.si/35-graficni-bienale-ljubljana-umetnost-pripovedovanja-zgodb-za-mglc/"]],
       images: ["assets/key-images/mglc.jpg", "assets/mglc-podcast.png", "assets/mglc.png"],
       fit: "contain", plateBg: "#e5c439",
-      homeImage: "assets/key-images/mglc-home.jpg",
+      homeImage: "assets/mglc.png",
     },
 
     {
@@ -588,6 +590,7 @@ window.SITE = {
 
     {
       id: "ekultura",
+      homeImage: "assets/ekultura/tote.jpg", homeFocus: "50% 66%",
       pageTitle: "e-Kultura, national culture portal launch",
       pageDescription: "The launch of e-Kultura, Slovenia's national culture portal, for the Ministry of Culture, held together by one typographic joke. Executive Producer, 2026.",
       tile: "#d6fa53",
@@ -630,6 +633,7 @@ window.SITE = {
 
     {
       id: "triglav",
+      homeImage: "assets/triglav/podcast.jpg",
       pageTitle: "Triglav culture programme",
       pageDescription: "Three years of formats that moved Triglav's strategy off paper and into how several thousand people behave. Executive Producer, 2022–2025.",
       tile: "#3d8574",

@@ -572,7 +572,7 @@
     var src = p.homeImage || ((p.images && p.images.length) ? p.images[0] : null);
     return '<a href="' + projectUrl(p.id) + '" class="rise">' +
       plateFig(src, p.title, "3 / 2", (p.headline || p.title) + (p.year ? ", " + p.year : ""),
-        p.byline || p.clientEn || p.client, p.plateBg, p.fit === "contain", p.homeFocus) + "</a>";
+        p.byline || p.clientEn || p.client, null, false, p.homeFocus) + "</a>";
   }
 
   function home() {
@@ -643,7 +643,7 @@
     var src = p.homeImage || ((p.images && p.images.length) ? p.images[0] : null);
     return '<a class="wentry wslide slide" data-sectors="' + esc((p.sectors || []).join(" ")) + '"' +
       ' href="' + projectUrl(p.id) + '">' +
-      (src ? plateFig(src, p.title, "3 / 2", "", "", p.plateBg, p.fit === "contain", p.homeFocus) : "") +
+      (src ? plateFig(src, p.title, "3 / 2", "", "", null, false, p.homeFocus) : "") +
       '<span class="wt"><span class="u">' + esc(p.headline || p.title) + "</span>" +
       (p.byline ? '<span class="wb">' + esc(p.byline) + "</span>" : "") + "</span>" +
       '<span class="wd">' + esc(p.premise || "") + "</span>" +

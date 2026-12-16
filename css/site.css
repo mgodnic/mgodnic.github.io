@@ -339,8 +339,7 @@ figure{margin:0;}
   font-family:var(--font-body);font-size:var(--fs-16);color:var(--white);cursor:pointer;
   text-shadow:0 1px 24px rgba(0,0,0,.6);
 }
-.facade img{transition:filter var(--dur-base) var(--ease-precise);}
-.facade:hover img{filter:brightness(.8);}
+.facade{overflow:hidden;}
 
 
 /* ---------- dossier ---------- */
@@ -851,8 +850,6 @@ html.zoomed{scroll-snap-type:none;}
 .wslide figure{margin-bottom:var(--space-5);}
 .wslide .wd{margin-top:var(--space-3);}
 .wslide .wy{text-align:left;margin-top:var(--space-2);}
-.wslide .plate img{transition:filter var(--dur-base) var(--ease-precise);}
-.wslide:hover .plate img{filter:brightness(.85);}
 .asearch{font-family:var(--font-sans);font-size:var(--fs-15);background:none;border:0;
   border-bottom:1px solid var(--text-tertiary);color:var(--text-primary);padding:7px 2px;min-width:260px;}
 @media(min-width:1001px){
@@ -964,3 +961,11 @@ html.zoomed{scroll-snap-type:none;}
 /* the outcome: each result a short sentence, set a step under the figure */
 .slide .couts li{font-size:clamp(17px,min(1.35vw,2.6vh),21px);padding:var(--space-2) 0;max-width:44ch;}
 @media(max-height:760px){.cwith{margin-top:var(--space-5);}.slide .couts li{padding:6px 0;}}
+
+/* ---------- picture tiles ----------
+   Every project is shown the same way: one picture, full bleed, the same
+   shape, no coloured frame. Pointed at, the picture draws in a little closer;
+   nothing darkens and the title stays as it is. */
+.wslide .plate img,.sp-plates a .plate img,.reel a .plate img,.facade img{transition:transform 1.2s var(--ease-out);}
+.wslide:hover .plate img,.sp-plates a:hover .plate img,.reel a:hover .plate img,.facade:hover img{transform:scale(1.03);}
+.wslide:hover .u{opacity:1;}

@@ -124,13 +124,6 @@ window.IMAGES = {
    2560
   ]
  },
- "assets/key-images/mglc-home.jpg": {
-  "r": 0.8,
-  "w": [
-   640,
-   1200
-  ]
- },
  "assets/key-images/mglc.jpg": {
   "r": 1.6667,
   "w": [
