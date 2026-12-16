@@ -919,8 +919,7 @@
     var films = (V.films || []).filter(function (f) { return f.visible !== false; });
     var todo = document.body.dataset.todo === "on";
 
-    var head = '<header class="vhead"><h1 class="lede">' + esc(V.title || "Video Production") + "</h1>" +
-      (V.intro ? '<p class="lede vintro">' + esc(V.intro) + "</p>" : "") + "</header>";
+    var head = '<header class="vhead"><h1 class="lede">' + esc(V.title || "Video Production") + "</h1></header>";
     var list = films.map(function (f, i) {
       var meta = [f.client, f.year, f.duration, f.language].filter(Boolean).join(", ");
       var missing = /^TODO/.test(f.description || "");
