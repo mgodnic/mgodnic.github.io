@@ -76,7 +76,7 @@ window.SITE = {
     based: "Ljubljana",
     now: "Closing eight years as partner at Top Stories. Looking for the next thing, in design, art, architecture and fashion.",
     /* The first lines of the profile page: what I do, for whom, and how. */
-    positioning: "I take an idea from concept to the finished thing (campaigns, live events, film and brand systems) and run the production that gets it made. Eight years as partner of a Ljubljana studio, for SAP, Novartis, Triglav, ministries and national cultural institutions.",
+    positioning: "I take an idea from concept to the finished thing and run the production that gets it made. Eight years as partner of a Ljubljana studio, for SAP, Novartis, Triglav, ministries and national cultural institutions.",
     /* The first screen of the profile: the portrait on the left; on the right
        the positioning above, the title and field of work in the middle, and
        the main achievements and skills below. Keep each achievement to one
@@ -84,14 +84,12 @@ window.SITE = {
     field: "Brand systems, campaigns, live events and film",
     achievements: [
       "Silver, Slovenian Advertising Festival 2025, for Triglav",
-      "Finalist, Marketing Excellence 2025, for Triglav",
-      "78.8% average viewership for Triglav's monthly internal films",
+      "78.8% average viewership for Triglav's internal films",
       "SAP Central and Eastern Europe's annual events, four years running",
       "About 130 client organisations as partner of Top Stories"
     ],
-    skills: ["Concept and art direction", "Brand architecture, naming and identity",
-             "Campaigns across print, screen, film and space", "Film and live-event production",
-             "Crews, budgets and schedules", "Leading teams of up to ten"],
+    skills: ["Concept and art direction", "Brand identity and naming",
+             "Film and live-event production", "Leading teams of up to ten"],
     /* A CV to download from the profile page. Delete the line to hide the link. */
     cv: "assets/Mitja-Godnic-CV.pdf",
     intro: [
@@ -176,7 +174,7 @@ window.SITE = {
     /* What the home page shows above the work. Keep it short — this is the
        thirty-second version for someone deciding whether to keep reading. */
     home: {
-      statement: "Eight years as partner at a design, communication and production studio in Ljubljana, working for the Ministry of Culture, national museums and institutions, and corporations across the region. Before that, ten years as a journalist covering music, architecture, fashion and design, and four years inside European institutions: the Italian Trade Agency, the Slovenian Pavilion at Expo Milano, and the EU Intellectual Property Office in Alicante.",
+      statement: "Eight years as partner at a design, communication and production studio in Ljubljana, for ministries, national museums and companies across the region. Before that, a journalist, and four years inside European institutions.",
       capabilities: [
         { title: "Direction", text: "Concept, art direction and brand architecture: naming, identity systems, campaign ideas that hold across print, screen, film and space." },
         { title: "Production", text: "The whole chain: script, storyboard, shoot, post, rollout. Crews, budgets and schedules on simultaneous projects, delivered on fixed public-sector budgets." },
@@ -190,13 +188,13 @@ window.SITE = {
          project: the work page the line links to. Delete the list to hide it. */
       results: [
         { figure: "78.8%", project: "triglav",
-          text: "Average viewership of a monthly internal film series for Triglav, a leading insurance group, against about 20% for standard internal communication. Silver at the Slovenian Advertising Festival." },
+          text: "Average viewership of Triglav's monthly internal films, against about 20% for standard internal communication." },
         { figure: "700+", project: "nacionalni-dan-stripa",
-          text: "Attendees at the live events of Slovenia's first National Comics Day, with 60+ media placements and nearly two million outdoor impressions." },
+          text: "Attendees at Slovenia's first National Comics Day, with 60+ media placements." },
         { figure: "450", project: "sap",
-          text: "People at SAP's latest Customer Success Kick-off, in Zagreb, one of three events a year built for SAP Central and Eastern Europe, four years running." },
+          text: "People at SAP's Customer Success Kick-off in Zagreb, one of three events a year for SAP Central and Eastern Europe." },
         { figure: "130", project: null,
-          text: "Organisations in all, give or take, across culture, government, pharma, finance, retail and technology." }
+          text: "Client organisations in all, across culture, government, pharma, finance, retail and technology." }
       ],
 
       /* The clients on the home page, grouped by industry, so a name nobody
@@ -222,7 +220,7 @@ window.SITE = {
      until a visitor presses Play. */
   video: {
     title: "Video Production",
-    intro: "Films made at Top Stories, where I ran production. Documentary, brand and public-information work for ministries, institutions and companies, most of it in Slovenian, some of it half an hour long.",
+    intro: "Films I produced at Top Stories: documentary, brand and public information, for ministries, institutions and companies.",
     films: [
       {
         id: "tt47xL-TKFg", provider: "youtube", visible: true, language: "In Slovenian",
