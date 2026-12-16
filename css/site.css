@@ -799,6 +799,40 @@ footer{margin-top:clamp(96px,15vh,170px);padding-block:0 var(--space-9);backgrou
 .fcol span.v{font-size:var(--fs-13);color:var(--text-quiet);}
 .fbar{display:none;}
 
+/* ---------- the page turn ----------
+   Going from one page to the next, the bar and the first third hold still and
+   the two thirds give way: the page you leave moves off and fades, the next
+   comes in after it. Down the menu (home, work, a project, video, profile) the
+   pages move up; back up it they move down; Previous and Next move sideways.
+   Which way is set on <html> by the script in each page's head. */
+@view-transition{navigation:auto;}
+::view-transition{background-color:var(--surface-page);}
+.nav{view-transition-name:bar;}
+@media(min-width:1001px){.sp-stick{view-transition-name:first-third;}}
+::view-transition-group(bar),::view-transition-group(first-third),
+::view-transition-new(bar),::view-transition-new(first-third){animation:none;}
+::view-transition-old(bar),::view-transition-old(first-third){display:none;}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;}
+::view-transition-old(root){animation:.34s cubic-bezier(.4,0,1,1) both vt-up-out;}
+::view-transition-new(root){animation:.56s cubic-bezier(0,0,.2,1) .12s both vt-up-in;}
+:root.vt-down::view-transition-old(root){animation-name:vt-down-out;}
+:root.vt-down::view-transition-new(root){animation-name:vt-down-in;}
+:root.vt-next::view-transition-old(root){animation-name:vt-next-out;}
+:root.vt-next::view-transition-new(root){animation-name:vt-next-in;}
+:root.vt-prev::view-transition-old(root){animation-name:vt-prev-out;}
+:root.vt-prev::view-transition-new(root){animation-name:vt-prev-in;}
+@keyframes vt-up-out{to{opacity:0;transform:translateY(-6vh);}}
+@keyframes vt-up-in{from{opacity:0;transform:translateY(8vh);}}
+@keyframes vt-down-out{to{opacity:0;transform:translateY(6vh);}}
+@keyframes vt-down-in{from{opacity:0;transform:translateY(-8vh);}}
+@keyframes vt-next-out{to{opacity:0;transform:translateX(-4vw);}}
+@keyframes vt-next-in{from{opacity:0;transform:translateX(6vw);}}
+@keyframes vt-prev-out{to{opacity:0;transform:translateX(4vw);}}
+@keyframes vt-prev-in{from{opacity:0;transform:translateX(-6vw);}}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none;}
+}
+
 /* ---------- motion ---------- */
 /* .js is set on <html> before the first paint (see each page's head), so
    pages that arrive already written out never flash before animating in */

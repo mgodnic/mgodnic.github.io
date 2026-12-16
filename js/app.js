@@ -1043,13 +1043,16 @@
 
     // the arrow keys move between projects, unless a picture is open or someone is typing
     var nx = document.querySelector("[data-case-next]"), pv = document.querySelector("[data-case-prev]");
+    // Previous and Next turn the page sideways (see the head of each page)
+    if (nx) on(nx, "click", function () { setTurn("next"); });
+    if (pv) on(pv, "click", function () { setTurn("prev"); });
     on(document, "keydown", function (e) {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
       if (document.documentElement.classList.contains("zoomed") || document.querySelector("dialog[open]")) return;
       var t = e.target;
       if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      if (e.key === "ArrowRight" && nx) follow(nx.getAttribute("href"));
-      else if (e.key === "ArrowLeft" && pv) follow(pv.getAttribute("href"));
+      if (e.key === "ArrowRight" && nx) { setTurn("next"); follow(nx.getAttribute("href")); }
+      else if (e.key === "ArrowLeft" && pv) { setTurn("prev"); follow(pv.getAttribute("href")); }
     });
 
     // the index follows the reading: the section at the reading line is current
@@ -1331,6 +1334,7 @@
     'meta[property="og:image"]', 'meta[property="og:image:alt"]',
     'meta[name="twitter:title"]', 'meta[name="twitter:description"]',
     'meta[name="twitter:image"]', 'meta[name="twitter:image:alt"]'];
+  function setTurn(d) { try { sessionStorage.setItem("turn", d); } catch (e) {} }
   function go(href, push, y) {
     if (push) history.replaceState({ soft: 1, y: window.scrollY }, "");
     fetch(href).then(function (r) {
@@ -1340,6 +1344,7 @@
       var doc = new DOMParser().parseFromString(html, "text/html");
       if (!doc.body || !doc.body.dataset.view) throw new Error();
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      var from = location.pathname;
       if (push) history.pushState({ soft: 1, y: 0 }, "", href);
       shown = location.pathname + location.search;
       document.title = doc.title;
@@ -1349,9 +1354,22 @@
         else if (a) a.remove();
         else if (b) document.head.appendChild(b);
       });
-      Object.keys(document.body.dataset).forEach(function (k) { delete document.body.dataset[k]; });
-      Object.keys(doc.body.dataset).forEach(function (k) { document.body.dataset[k] = doc.body.dataset[k]; });
-      render(y || 0);
+      var swap = function () {
+        Object.keys(document.body.dataset).forEach(function (k) { delete document.body.dataset[k]; });
+        Object.keys(doc.body.dataset).forEach(function (k) { document.body.dataset[k] = doc.body.dataset[k]; });
+        render(y || 0);
+      };
+      // the same page turn as between whole pages: the first third holds, the two thirds move
+      var t = null;
+      try {
+        t = sessionStorage.getItem("turn"); sessionStorage.removeItem("turn");
+        sessionStorage.setItem("at", location.pathname);
+      } catch (e) {}
+      if (!t && window.pageTurn) t = window.pageTurn(from, location.pathname);
+      if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return swap();
+      var c = document.documentElement.classList, k = "vt-" + (t || "up"), done = function () { c.remove(k); };
+      c.add(k);
+      document.startViewTransition(swap).finished.then(done, done);
     }).catch(function () { location.href = href; });
   }
   function follow(href) {

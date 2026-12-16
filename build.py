@@ -201,7 +201,24 @@ def project_ld(base, url, p, desc, img):
 
 # ---------------------------------------------------------------- 3b. write pages
 APP = re.compile(r'<div id="app">(?:<!-- built -->.*?<!-- /built -->)?</div>', re.S)
-EARLY_JS = '<script>document.documentElement.className += " js";</script>'
+# Set before the first paint: the .js class, and the page turn (which way the two
+# thirds move when one page gives way to the next; see "the page turn" in site.css).
+# Down the menu the pages move up, back up it they move down; Previous and Next
+# say their own way. It has to run in the head, before the first paint.
+EARLY_JS = """<script>document.documentElement.className += " js";
+window.pageTurn = function (a, b) {
+  var r = function (p) { p = (p || "").split("?")[0].split("/").pop() || "index.html";
+    return p === "index.html" ? 0 : p === "work.html" ? 1 : /^work-/.test(p) ? 2 : p === "video.html" ? 3 : p === "profile.html" ? 4 : 5; };
+  return r(a) > r(b) ? "down" : "up";
+};
+addEventListener("pagereveal", function (e) {
+  var t = null;
+  try { var s = sessionStorage, at = s.getItem("at"); t = s.getItem("turn"); s.removeItem("turn");
+    s.setItem("at", location.pathname); if (!t && at) t = pageTurn(at, location.pathname); } catch (x) {}
+  if (!e.viewTransition) return;
+  var c = document.documentElement.classList, k = "vt-" + (t || "up"), done = function () { c.remove(k); };
+  c.add(k); e.viewTransition.finished.then(done, done);
+});</script>"""
 
 
 def inject(doc, body):
@@ -212,6 +229,7 @@ def inject(doc, body):
     # the entrance animation is switched on before the first paint, so written-out
     # content never shows, vanishes, and fades back in
     if EARLY_JS not in doc:
+        doc = re.sub(r'<script>document\.documentElement\.className \+= " js";.*?</script>\n?', "", doc, count=1, flags=re.S)
         doc = doc.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + EARLY_JS, 1)
     return doc
 
