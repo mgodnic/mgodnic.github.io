@@ -1041,3 +1041,24 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
 /* on a narrow phone the radio in the bar says only what it does */
 .radio-mini .rshort{display:none;}
 @media(max-width:420px){.radio-mini .rfull{display:none;}.radio-mini .rshort{display:inline;}}
+
+/* ---------- the radio box floats ----------
+   Lifted off the page like the header: round corners and a soft shadow under
+   it, near and far, so it reads as resting just above the paper. */
+.radio{
+  border-radius:16px;
+  box-shadow:0 1px 2px rgba(0,0,0,.10),
+             0 8px 16px -6px rgba(0,0,0,.22),
+             0 28px 56px -20px rgba(0,0,0,.50);
+}
+/* on a wide window the home page's left half holds still and clips what spills
+   past it; it reaches 48px further out on three sides (and pads back in by the
+   same), so the shadow has room and nothing on it moves */
+@media(min-width:1001px){
+  .sp-home .sp-stick{
+    left:calc(var(--page-margin) - 48px);
+    width:calc((100% - 2 * var(--page-margin) - var(--sp-gap)) * 5 / 12 + 96px);
+    bottom:calc(var(--sp-pad) - 48px);
+    padding:0 48px 48px;
+  }
+}
