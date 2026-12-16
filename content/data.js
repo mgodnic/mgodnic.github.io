@@ -72,10 +72,9 @@ window.SITE = {
       apiUrl: "https://www.nts.live/api/v2/live",
       channel: "1"
     },
-    based: "Ljubljana",
     now: "Closing eight years as partner at Top Stories. Looking for the next thing, in design, art, architecture and fashion.",
     /* The first lines of the profile page: what I do, for whom, and how. */
-    positioning: "I take an idea from concept to the finished thing and run the production that gets it made. Eight years as partner of a Ljubljana studio, for SAP, Novartis, Triglav, ministries and national cultural institutions.",
+    positioning: "I take an idea from concept to the finished thing and run the production that gets it made. Eight years as partner of a studio, for SAP, Novartis, Triglav, ministries and national cultural institutions.",
     /* The first screen of the profile: the portrait on the left; on the right
        the positioning above, the title and field of work in the middle, and
        the main achievements and skills below. Keep each achievement to one
@@ -96,7 +95,7 @@ window.SITE = {
     /* A CV to download from the profile page. Delete the line to hide the link. */
     cv: "assets/Mitja-Godnic-CV.pdf",
     intro: [
-      "Trained as a journalist. Ten years reporting on music, architecture, fashion and design before moving to the other side of it: first at the Italian Trade Agency in Ljubljana, then Expo Milano, then the EU Intellectual Property Office in Alicante, where the DesignEuropa Awards ran through my hands for a full annual cycle.",
+      "Trained as a journalist. Ten years reporting on music, architecture, fashion and design before moving to the other side of it: first at the Italian Trade Agency, then Expo Milano, then the EU Intellectual Property Office in Alicante, where the DesignEuropa Awards ran through my hands for a full annual cycle.",
       "I carry work the whole way: idea, art concept, execution, production, post, distribution. Knowing every step is what lets me hold a whole project in my head at once, and say early, with reasons, what it should become."
     ],
     origin: [
@@ -192,7 +191,7 @@ window.SITE = {
     home: {
       /* set in the hand, above the opening line, in the first third of every page */
       greeting: "Hi, I’m Mitja.",
-      statement: "I'm an art director and executive producer, eight years a partner at a design, communication and production studio in Ljubljana, for ministries, national museums and companies across the region. Before that, a journalist, and four years inside European institutions.",
+      statement: "I'm an art director and executive producer, eight years a partner at a design, communication and production studio, for ministries, national museums and companies across the region. Before that, a journalist, and four years inside European institutions.",
       capabilities: [
         { title: "Direction", text: "Concept, art direction and brand architecture: naming, identity systems, campaign ideas that hold across print, screen, film and space." },
         { title: "Production", text: "The whole chain: script, storyboard, shoot, post, rollout. Crews, budgets and schedules on simultaneous projects, delivered on fixed public-sector budgets." },
@@ -253,7 +252,7 @@ window.SITE = {
         title: "How a biological medicine is made",
         titleOriginal: "Novartis: Predstavitev TRD",
         client: "Novartis", year: "2025", duration: "9 min",
-        description: "What it takes to develop a biological medicine, and why they are needed, told by the people who do it at the Novartis site in Mengeš, near Ljubljana."
+        description: "What it takes to develop a biological medicine, and why they are needed, told by the people who do it at the Novartis site in Mengeš, Slovenia."
       },
       {
         id: "OYDd9zJnhn4", provider: "youtube", visible: true, language: "In Slovenian",
@@ -268,7 +267,7 @@ window.SITE = {
         title: "Stories of bohemian Ljubljana: Plečnik",
         titleOriginal: "Zgodbe bohemske Ljubljane: Zgodba o Plečniku",
         client: "Hotel Mrak", year: "2024", duration: "8 min",
-        description: "One of a series positioning a hotel in the centre of Ljubljana for guests who come for the culture. The building is where the playwright Ivan Mrak grew up; this episode is about Jože Plečnik, the architect who shaped much of Ljubljana."
+        description: "One of a series positioning a city-centre hotel for guests who come for the culture. The building is where the playwright Ivan Mrak grew up; this episode is about Jože Plečnik, the architect who shaped much of the city."
       },
       {
         id: "lL4omAfUi3s", provider: "youtube", visible: true, language: "No dialogue",
@@ -302,7 +301,7 @@ window.SITE = {
   },
 
   career: [
-    { from: "2018", to: "2026", org: "Top Stories", place: "Ljubljana",
+    { from: "2018", to: "2026", org: "Top Stories",
       role: "Co-founder and Partner, Executive Producer & Creative Direction", strand: "studio",
       note: "Founded with two colleagues from journalism, out of a demand nobody was serving: video made with a reporter's method rather than an advertiser's. Grew from production into an editorial desk for business content, relationships and process. Clients across culture, government, pharma, finance, retail, energy and EU institutions." },
     { from: "2021", to: "2022", org: "Zemanta (Outbrain)", place: "Remote",
@@ -311,18 +310,18 @@ window.SITE = {
     { from: "2016", to: "2018", org: "EU Intellectual Property Office", place: "Alicante",
       role: "Communications, DesignEuropa Awards", strand: "employment",
       note: "The DesignEuropa Awards are the European Union's prizes for product and industrial design, judged across the whole EU and awarded to holders of registered Community designs. I worked a full annual cycle: launch, call for entries, selection, shortlisting, and the two-day ceremony itself. It is where I learned what design looks like at institutional scale, and I still cover the awards as a journalist." },
-    { from: "2015", to: "2016", org: "Faculty of Computer & Information Science, University of Ljubljana", place: "Ljubljana",
+    { from: "2015", to: "2016", org: "Faculty of Computer & Information Science, University of Ljubljana",
       role: "Communications", strand: "employment",
       note: "The first time I owned all of it alone: internal and external communication, media relations, events, and the launch and delivery of the faculty's campaigns." },
     { from: "2015", to: "", org: "Expo Milano 2015", place: "Milan",
       role: "Press Office, Slovenian Pavilion", strand: "employment", note: "" },
-    { from: "2014", to: "", org: "Italian Trade Agency / Embassy of Italy in Slovenia", place: "Ljubljana",
+    { from: "2014", to: "", org: "Italian Trade Agency / Embassy of Italy in Slovenia",
       role: "PR & Events", strand: "employment",
       note: "Italian Fashion Week and Italian Cuisine Week in Slovenia." },
-    { from: "2018", to: "", org: "RTV Slovenia", place: "Ljubljana",
+    { from: "2018", to: "", org: "RTV Slovenia",
       role: "Journalist & News Reporter (contract)", strand: "employment",
       note: "Daily television news for the national broadcaster." },
-    { from: "2011", to: "2016", org: "Siol.net and Slovenian magazines", place: "Ljubljana",
+    { from: "2011", to: "2016", org: "Siol.net and Slovenian magazines",
       role: "Journalist: music, architecture, fashion, design", strand: "employment",
       note: "Siol.net is one of Slovenia's most-read news portals. Interviews, profiles and opinion. Began during my journalism degree and continued alongside everything else." }
   ],
@@ -423,7 +422,7 @@ window.SITE = {
       credits: [
         ["Produced by", "Top Stories"]
       ],
-      context: "SAP is among the twenty-five most successful companies in the world by Forbes's count, and is large enough to be split into market units. SAP Central and Eastern Europe is one of them, run in part from Ljubljana, and since a 2022 reorganisation it reaches into Western and Central Asia too. The relationship began small: when Top Stories could still count its staff on one hand, SAP asked whether the market unit's annual reports could stop being annual reports and become short films instead. It grew from there into three events a year.",
+      context: "SAP is among the twenty-five most successful companies in the world by Forbes's count, and is large enough to be split into market units. SAP Central and Eastern Europe is one of them, run in part from Slovenia, and since a 2022 reorganisation it reaches into Western and Central Asia too. The relationship began small: when Top Stories could still count its staff on one hand, SAP asked whether the market unit's annual reports could stop being annual reports and become short films instead. It grew from there into three events a year.",
       approach: [
         "Customer Success Kick-off: the internal one. Several days, held each year in a different Central or Eastern European capital, where the unit reports its results, awards its best people and sets out the strategy for the year ahead. We help build the governing concept. The most recent ran on Einstein's relativity: a month before, staff were invited on a three-day mission, expeditions to points in space and time to gather intelligence they would need for what was coming. The concept then had to hold across animated titles that opened each section, print, static graphics and the host's script.",
         "A large part of the work every year is writing. The client runs the event through Eventee, an app that is the main channel to everyone in the room: push notifications for sessions, transport, meals and every change of plan. It runs both ways, so we write to draw people onto the social wall and keep quizzes running through the talks, with results appearing live on stage for the host to react to. We also write the host's linking script and every film script, including the nominee and winner announcements.",
@@ -542,14 +541,14 @@ window.SITE = {
 
     {
       id: "graficni-bienale",
-      pageTitle: "35th Ljubljana Biennial of Graphic Arts",
-      pageDescription: "A video podcast and daily TikTok films that made the 35th Ljubljana Biennial of Graphic Arts legible to people outside it. Executive Producer, 2023.",
-      title: "35th Ljubljana Biennial of Graphic Arts",
+      pageTitle: "35th Biennial of Graphic Arts",
+      pageDescription: "A video podcast and daily TikTok films that made the 35th Biennial of Graphic Arts legible to people outside it. Executive Producer, 2023.",
+      title: "35th Biennial of Graphic Arts",
       headline: "A video podcast and daily TikTok videos for a graphic arts biennial",
-      byline: "35th Ljubljana Biennial of Graphic Arts, founded 1955",
+      byline: "35th Biennial of Graphic Arts, founded 1955",
       titleOriginal: "35. graficni bienale Ljubljana",
       client: "International Centre of Graphic Arts",
-      clientNote: "Slovenia's centre for graphic art, which runs the Ljubljana Biennial",
+      clientNote: "Slovenia's centre for graphic art, which runs the Biennial",
       year: "2023",
       category: "Content systems, podcast, social",
       strand: "studio", evidence: "strong", visible: true, home: true,
@@ -564,7 +563,7 @@ window.SITE = {
         ["Podcast host", "Nevenka Šivavec, Director"],
         ["Produced by", "Top Stories"]
       ],
-      context: "The Ljubljana Biennial of Graphic Arts, founded in 1955, is one of the oldest international exhibitions of graphic art in the world. Specialist art writing is hermetic by default. The biennial needed to reach people who would enjoy it but would never get past the first paragraph.",
+      context: "The Biennial of Graphic Arts, founded in 1955, is one of the oldest international exhibitions of graphic art in the world. Specialist art writing is hermetic by default. The biennial needed to reach people who would enjoy it but would never get past the first paragraph.",
       approach: [
         "Produced a four-episode podcast, To ni nobena umetnost (That's Not Art At All), hosted by the centre's own director. Audio and video, transcripts and subtitles, titles, music, and cut-downs for every channel.",
         "Built a TikTok channel from nothing on a single format: one artist, three questions, one video a day from mid-August through to the opening.",
@@ -708,9 +707,9 @@ window.SITE = {
       pageDescription: "A parent institute and three sub-brands, named and structured on a single convention. Brand architecture, naming, art direction and website, 2024.",
       title: "schwarzbartl",
       headline: "Naming, identity and website for a children's language therapy institute",
-      byline: "schwarzbartl, language therapy practice, Vienna and Ljubljana",
+      byline: "schwarzbartl, language therapy practice, Vienna and Slovenia",
       client: "Schwarzbartl Institute",
-      clientNote: "Language therapy practice, Vienna and Ljubljana",
+      clientNote: "Language therapy practice, Vienna and Slovenia",
       year: "2024",
       category: "Brand architecture, naming",
       strand: "independent", evidence: "strong", visible: true, home: false,
@@ -719,7 +718,7 @@ window.SITE = {
       premise: "A parent institute and three sub-brands, named and structured on a single convention.",
       role: "Brand architecture, naming, art direction, website design",
       credits: [["Founder", "Ana Lara Schwarzbartl"]],
-      context: "A cognitive development and therapeutic language practice, founded in Vienna and expanding to Ljubljana, with a method and a product that both needed names of their own.",
+      context: "A cognitive development and therapeutic language practice, founded in Vienna and expanding to Slovenia, with a method and a product that both needed names of their own.",
       approach: [
         "Built the architecture on a dot convention (schwarzbartl.kinderlab, schwarzbartl.method, schwarzbartl.tiletak), so the parent is present in every child without repeating itself.",
         "Named TileTak, the set of 25 engraved beech tiles the method is taught with.",
@@ -769,21 +768,21 @@ window.SITE = {
 
     {
       id: "flet",
-      pageTitle: "The Flat, a Ljubljana home renovation",
-      pageDescription: "An old Ljubljana flat taken back to its skeleton and rebuilt as somewhere to keep things. Designed and self-directed by Mitja Godnic, 2024.",
+      pageTitle: "The Flat, a home renovation",
+      pageDescription: "An old flat taken back to its skeleton and rebuilt as somewhere to keep things. Designed and self-directed by Mitja Godnic, 2024.",
       title: "The Flat",
       headline: "Renovation and interior design of my own flat",
-      byline: "The Flat, personal project, Ljubljana",
+      byline: "The Flat, personal project",
       client: "Personal",
       year: "2024",
       category: "Interior, self-directed",
       strand: "personal", evidence: "strong", visible: true, home: false,
       disciplines: ["interior", "design"],
       sectors: ["architecture"],
-      premise: "An old Ljubljana flat taken back to its skeleton and rebuilt as somewhere to keep things.",
+      premise: "An old flat taken back to its skeleton and rebuilt as somewhere to keep things.",
       role: "Self-directed design, as my own architect",
       credits: [],
-      context: "A postmodern quarter of Ljubljana, and a flat that had not been touched in decades.",
+      context: "A postmodern quarter of the city, and a flat that had not been touched in decades.",
       approach: [
         "Stripped to the shell. New water, electrics, screed and floors. Walls removed to open the plan. Only the windows stayed.",
         "Designed the bed myself: a hybrid of a Western frame and a Japanese one.",
@@ -810,7 +809,7 @@ window.SITE = {
     note: "Selected clients through Top Stories, 2018–2026, and earlier roles. Around 130 organisations in total.",
     groups: [
       { name: "Culture, museums, architecture", items: ["Museum of Architecture and Design", "Centre for Creativity (national platform for the creative sector)", "International Centre of Graphic Arts", "Ministry of Culture", "Slovenian Philharmonic", "Chamber of Architecture and Spatial Planning", "Creative Europe Desk Slovenia", "Association of Arts and Culture NGOs", "Ljubljana Exhibition and Convention Centre", "Expo 2025", "Slovenian Olympic Committee", "Kamnik Music School", "Gigodesign (brand design agency)"] },
-      { name: "European & international", items: ["European Parliament", "Renew Europe", "DW Akademie", "Thomson Foundation", "Internews", "Transparency International", "Ostro (investigative journalism centre)", "Fortenova (food and retail group, Croatia)", "Fraport (operator of Ljubljana airport)", "IBM", "SAP", "Wusthof", "Seascape Beneteau", "Advantage Austria", "GIZ", "AmCham"] },
+      { name: "European & international", items: ["European Parliament", "Renew Europe", "DW Akademie", "Thomson Foundation", "Internews", "Transparency International", "Ostro (investigative journalism centre)", "Fortenova (food and retail group, Croatia)", "Fraport (airport operator)", "IBM", "SAP", "Wusthof", "Seascape Beneteau", "Advantage Austria", "GIZ", "AmCham"] },
       { name: "Pharma, medtech & health", items: ["Novartis", "Roche", "Abbott", "Bayer", "Krka (generic medicines)", "Medis", "Belimed", "National Institute of Public Health", "Ministry of Health"] },
       { name: "Finance & insurance", items: ["Triglav Insurance", "NLB (Slovenia's largest bank)", "NLB Funds", "Dezelna banka Slovenije", "Ljubljana Stock Exchange", "Grawe", "Go2insure", "Slovenian Insurance Association"] },
       { name: "Retail, industry, energy, infrastructure", items: ["Mercator (Slovenia's largest retailer)", "SPAR", "Lidl", "Merkur (DIY and building retail)", "Bauhaus", "Petrol (fuel and energy)", "Motorway Company of Slovenia", "Slovenian Railways", "Port of Koper", "JUB (paints and facades)", "Jelovica (windows and timber houses)", "Slovenian State Forests", "A1 (mobile operator)", "Supernova (shopping centres)", "Ljubljana Dairy / Lactalis"] },

@@ -159,7 +159,6 @@ PERSON = {
     "alternateName": "Mitja Godnič",
     "jobTitle": ["Art Director", "Executive Producer"],
     "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Ljubljana"},
-    "address": {"@type": "PostalAddress", "addressLocality": "Ljubljana", "addressCountry": "SI"},
     "knowsLanguage": ["sl", "it", "en"],
     "knowsAbout": ["Art direction", "Executive production", "Brand systems", "Campaigns",
                    "Film production", "Live events", "Content strategy"],
