@@ -16,9 +16,9 @@
 :root{
   /* ——— paper, ink, and the greys between. Colour enters only through photography. ——— */
   --white:#ffffff;
-  --paper:#e8e6e5;
-  --paper-light:#f1f0ef;
-  --mist:#d7d5d3;
+  --paper:#e8e8e8;
+  --paper-light:#f2f2f2;
+  --mist:#d8d8d8;
   --stone:#bdbdbd;
   --sage:#8f8f8f;
   --sage-deep:#5e5e5e;
@@ -94,9 +94,9 @@
    container to flip that container — and is never triggered by the OS. */
 [data-theme="dark"]{
   --text-primary:var(--paper);
-  --text-secondary:rgba(232,230,229,.76);
-  --text-tertiary:rgba(232,230,229,.5);
-  --text-quiet:rgba(232,230,229,.62);
+  --text-secondary:rgba(232,232,232,.76);
+  --text-tertiary:rgba(232,232,232,.5);
+  --text-quiet:rgba(232,232,232,.62);
   --surface-page:var(--ink);
   --surface-plate:#1a1a1a;
   --focus-ring:var(--paper);
@@ -214,7 +214,7 @@ p{margin:0 0 var(--space-4);max-width:var(--measure-prose);font-size:var(--fs-16
   font-size:var(--fs-title);line-height:var(--lh-title);letter-spacing:var(--track-title);
   max-width:26ch;margin:0;color:var(--text-primary);text-wrap:balance;
 }
-.serif-note{font-family:var(--font-serif);font-style:italic;color:var(--text-tertiary);}
+.serif-note{font-family:var(--font-serif);font-style:normal;color:var(--text-tertiary);}
 .small{font-size:var(--fs-13);color:var(--text-quiet);line-height:1.55;}
 
 /* ---------- home ---------- */
@@ -324,7 +324,7 @@ figure{margin:0;}
 .plate.field img{object-fit:contain;}
 .plateFull.contain img{object-fit:contain;height:auto;}
 .cap{margin-top:var(--space-3);font-size:var(--fs-13);color:var(--text-secondary);}
-.cred{margin-top:2px;font-family:var(--font-serif);font-style:italic;font-size:var(--fs-12);
+.cred{margin-top:2px;font-family:var(--font-serif);font-style:normal;font-size:var(--fs-12);
   color:var(--text-tertiary);max-width:52ch;}
 
 /* ---------- film ---------- */
@@ -524,7 +524,7 @@ h1.thesis-live{
   color:var(--text-primary);text-transform:none;}
 .alist{background:none;padding:0;display:block;font-size:var(--fs-16);
   line-height:1.7;color:var(--text-quiet);}
-.alist span:not(:last-child)::after{content:" · ";color:var(--text-tertiary);}
+.alist span:not(:last-child)::after{content:", ";}
 
 /* ---------- profile ---------- */
 .tl{margin:0;padding:0;display:block;background:none;list-style:none;}
@@ -539,8 +539,8 @@ h1.thesis-live{
 .tl .rl{font-size:var(--fs-14);color:var(--text-quiet);}
 .tl .nt{font-size:var(--fs-14);margin-top:var(--space-2);max-width:none;color:var(--text-quiet);}
 .clientline{display:block;max-width:none;font-size:var(--fs-16);line-height:1.7;color:var(--text-quiet);}
-.clientline span:not(:last-child)::after{content:" · ";color:var(--text-tertiary);}
-.todo{font-size:var(--fs-12);font-style:italic;font-family:var(--font-serif);
+.clientline span:not(:last-child)::after{content:", ";}
+.todo{font-size:var(--fs-12);font-style:normal;font-family:var(--font-serif);
   color:var(--text-tertiary);background:none;padding:0;margin-left:var(--space-2);text-transform:none;}
 body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
 
@@ -597,7 +597,7 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
   color:var(--text-primary);margin:0;
 }
 .vorig{
-  font-family:var(--font-serif);font-style:italic;font-size:var(--fs-15);
+  font-family:var(--font-serif);font-style:normal;font-size:var(--fs-15);
   color:var(--text-tertiary);margin:var(--space-1) 0 0;max-width:none;
 }
 .vclient{font-size:var(--fs-13);color:var(--text-quiet);margin:var(--space-2) 0 0;max-width:none;}
@@ -644,10 +644,6 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
 .radio-btn[data-state="connecting"],
 .radio-btn[data-state="error"]{color:var(--sage);}
 .radio-btn[data-state="error"]{cursor:default;}
-.radio-btn[data-state="playing"]::before{content:"●";font-size:.42em;vertical-align:.45em;margin-right:.7em;
-  animation:live 2.4s var(--ease-precise) infinite;}
-@keyframes live{50%{opacity:.25;}}
-@media(prefers-reduced-motion:reduce){.radio-btn[data-state="playing"]::before{animation:none;}}
 /* what is on air right now, read from NTS — the line that makes the block
    different every hour instead of a control sitting in a corner */
 .radio-now{
@@ -730,7 +726,7 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
 
 /* errors are stated in words, in italic serif — never in red */
 .cerror{
-  margin:var(--space-4) 0 0;font-family:var(--font-serif);font-style:italic;
+  margin:var(--space-4) 0 0;font-family:var(--font-serif);font-style:normal;
   font-size:var(--fs-16);color:var(--paper);max-width:none;
 }
 .cactions{margin-top:var(--space-6);}
@@ -767,8 +763,7 @@ footer{margin-top:clamp(96px,15vh,170px);padding-block:0 var(--space-9);backgrou
 /* ---------- motion ---------- */
 /* .js is set on <html> before the first paint (see each page's head), so
    pages that arrive already written out never flash before animating in */
-.js .rise{opacity:0;transform:translateY(4px);transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out);}
-.js .rise.in{opacity:1;transform:none;}
+
 
 /* ---------- the frame ----------
    From 1001px the page is a frame: the header holds the top of the window, the
@@ -908,7 +903,7 @@ html.zoomed{scroll-snap-type:none;}
 .pp-list{list-style:none;margin:0 0 var(--space-4);padding:0;max-width:none;font-size:clamp(13px,1.85vh,15px);line-height:1.45;}
 .pp-list li{margin:0 0 4px;}
 .pp-skills{margin:0;max-width:none;font-size:clamp(13px,1.85vh,15px);line-height:1.55;}
-.pp-skills span:not(:last-child)::after{content:" · ";}
+.pp-skills span:not(:last-child)::after{content:", ";}
 .pslide.slide{display:grid;grid-template-columns:var(--pcols);column-gap:var(--pgap);align-content:center;align-items:start;}
 .ps-l h2{margin:0;}
 .ps-l .small{margin-top:var(--space-3);}
@@ -969,3 +964,13 @@ html.zoomed{scroll-snap-type:none;}
 .wslide .plate img,.sp-plates a .plate img,.reel a .plate img,.facade img{transition:transform 1.2s var(--ease-out);}
 .wslide:hover .plate img,.sp-plates a:hover .plate img,.reel a:hover .plate img,.facade:hover img{transform:scale(1.03);}
 .wslide:hover .u{opacity:1;}
+
+/* a project: the name and the client sit under the headline, as a plain line */
+.cby{margin:var(--space-3) 0 0;font-size:var(--fs-15);color:var(--text-primary);max-width:none;}
+.case .cby + .premise{margin-top:var(--space-4);}
+/* the radio is text on the page like everything else: no panel around it */
+.radio,.spread .radio{background:none;color:var(--text-primary);padding:0;}
+.radio-q,.radio-now{color:var(--text-primary);}
+.radio-btn{color:var(--text-primary);}
+.radio-btn:hover,.radio-btn:focus-visible{color:var(--text-primary);opacity:.5;}
+.radio-btn[data-state="connecting"],.radio-btn[data-state="error"]{color:var(--text-primary);opacity:.5;}

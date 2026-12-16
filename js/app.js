@@ -137,7 +137,7 @@
 
     function showDone(how) {
       var sent = how === "sent";
-      done.querySelector("h2").textContent = sent ? "Sent." : "Thank you.";
+      done.querySelector("h2").textContent = sent ? "Your message has been sent." : "Thank you for your message.";
       done.querySelector("p").innerHTML = sent
         ? "It is in my inbox. I will come back to you at that address."
         : "Your mail client should have opened with the message ready to send. " +
@@ -570,7 +570,7 @@
   // the home page — a key image composed to be fitted rarely survives a crop.
   function homePlate(p) {
     var src = p.homeImage || ((p.images && p.images.length) ? p.images[0] : null);
-    return '<a href="' + projectUrl(p.id) + '" class="rise">' +
+    return '<a href="' + projectUrl(p.id) + '">' +
       plateFig(src, p.title, "3 / 2", (p.headline || p.title) + (p.year ? ", " + p.year : ""),
         p.byline || p.clientEn || p.client, null, false, p.homeFocus) + "</a>";
   }
@@ -583,7 +583,7 @@
       return (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0);
     }).slice(0, 4);
 
-    var left = '<header class="hero"><p class="eyebrow">' + esc(pr.role) + "</p>" + thesisHTML(pr) +
+    var left = '<header class="hero">' + thesisHTML(pr) +
       '<p class="sp-statement">' + esc(H.statement || "") + "</p>" + radioLine(pr) + "</header>";
 
     var right =
@@ -595,8 +595,8 @@
         H.results.map(function (r) {
           var inner = '<span class="rf">' + esc(r.figure) + '</span><span class="rt">' + esc(r.text) + "</span>";
           return r.project && byId(r.project)
-            ? '<a class="result rise" href="' + projectUrl(r.project) + '">' + inner + "</a>"
-            : '<div class="result rise">' + inner + "</div>";
+            ? '<a class="result" href="' + projectUrl(r.project) + '">' + inner + "</a>"
+            : '<div class="result">' + inner + "</div>";
         }).join("") + "</div></section>" : "") +
 
       '<section class="slide"><h2>More Projects</h2><div class="worklist">' + recent.map(workEntry).join("") + "</div></section>" +
@@ -630,7 +630,7 @@
   }
 
   function workEntry(p) {
-    return '<a class="wentry rise" data-sectors="' + esc((p.sectors || []).join(" ")) + '"' +
+    return '<a class="wentry" data-sectors="' + esc((p.sectors || []).join(" ")) + '"' +
       ' href="' + projectUrl(p.id) + '">' +
       '<span class="wt"><span class="u">' + esc(p.headline || p.title) + "</span>" +
       (p.byline ? '<span class="wb">' + esc(p.byline) + "</span>" : "") + "</span>" +
@@ -669,7 +669,7 @@
      selection is what to look at; this is proof of scale. Separating them onto
      two pages only made the second one easy to miss. */
   function record() {
-    var parts = chunk(S.archive.groups, 900, function (g) { return 160 + g.items.join(" · ").length; });
+    var parts = chunk(S.archive.groups, 900, function (g) { return 160 + g.items.join(", ").length; });
     return '<section class="band record" id="archive"><div class="slide">' +
       "<h2>The full record</h2>" +
       '<p class="lede">' + esc(S.archive.note) + "</p>" +
@@ -765,7 +765,7 @@
     // build.py; setting them again here would only make Google and the link
     // previews disagree.
     meta({
-      title: (p.pageTitle || p.title) + " · " + S.profile.name,
+      title: (p.pageTitle || p.title) + " | " + S.profile.name,
       description: p.pageDescription || p.premise || (p.role + ", " + p.client + ", " + p.year + "."),
       url: location.href.split("#")[0].split("?")[0]
     });
@@ -807,8 +807,8 @@
     var s = caseSteps(p);
     var left =
       '<div class="ccard">' +
-      '<p class="eyebrow">' + esc(p.byline || p.category) + "</p>" +
       '<h1 class="display">' + esc(p.headline || p.title) + "</h1>" +
+      '<p class="cby">' + esc(p.byline || p.category) + "</p>" +
       '<p class="premise">' + esc(p.premise) + "</p>" + caseFacts(p) +
       ((p.links || []).length ? '<p class="plinks">' + p.links.map(function (l) {
         return '<a class="go" href="' + esc(l[1]) + '" rel="noopener">' + esc(l[0]) + "</a>";
@@ -922,7 +922,7 @@
     var head = '<header class="vhead"><h1 class="lede">' + esc(V.title || "Video Production") + "</h1>" +
       (V.intro ? '<p class="lede vintro">' + esc(V.intro) + "</p>" : "") + "</header>";
     var list = films.map(function (f, i) {
-      var meta = [f.client, f.year, f.duration, f.language].filter(Boolean).join(" · ");
+      var meta = [f.client, f.year, f.duration, f.language].filter(Boolean).join(", ");
       var missing = /^TODO/.test(f.description || "");
       return '<article class="vfilm slide' + (i ? "" : " vfirst") + '">' + (i ? "" : head) + filmFacade(f, f.title) +
         '<div class="vmeta"><div>' +
@@ -978,18 +978,16 @@
       (langs ? "<dt>Languages</dt><dd>" + langs + "</dd>" : "") + "</dl>"]);
     add("p-career", "Career", chunk(careerRows, 700, function (x) { return 120 + len(x.note || ""); }).map(function (g) {
       return list(g.map(function (x) {
-        return row((x.from || "") + (x.to ? "–" + x.to : ""), x.org, x.role + (x.place ? " · " + x.place : ""), x.note);
+        return row((x.from || "") + (x.to ? "–" + x.to : ""), x.org, x.role + (x.place ? ", " + x.place : ""), x.note);
       }));
     }));
     add("p-education", "Education and awards", [list((S.education || []).map(function (e) { return row(e.year, e.award, e.org, e.note); })
       .concat((S.recognition || []).map(function (r) { return row(r.year, r.what, r.forWhat); })))]);
     var m = pr.method || {};
     add("p-method", "How I work", [
-      (m.fast ? "<p><strong>Fast at.</strong> " + esc(m.fast) + "</p>" : "") +
-      (m.slow ? "<p><strong>No patience for.</strong> " + esc(m.slow) +
-        (m.wants ? " What I want instead: " + esc(m.wants).toLowerCase() : "") + "</p>" : "") +
-      (m.best ? "<p><strong>The best part.</strong> " + esc(m.best) + "</p>" : "") +
-      (pr.leading ? "<p><strong>Leading.</strong> " + esc(pr.leading) + "</p>" : "")]);
+      (m.fast ? para(m.fast) : "") +
+      (m.slow ? "<p>" + esc(m.slow) + (m.wants ? " " + esc(m.wants) : "") + "</p>" : "") +
+      (m.best ? para(m.best) : "") + (pr.leading ? para(pr.leading) : "")]);
     add("p-background", "Background", chunk(pr.origin || [], 1000, len).map(function (g) { return g.map(para).join(""); })
       .concat((pr.taste || []).length ? ["<h3>Outside work</h3><ul class=\"plain\">" +
         pr.taste.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>"] : []));
@@ -1038,11 +1036,11 @@
     var L = (S.lenses || []).filter(function (l) { return l.id === id; })[0];
     // a mistyped or retired link: point home, and do not advertise the mechanism
     if (!L) return nav("") + '<main id="main" class="shell"><header class="hero">' +
-      '<h1 class="lede">Nothing here.</h1><p class="lede lensintro">' +
+      '<h1 class="lede">There is nothing at this address.</h1><p class="lede lensintro">' +
       'The portfolio is at <a href="index.html">' + esc(location.host || "the home page") + "</a>.</p>" +
       "</header></main>" + footer();
     meta({
-      title: S.profile.name + " · " + L.label,
+      title: S.profile.name + " | " + L.label,
       description: L.intro ? clamp(L.intro, 155) : null,
       url: location.href.split("#")[0],
       robots: "noindex, nofollow"      // a lens is sent to one employer, never published
@@ -1054,7 +1052,7 @@
       '<p class="role">' + esc(S.profile.role) + "</p>" +
       '<p class="lede">' + esc(L.intro) + "</p></header>" +
       '<section class="reel">' + picks.map(function (p) { return slide(homePlate(p)); }).join("") + "</section>" +
-      (L.showArchive ? '<section class="band slide"><div class="cols"><p class="eyebrow">Scale</p><div><p>' +
+      (L.showArchive ? '<section class="band slide"><div><p>' +
         esc(S.archive.note) + '</p><a class="go" href="work.html#archive">The full record</a></div></div></section>' : "") +
       "</main>" + footer();
   }
@@ -1137,14 +1135,6 @@
       if (none) none.hidden = !!any;
     });
 
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-      }, { rootMargin: "0px 0px -8% 0px" });
-      document.querySelectorAll(".rise").forEach(function (el) { io.observe(el); });
-    } else {
-      document.querySelectorAll(".rise").forEach(function (el) { el.classList.add("in"); });
-    }
   }
 
   var views = { home: home, work: work, project: project, profile: profile, video: videoPage, lens: lens };

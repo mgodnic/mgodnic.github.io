@@ -51,8 +51,7 @@ window.SITE = {
                  "a creation", "the work", "a brief", "a piece", "a story"],
       middle: " wants to be, and how to ",
       endings: ["get it right", "bring it to life", "craft it", "elevate it",
-                "execute it", "deliver it", "get it built", "realize it",
-                "make it real", "land it"],
+                "execute it", "deliver it", "get it built", "land it"],
       closing: ".",
       everyMs: 3000,
       /* How many times it turns before settling back on the first reading.
@@ -102,19 +101,19 @@ window.SITE = {
       "I know a little about everything and not much in depth. What I have instead is resourcefulness, the whole picture, and the ability to see the finished thing before anyone else does."
     ],
     method: {
-      fast: "Execution. I find the route to a result quickly and turn things around fast, especially anything I can carry end to end myself, and anything involving digital tools. I can cut an image or a video before most people have opened the brief.",
-      slow: "Long meetings that produce nothing. Surface-level ideas with no research behind them.",
-      wants: "Concrete ideas, deep thinking, real references.",
-      best: "The moment the pieces fall into place, the concept picks up momentum, and everyone knows exactly what to make."
+      fast: "I'm fast at execution. I find the route to a result quickly and turn things around fast, especially anything I can carry end to end myself, and anything involving digital tools. I can cut an image or a video before most people have opened the brief.",
+      slow: "I have no patience for long meetings that produce nothing, or for surface-level ideas with no research behind them.",
+      wants: "What I want instead is concrete ideas, deep thinking and solid references.",
+      best: "The best part is the moment the pieces fall into place, the concept picks up momentum, and everyone knows exactly what to make."
     },
-    leading: "Led a team of up to ten. Never wanted it bigger. The studio stayed boutique and worked almost entirely on referral. Camera crews, video editors, motion designers and graphic designers reported to me directly, alongside freelance crews.",
+    leading: "I led a team of up to ten and never wanted it bigger. The studio stayed boutique and worked almost entirely on referral. Camera crews, video editors, motion designers and graphic designers reported to me directly, alongside freelance crews.",
     taste: [
-      "Cinema. European festival cinema most weeks. My favourite film is Blow-Up, by Michelangelo Antonioni.",
+      "European festival cinema, most weeks. My favourite film is Blow-Up, by Michelangelo Antonioni.",
       "No genre loyalty in music. Open to all good tunes. Most of what I find comes through NTS.",
-      "Architecture and design books, read properly. Fiction rarely. Favourite architect Mies van der Rohe.",
+      "Architecture and design books, read properly, and fiction rarely. My favourite architect is Mies van der Rohe.",
       "Long walks, which is where the ideas actually arrive.",
       "Solo travel: USA, Japan, Peru, and many more to come.",
-      "Running, gym, and tennis. Every week."
+      "Running, gym and tennis, every week."
     ],
     languages: [
       { name: "Slovenian", level: "Native" },
@@ -156,7 +155,7 @@ window.SITE = {
        itself while the list is empty. */
     photographs: {
       title: "Photographs",
-      note: "Ongoing. Mostly on walks, mostly on the way to something else.",
+      note: "An ongoing series, mostly shot on walks, on the way to something else.",
       limit: 9,
       posts: [
         { src: "assets/photographs/01.jpg", alt: "Close-up of a pale horse's blue eye" },
@@ -174,7 +173,7 @@ window.SITE = {
     /* What the home page shows above the work. Keep it short — this is the
        thirty-second version for someone deciding whether to keep reading. */
     home: {
-      statement: "Eight years as partner at a design, communication and production studio in Ljubljana, for ministries, national museums and companies across the region. Before that, a journalist, and four years inside European institutions.",
+      statement: "I'm an art director and executive producer, eight years a partner at a design, communication and production studio in Ljubljana, for ministries, national museums and companies across the region. Before that, a journalist, and four years inside European institutions.",
       capabilities: [
         { title: "Direction", text: "Concept, art direction and brand architecture: naming, identity systems, campaign ideas that hold across print, screen, film and space." },
         { title: "Production", text: "The whole chain: script, storyboard, shoot, post, rollout. Crews, budgets and schedules on simultaneous projects, delivered on fixed public-sector budgets." },
@@ -338,7 +337,7 @@ window.SITE = {
       pageDescription: "Three films for Slovenia's Advocate of the Principle of Equality, one for each ground of discrimination. Head of Production and Art Director, 2024.",
       title: "Equality campaign",
       headline: "Three anti-discrimination films for a national equality body",
-      byline: "Equality campaign · Slovenia's national equality body",
+      byline: "Equality campaign, Slovenia's national equality body",
       client: "Advocate of the Principle of Equality",
       clientNote: "Slovenia's national equality body",
       year: "2024",
@@ -388,7 +387,7 @@ window.SITE = {
       pageDescription: "Three annual events for SAP Central and Eastern Europe, each built on one idea across film, stage, print and an app. Head of Production and Art Direction.",
       title: "SAP CEE",
       headline: "Concept, films and stage content for SAP's annual events",
-      byline: "SAP Central and Eastern Europe · global software company",
+      byline: "SAP Central and Eastern Europe, global software company",
       client: "SAP Central and Eastern Europe",
       clientNote: "Regional unit of the global software company",
       year: "2024",
@@ -439,7 +438,7 @@ window.SITE = {
       pageDescription: "Slovenia's first National Comics Day for the Ministry of Culture: one campaign across print, outdoor, film and three live events. Executive Producer, 2025.",
       title: "National Comics Day",
       headline: "Identity, campaign and events for Slovenia's first National Comics Day",
-      byline: "National Comics Day · Ministry of Culture, Slovenia",
+      byline: "National Comics Day, Ministry of Culture, Slovenia",
       titleOriginal: "Nacionalni dan stripa",
       client: "Ministry of Culture, Slovenia",
       year: "2025",
@@ -487,10 +486,10 @@ window.SITE = {
     {
       id: "tonemo",
       pageTitle: "MRFY: Tonemo, music video",
-      pageDescription: "A night shoot in a forest and a field for MRFY, one of Slovenia's best-known bands: robed figures, a bonfire and the last of the light. Production assistant.",
+      pageDescription: "A night shoot in a forest and a field for MRFY, one of Slovenia's best-known bands: robed figures, a bonfire and the last of the light. I worked on it as production assistant.",
       title: "MRFY: Tonemo",
       headline: "Music video: production and set photography",
-      byline: "MRFY: Tonemo · one of Slovenia's best-known bands",
+      byline: "MRFY: Tonemo, one of Slovenia's best-known bands",
       client: "MRFY",
       clientNote: "One of Slovenia's best-known bands",
       year: "2024",
@@ -526,7 +525,7 @@ window.SITE = {
       pageDescription: "A video podcast and daily TikTok films that made the 35th Ljubljana Biennial of Graphic Arts legible to people outside it. Executive Producer, 2023.",
       title: "35th Ljubljana Biennial of Graphic Arts",
       headline: "A video podcast and daily TikTok videos for a graphic arts biennial",
-      byline: "35th Ljubljana Biennial of Graphic Arts · founded 1955",
+      byline: "35th Ljubljana Biennial of Graphic Arts, founded 1955",
       titleOriginal: "35. graficni bienale Ljubljana",
       client: "International Centre of Graphic Arts",
       clientNote: "Slovenia's centre for graphic art, which runs the Ljubljana Biennial",
@@ -567,7 +566,7 @@ window.SITE = {
       pageDescription: "A film explaining dynamic pricing in insurance without a single stock photograph of a happy family. Creative direction and production, 2023.",
       title: "Go2insure",
       headline: "A 3D animated film explaining dynamic insurance pricing",
-      byline: "Go2insure · insurance",
+      byline: "Go2insure, insurance",
       client: "Go2insure",
       clientNote: "Insurance",
       year: "2023",
@@ -596,7 +595,7 @@ window.SITE = {
       tile: "#d6fa53",
       title: "e-Kultura",
       headline: "Launch campaign for Slovenia's national culture portal",
-      byline: "e-Kultura · Ministry of Culture, Slovenia",
+      byline: "e-Kultura, Ministry of Culture, Slovenia",
       client: "Ministry of Culture, Slovenia",
       year: "2026",
       category: "Launch campaign, print, merchandise",
@@ -639,7 +638,7 @@ window.SITE = {
       tile: "#3d8574",
       title: "Triglav",
       headline: "Three years of internal films and events for an insurance group",
-      byline: "Triglav · leading insurance group in the Adriatic region",
+      byline: "Triglav, leading insurance group in the Adriatic region",
       client: "Triglav Group",
       clientNote: "Leading insurance group in the Adriatic region",
       year: "2025",
@@ -687,7 +686,7 @@ window.SITE = {
       pageDescription: "A parent institute and three sub-brands, named and structured on a single convention. Brand architecture, naming, art direction and website, 2024.",
       title: "schwarzbartl",
       headline: "Naming, identity and website for a children's language therapy institute",
-      byline: "schwarzbartl · language therapy practice, Vienna and Ljubljana",
+      byline: "schwarzbartl, language therapy practice, Vienna and Ljubljana",
       client: "Schwarzbartl Institute",
       clientNote: "Language therapy practice, Vienna and Ljubljana",
       year: "2024",
@@ -715,7 +714,7 @@ window.SITE = {
       pageDescription: "A transparent frame that let families sit close and talk through lockdown, released free for anyone to build. One of six; filmed and edited the film.",
       title: "Zbliževalnik",
       headline: "A transparent visiting frame for care homes in lockdown",
-      byline: "Zbliževalnik · self-initiated, non-profit",
+      byline: "Zbliževalnik, self-initiated, non-profit",
       titleOriginal: "A coined Slovenian name: the thing that brings people closer",
       client: "Self-initiated, published by Outsider",
       clientNote: "Outsider is a Slovenian architecture magazine",
@@ -734,7 +733,7 @@ window.SITE = {
       context: "Lockdown separated people in care homes from their families. Social distancing was an abstraction; the people it applied to were not.",
       approach: [
         "A transparent barrier that holds two people at conversational distance while keeping them epidemiologically apart.",
-        "Prototyped in our own time on sponsorship covering materials and manufacture. Non-profit.",
+        "Prototyped in our own time on sponsorship covering materials and manufacture, as a non-profit project.",
         "The construction drawings were published as a free PDF so anyone could build one."
       ],
       outcome: ["Published in Outsider, a Slovenian architecture magazine, on 13 November 2020."],
@@ -752,7 +751,7 @@ window.SITE = {
       pageDescription: "An old Ljubljana flat taken back to its skeleton and rebuilt as somewhere to keep things. Designed and self-directed by Mitja Godnic, 2024.",
       title: "The Flat",
       headline: "Renovation and interior design of my own flat",
-      byline: "The Flat · personal project, Ljubljana",
+      byline: "The Flat, personal project, Ljubljana",
       client: "Personal",
       year: "2024",
       category: "Interior, self-directed",
@@ -760,7 +759,7 @@ window.SITE = {
       disciplines: ["interior", "design"],
       sectors: ["architecture"],
       premise: "An old Ljubljana flat taken back to its skeleton and rebuilt as somewhere to keep things.",
-      role: "Design, self-directed. My own architect.",
+      role: "Self-directed design, as my own architect",
       credits: [],
       context: "A postmodern quarter of Ljubljana, and a flat that had not been touched in decades.",
       approach: [
