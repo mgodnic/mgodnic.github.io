@@ -529,6 +529,8 @@ h1.thesis-live{
 .tl li{list-style:none;display:grid;grid-template-columns:130px minmax(0,1fr);
   gap:var(--space-6);padding:15px 0;align-items:baseline;background:none;border:0;}
 @media(max-width:640px){.tl li{grid-template-columns:1fr;gap:var(--space-1);}}
+/* the home page's career path keeps its year column on a phone, as it looks in Safari */
+@media(max-width:620px){.tl.brief li{grid-template-columns:76px minmax(0,1fr);gap:var(--space-3);padding:var(--space-2) 0;}}
 .tl .yr{background:none;padding:0;font-size:var(--fs-13);color:var(--text-tertiary);
   font-variant-numeric:tabular-nums;}
 .tl li > div{background:none;padding:0;}
@@ -1027,7 +1029,7 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
   .pcol > .pp-sub{margin-top:var(--space-6);}
 }
 /* A small phone: the home screens close up so each still fits */
-@media(max-width:620px) and (max-height:780px){
+@media(max-width:620px) and (max-height:830px){
   /* a short phone: the profile's opening list sits a little closer */
   .pcol > .pp-about{margin-top:var(--space-4);}
   .pcol > .pp-sub{margin-top:var(--space-5);}

@@ -684,7 +684,7 @@
 
       '<section class="slide"><h2>More Projects</h2><div class="worklist">' + recent.map(workEntry).join("") + "</div></section>" +
 
-      '<section class="slide"><h2>Career Path</h2><ul class="tl brief">' + careerBrief(4) + "</ul>" +
+      '<section class="slide"><h2>Career Path</h2><ul class="tl brief">' + careerBrief(S.career.length) + "</ul>" +
       '<span class="go-wrap"><a class="go" href="profile.html">Full profile</a></span></section>';
 
     return nav("index.html") + spread(left, right, "sp-home") + footer();
@@ -1200,7 +1200,26 @@
       b.insertBefore(list.lastElementChild, b.firstChild);
     }
   }
+  /* The home page shows the whole career path when its screen can hold it;
+     where it can't (a short phone) it keeps the most recent roles that fit,
+     never fewer than four, and the link to the full profile does the rest. */
+  function fitHomeCareer() {
+    var list = document.querySelector(".tl.brief"), screen = list && list.closest(".slide");
+    if (!screen) return;
+    if (!list._all) list._all = Array.prototype.slice.call(list.children);
+    list._all.forEach(function (li) { list.appendChild(li); });          // start whole
+    var limit = parseFloat(getComputedStyle(screen).minHeight) || 0;
+    while (limit && screen.getBoundingClientRect().height > limit + 1 && list.children.length > 4) {
+      list.removeChild(list.lastElementChild);
+    }
+  }
   function wireCareerFit() {
+    fitHomeCareer();
+    var h = document.querySelector(".tl.brief"), t;
+    if (h) {
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHomeCareer);
+      on(window, "resize", function () { clearTimeout(t); t = setTimeout(fitHomeCareer, 200); });
+    }
     if (!document.querySelector(".p2 .pc-a")) return;
     // measured again once the type has arrived, and when the phone turns
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCareer);
