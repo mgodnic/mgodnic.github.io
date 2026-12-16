@@ -86,9 +86,8 @@ window.SITE = {
          16 Dec 2026 and goes up by one on that date every year */
       { text: "More than {years} years as partner running Top Stories, bringing together production, creative direction and leadership",
         since: "2017-12-16" },
-      "Silver, Slovenian Advertising Festival 2025, for Triglav",
-      "78.8% average viewership for Triglav's internal films",
-      "SAP Central and Eastern Europe's annual events, four years running",
+      "Silver, Slovenian Advertising Festival 2025, for Triglav Insurance Group",
+      "Producing SAP Central and Eastern Europe's annual events, four years running",
       "More than 130 clients in my career, across the private and public sectors, from corporations to start-ups"
     ],
     skills: ["Concept and art direction", "Brand identity and naming",
