@@ -684,8 +684,7 @@
 
       '<section class="slide"><h2>More Projects</h2><div class="worklist">' + recent.map(workEntry).join("") + "</div></section>" +
 
-      '<section class="slide"><h2>Career Path</h2><ul class="tl brief">' + careerBrief(S.career.length) + "</ul>" +
-      '<span class="go-wrap"><a class="go" href="profile.html">Full profile</a></span></section>';
+      '<section class="slide"><h2>Career Path</h2><ul class="tl brief">' + careerBrief(S.career.length) + "</ul></section>";
 
     return nav("index.html") + spread(left, right, "sp-home") + footer();
   }
@@ -1232,7 +1231,7 @@
   }
   /* The home page shows the whole career path when its screen can hold it;
      where it can't (a short phone) it keeps the most recent roles that fit,
-     never fewer than four, and the link to the full profile does the rest. */
+     never fewer than four; the profile has the rest. */
   function fitHomeCareer() {
     var list = document.querySelector(".tl.brief"), screen = list && list.closest(".slide");
     if (!screen) return;

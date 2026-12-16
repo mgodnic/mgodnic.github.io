@@ -1176,3 +1176,7 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
   .spread .wfirst > .wentry.wslide{min-height:0;padding-block:0;scroll-snap-align:none;scroll-snap-stop:normal;}
   .wfirst .wslide .plate{max-height:calc(var(--screen) - 2 * var(--sp-pad) - 18.75rem - 3.5rem);}
 }
+
+/* profile: the opening text keeps a reading width on a wide window rather than
+   running to the edge of its half */
+.pcol.pc-about > *{max-width:36rem;}
