@@ -48,7 +48,8 @@
   --font-sans:"Public Sans","Helvetica Neue",Helvetica,sans-serif;
   --font-display:var(--font-serif);
   --font-body:var(--font-sans);
-  --weight-light:300; --weight-regular:400; --weight-medium:500; --weight-semibold:600;
+  /* one weight only: Public Sans at its thinnest; the hand has no lighter cut than 400 */
+  --weight-light:100; --weight-regular:100; --weight-medium:100; --weight-semibold:100;
   --fs-11:11px; --fs-12:12px; --fs-13:13px; --fs-14:14px; --fs-16:16px; --fs-18:18px;
   --fs-21:21px; --fs-26:26px; --fs-32:32px; --fs-38:38px; --fs-46:46px; --fs-56:56px; --fs-72:72px;
   --fs-lede:clamp(38px,5.4vw,72px);
@@ -570,7 +571,7 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
   transition:opacity var(--dur-fast) var(--ease-precise),color var(--dur-fast) var(--ease-precise);
 }
 .nav a:hover,.radio-mini:hover,.fcol a:hover,.filters button:hover,.go:hover,.wentry:hover .u,.cindex a:hover{opacity:.5;}
-.nav a[aria-current="page"],.filters button[aria-pressed="true"],.cindex a[aria-current]{font-weight:700;}
+.nav a[aria-current="page"],.filters button[aria-pressed="true"],.cindex a[aria-current]{font-family:var(--font-serif);font-weight:400;font-size:1.15em;line-height:1;}
 .filters button{display:inline;padding-top:0;}
 .go{display:inline;margin-top:0;color:var(--text-primary);white-space:nowrap;}
 .csend:hover{color:var(--stone);}
@@ -1000,3 +1001,6 @@ html.zoomed{scroll-snap-type:none;}
 /* The hand is for headings and names only. Anything read as sentences, and
    anything small, is set in the text face. */
 .premise,.serif-note,.cred,.couts li,.todo,.vorig,.cerror,.pp-about,.cbig,.cmid{font-family:var(--font-sans);}
+
+/* nothing is ever bold */
+b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight:var(--weight-regular);}

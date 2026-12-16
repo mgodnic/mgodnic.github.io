@@ -795,7 +795,7 @@
     var len = function (t) { return String(t).length; };
     add("c-work", films.length ? (films.length > 1 ? "Films" : "Film") : "Picture",
       lead.map(function (m, i) { return mediaHTML(p, m, SZ.plate, i === 0); }));
-    var mine = p.roleDetail ? '<p class="cmine"><strong>My role.</strong> ' + esc(p.roleDetail) + "</p>" : "";
+    var mine = p.roleDetail ? '<p class="cmine">My role: ' + esc(p.roleDetail) + "</p>" : "";
     // a short context is set large, as a statement, rather than left alone on an empty screen
     var ctx = real(p.context) ? (p.context.length < 220 ? '<p class="cbig">' + esc(p.context) + "</p>" : para(p.context)) : "";
     var together = ctx && mine && p.context.length + p.roleDetail.length < 700;
