@@ -987,7 +987,8 @@
     // 1: portrait, about, highlights
     var s1 = screen("", "p1 psplit", pr.name,
       col("pc-photo", pr.portrait ? '<figure class="pp-portrait"><img ' + imgSrc(pr.portrait, SZ.portrait) +
-        ' alt="Portrait of ' + esc(pr.name) + '" fetchpriority="high" data-zoom></figure>' : "") +
+        ' alt="Portrait of ' + esc(pr.name) + '" fetchpriority="high" data-zoom>' +
+        (pr.portraitCredit ? '<figcaption class="pp-credit">' + esc(pr.portraitCredit) + "</figcaption>" : "") + "</figure>" : "") +
       col("pc-about",
         '<h1 class="pp-h1"><span class="pp-name">' + esc(pr.name) + ", </span>" + esc(pr.role) + "</h1>" +
         (pr.positioning ? '<p class="pp-about">' + esc(pr.positioning) + "</p>" : "") +
@@ -1002,15 +1003,12 @@
     }).map(function (x) {
       return row((x.from || "") + (x.to ? "–" + x.to : ""), x.org, x.role);
     });
-    // on a phone the list is too long for one screen: its tail goes with education
-    var cut = Math.ceil(career.length * 0.6);
     var edu = (S.education || []).map(function (e) {
       return row(e.year, e.award, e.org + (e.exchange ? ", exchange at " + e.exchange : ""));
     }).join("");
     var s2 = screen("p-career", "p2 psplit", "",
-      col("pc-a", "<h2>Career path</h2><ul class=\"tl ptl\">" + career.slice(0, cut).join("") + "</ul>") +
-      col("pc-rest",
-        (career.length > cut ? '<ul class="tl ptl pc-b">' + career.slice(cut).join("") + "</ul>" : "") +
+      col("pc-a", "<h2>Career path</h2><ul class=\"tl ptl\">" + career.join("") + "</ul>") +
+      col("pc-rest", '<ul class="tl ptl pc-b"></ul>' +
         (edu ? '<div class="pc-c"><h2>Education</h2><ul class="tl ptl">' + edu + "</ul></div>" : "")));
 
     // 3: how I work and background
@@ -1142,6 +1140,26 @@
   var views = { home: home, work: work, project: project, profile: profile, video: videoPage, lens: lens };
   // build.py calls this to write each page's HTML into its file.
   window.SiteRender = function (view) { return (views[view] || home)() + contactDialog(); };
+  /* On a phone the career list is its own screen. If the screen is too short
+     to hold all of it, the oldest roles move on to the next screen, the one
+     with education; on a screen that holds it, it stays whole. */
+  function fitCareer() {
+    var a = document.querySelector(".p2 .pc-a"), b = document.querySelector(".p2 .pc-b");
+    if (!a || !b || window.innerWidth > 1000) return;
+    var list = a.querySelector("ul"), limit = parseFloat(getComputedStyle(a).minHeight) || 0;
+    while (b.firstElementChild) list.appendChild(b.firstElementChild);   // start whole
+    while (limit && a.getBoundingClientRect().height > limit + 1 && list.children.length > 2) {
+      b.insertBefore(list.lastElementChild, b.firstChild);
+    }
+  }
+  function wireCareerFit() {
+    if (!document.querySelector(".p2 .pc-a")) return;
+    // measured again once the type has arrived, and when the phone turns
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCareer);
+    var t;
+    on(window, "resize", function () { clearTimeout(t); t = setTimeout(fitCareer, 200); });
+  }
+
   function render(y) {
     newLife();
     var v = document.body.dataset.view;
@@ -1151,6 +1169,8 @@
     wireThesis();
     wireRadio();
     wireCase();
+    fitCareer();
+    wireCareerFit();
     // The page is rendered after the browser has already handled the URL hash,
     // so an anchor arriving with the request has nothing to scroll to yet.
     var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));

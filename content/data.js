@@ -155,6 +155,7 @@ window.SITE = {
       note: "Working across Europe."
     },
     portrait: "assets/IMG_2755.JPG",
+    portraitCredit: "Photo: Pia Hočevar Mucić",
 
     /* A selection of photographs, at the foot of the profile.
 
