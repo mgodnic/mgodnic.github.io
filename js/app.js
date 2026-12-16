@@ -364,7 +364,8 @@
     return '<h1 class="lede thesis-live" aria-label="' + esc(pr.thesis) + '">' +
       esc(T.opening) +
       '<span class="swap" data-slot="subject">' + esc(T.subjects[0]) + "</span>" +
-      breakAfterComma(T.middle) +
+      // three lines whatever the size: the subject ends the first
+      "<br>" + breakAfterComma(T.middle.replace(/^\s+/, "")) +
       '<span class="swap" data-slot="ending">' + esc(T.endings[0]) + "</span>" +
       esc(T.closing) + "</h1>";
   }
