@@ -1026,10 +1026,12 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
   top:calc(var(--bar-top) + var(--safe-top));
   left:max(8px, calc(var(--page-margin) - var(--bar-in)), env(safe-area-inset-left, 0px));
   right:max(8px, calc(var(--page-margin) - var(--bar-in)), env(safe-area-inset-right, 0px));
-  padding:13px var(--bar-in) 0;
+  /* the name and the menu share a baseline; this puts the middle of their
+     capitals on the middle of the bar */
+  padding:10px var(--bar-in) 0;
   border-radius:999px;
 }
-@media(max-width:620px){.nav{padding-top:10px;}}
+@media(max-width:620px){.nav{padding-top:5px;}}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .nav{
     background:color-mix(in srgb, var(--paper-light) 58%, transparent);
