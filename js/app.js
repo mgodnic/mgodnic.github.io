@@ -18,7 +18,7 @@
   var real = function (t) { return !!t && !/^\s*TODO\b/.test(t); };
   // a small phone holds less per screen, so long lists are cut into smaller pieces
   var per = function (n) {
-    var small = typeof window.innerWidth === "number" && window.innerWidth <= 620 && window.innerHeight <= 780;
+    var small = typeof window.innerWidth === "number" && window.innerWidth <= 620 && window.innerHeight <= 830;
     return small ? Math.round(n * 0.72) : n;
   };
 
@@ -691,12 +691,6 @@
   }
 
   /* ---------- work ---------- */
-  function facets(list) {
-    var set = {};
-    list.forEach(function (p) { (p.sectors || []).forEach(function (s) { set[s] = 1; }); });
-    return Object.keys(set).sort();
-  }
-
   function workEntry(p) {
     return '<a class="wentry" data-sectors="' + esc((p.sectors || []).join(" ")) + '"' +
       ' href="' + projectUrl(p.id) + '">' +
@@ -718,17 +712,17 @@
       '<span class="wy">' + esc(p.years || p.year || "") + "</span></a>";
   }
 
-  // The filters stay on the left with the title; the list and the record scroll.
+  // The title stays on the left; the projects and the record scroll past it.
+  // Below a wide window there is no left half to hold it, so the title opens
+  // the first project's screen instead (.wfirst) and no screen stands empty.
   function work() {
     var list = visible().slice().sort(function (a, b) {
       return (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0);
     });
-    var left = '<h1 class="pagehead">Selected work</h1>' +
-      '<div class="filters vert" role="group" aria-label="Filter by sector">' +
-      '<button aria-pressed="true" data-f="all">All</button>' +
-      facets(list).map(function (f) { return '<button aria-pressed="false" data-f="' + esc(f) + '">' + esc(f) + "</button>"; }).join("") +
-      "</div>";
-    var right = '<div class="worklist">' + list.map(workSlide).join("") + "</div>" + record();
+    var left = '<h1 class="pagehead">Selected work</h1>';
+    var right = '<div class="worklist">' + list.map(function (p, i) {
+      return i ? workSlide(p) : '<div class="wfirst"><h1 class="pagehead wtitle">Selected work</h1>' + workSlide(p) + "</div>";
+    }).join("") + "</div>" + record();
     return nav("work.html") + spread(left, right, "sp-work") + footer();
   }
 
@@ -736,8 +730,19 @@
      Everything the selection leaves out, at the foot of the same page. The
      selection is what to look at; this is proof of scale. Separating them onto
      two pages only made the second one easy to miss. */
+  function recMeasure(g) { return 160 + g.items.join(", ").length; }
+  function recScreens(parts) {
+    return parts.map(function (part) {
+      return '<div class="slide agroups">' + part.map(function (g) {
+        return '<div class="agroup"><h3>' + esc(g.name) + '</h3><div class="alist">' +
+          g.items.map(function (i) { return "<span>" + esc(i) + "</span>"; }).join("") + "</div></div>";
+      }).join("") + "</div>";
+    }).join("");
+  }
   function record() {
-    var parts = chunk(S.archive.groups, per(900), function (g) { return 160 + g.items.join(", ").length; });
+    // as many categories as fill a screen; on a phone fitRecord() then settles
+    // the fewest screens that hold them, so none is left half empty
+    var size = window.innerWidth <= 620 ? 1200 : per(900);
     return '<section class="band record" id="archive"><div class="slide">' +
       "<h2>The full record</h2>" +
       '<p class="lede">' + esc(S.archive.note) + "</p>" +
@@ -746,12 +751,49 @@
       '<div class="filters" style="padding-top:14px"><input id="asearch" type="search" ' +
       'aria-label="Search the record" placeholder="Search clients" class="asearch"></div>' +
       '<p class="rnone" hidden>No client by that name.</p></div>' +
-      parts.map(function (part) {
-        return '<div class="slide agroups">' + part.map(function (g) {
-          return '<div class="agroup"><h3>' + esc(g.name) + '</h3><div class="alist">' +
-            g.items.map(function (i) { return "<span>" + esc(i) + "</span>"; }).join("") + "</div></div>";
-        }).join("") + "</div>";
-      }).join("") + "</section>";
+      recScreens(chunk(S.archive.groups, size, recMeasure)) + "</section>";
+  }
+  /* On a phone: each category is measured as set, then they are shared out,
+     in order, over the fewest screens that hold them, as evenly as can be, so
+     no screen is left half empty and none runs over. */
+  function fitRecord() {
+    var rec = document.querySelector(".record");
+    if (!rec || window.innerWidth > 620) return;
+    var G = S.archive.groups;
+    Array.prototype.forEach.call(rec.querySelectorAll(".agroups"), function (el) { el.remove(); });
+    rec.insertAdjacentHTML("beforeend", recScreens([G]));
+    var one = rec.querySelector(".agroups"), cs = getComputedStyle(one);
+    var room = (parseFloat(cs.minHeight) || 0) - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var hs = Array.prototype.map.call(one.querySelectorAll(".agroup"), function (g) {
+      var c = getComputedStyle(g);
+      return g.getBoundingClientRect().height + parseFloat(c.marginTop) + parseFloat(c.marginBottom);
+    });
+    // best[i]: the best way to set the first i categories (fewest screens, then
+    // the lightest fullest screen)
+    var best = [{ n: 0, max: 0, from: -1 }];
+    for (var i = 1; i <= G.length; i++) {
+      var load = 0, pick = null;
+      for (var j = i - 1; j >= 0; j--) {
+        load += hs[j];
+        if (load > room && j < i - 1) break;
+        var c2 = { n: best[j].n + 1, max: Math.max(best[j].max, load), from: j };
+        if (!pick || c2.n < pick.n || (c2.n === pick.n && c2.max < pick.max)) pick = c2;
+      }
+      best.push(pick);
+    }
+    var parts = [];
+    for (var k = G.length; k > 0; k = best[k].from) parts.unshift(G.slice(best[k].from, k));
+    one.remove();
+    rec.insertAdjacentHTML("beforeend", recScreens(parts));
+    var as = document.getElementById("asearch");
+    if (as && as.value) as.dispatchEvent(new Event("input"));
+  }
+  function wireRecordFit() {
+    if (!document.querySelector(".record")) return;
+    fitRecord();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitRecord);
+    var t;
+    on(window, "resize", function () { clearTimeout(t); t = setTimeout(fitRecord, 200); });
   }
 
   /* ---------- a project: the case file ----------
@@ -1149,18 +1191,6 @@
         if (box) box.innerHTML = "";
       });
     });
-    var fbtns = document.querySelectorAll(".filters button[data-f]");
-    fbtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-        var f = btn.dataset.f;
-        fbtns.forEach(function (o) { o.setAttribute("aria-pressed", o === btn ? "true" : "false"); });
-        document.querySelectorAll(".wentry").forEach(function (it) {
-          var hit = f === "all" || (it.dataset.sectors || "").split(" ").indexOf(f) > -1;
-          it.style.display = hit ? "" : "none";
-        });
-      });
-    });
-
     var as = document.getElementById("asearch");
     if (as) as.addEventListener("input", function () {
       var v = as.value.trim().toLowerCase();
@@ -1238,6 +1268,7 @@
     wireCase();
     fitCareer();
     wireCareerFit();
+    wireRecordFit();
     // The page is rendered after the browser has already handled the URL hash,
     // so an anchor arriving with the request has nothing to scroll to yet.
     var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));

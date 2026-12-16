@@ -398,7 +398,6 @@ ul.plain li{margin-bottom:var(--space-2);}
 .spread .agroup{grid-template-columns:1fr;gap:var(--space-2);}
 /* work: the title and the filters on the left */
 .spread .pagehead{margin:0;}
-.filters.vert{flex-direction:column;align-items:flex-start;gap:var(--space-2);padding:var(--space-5) 0 0;}
 /* a project: the file card on the left, the case on the right */
 .case h1.display{font-size:clamp(1.9rem,2.8vw,3rem);max-width:none;margin:var(--space-3) 0 var(--space-4);}
 .case .premise{font-size:clamp(18px,1.5vw,22px);max-width:none;}
@@ -468,7 +467,6 @@ html.zoomed{overflow:hidden;}
   .sp-l{padding-top:clamp(48px,8vh,96px);}
   .sp-r{padding-top:var(--gap-section);}
   .case .sp-r{padding-top:var(--space-8);}
-  .filters.vert{flex-direction:row;flex-wrap:wrap;gap:var(--space-2) var(--space-6);padding:var(--space-5) 0 0;}
 }
 @media(max-width:520px){.spread .results{grid-template-columns:1fr;}}
 
@@ -1160,3 +1158,21 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
 
 /* a figure in the highlights, written by hand (words between slashes in data.js) */
 .pp-list .hand{font-family:var(--font-serif);font-weight:var(--weight-regular);font-size:1.2em;line-height:1;}
+
+/* ---------- work: the title opens the first project's screen ----------
+   On a wide window the title stays in the left half. Narrower, the left half
+   would be a screen holding only the title, so it goes, and the title sits
+   above the first project on that project's screen. */
+.wfirst{display:contents;}
+.wfirst > .wtitle{display:none;}
+@media(max-width:1000px){
+  .sp-work > .sp-l{display:none;}
+  .wfirst{
+    display:flex;flex-direction:column;justify-content:center;
+    box-sizing:border-box;min-height:var(--screen);padding-block:var(--sp-pad);
+    scroll-snap-align:start;scroll-snap-stop:always;
+  }
+  .wfirst > .wtitle{display:block;margin:0 0 var(--space-5);}
+  .spread .wfirst > .wentry.wslide{min-height:0;padding-block:0;scroll-snap-align:none;scroll-snap-stop:normal;}
+  .wfirst .wslide .plate{max-height:calc(var(--screen) - 2 * var(--sp-pad) - 18.75rem - 3.5rem);}
+}
