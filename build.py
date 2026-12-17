@@ -210,7 +210,11 @@ window.pageTurn = function (a, b) {
     return p === "index.html" ? 0 : p === "work.html" ? 1 : /^work-/.test(p) ? 2 : p === "video.html" ? 3 : p === "profile.html" ? 4 : 5; };
   return r(a) > r(b) ? "down" : "up";
 };
+addEventListener("pageswap", function (e) {
+  if (e.viewTransition) document.documentElement.classList.add("vt-leave");
+});
 addEventListener("pagereveal", function (e) {
+  document.documentElement.classList.remove("vt-leave");
   var t = null;
   try { var s = sessionStorage, at = s.getItem("at"); t = s.getItem("turn"); s.removeItem("turn");
     s.setItem("at", location.pathname); if (!t && at) t = pageTurn(at, location.pathname); } catch (x) {}

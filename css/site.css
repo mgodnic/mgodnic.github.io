@@ -827,6 +827,12 @@ footer{margin-top:clamp(96px,15vh,170px);padding-block:0 var(--space-9);backgrou
 @keyframes vt-next-in{from{opacity:0;transform:translateX(6vw);}}
 @keyframes vt-prev-out{to{opacity:0;transform:translateX(4vw);}}
 @keyframes vt-prev-in{from{opacity:0;transform:translateX(-6vw);}}
+/* while the page turns, the bar is carried as a picture, and its glass has
+   nothing behind it to blur: it would show as a hard-edged box. For that moment
+   it takes the colour the glass shows over the page, and keeps its round ends. */
+:root.vt-leave .nav,:root.vt-up .nav,:root.vt-down .nav,:root.vt-next .nav,:root.vt-prev .nav{
+  -webkit-backdrop-filter:none;backdrop-filter:none;background:#f3f3f3;
+}
 @media (prefers-reduced-motion:reduce){
   @view-transition{navigation:none;}
 }
