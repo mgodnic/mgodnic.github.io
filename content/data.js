@@ -354,9 +354,9 @@ window.SITE = {
     {
       id: "zagovornik",
       pageTitle: "Equality campaign films, Slovenia",
-      pageDescription: "Three films for Slovenia's Advocate of the Principle of Equality, one for each ground of discrimination. Head of Production and Art Director, 2024.",
+      pageDescription: "Six short films for Slovenia's Advocate of the Principle of Equality, each built on a voice of prejudice that the person on screen never hears. 2024.",
       title: "Equality campaign",
-      headline: "Three anti-discrimination films for a national equality body",
+      headline: "Six anti-discrimination films for a national equality body",
       byline: "Equality campaign, Slovenia's national equality body",
       client: "Advocate of the Principle of Equality",
       clientNote: "Slovenia's national equality body",
@@ -365,35 +365,50 @@ window.SITE = {
       strand: "studio", evidence: "strong", visible: true, home: true,
       disciplines: ["art direction", "production", "film"],
       sectors: ["government", "culture"],
-      premise: "Three films for the state body people come to when they have been discriminated against: one for each ground, made so the person arrives before the category.",
+      premise: "Each film puts one person in an empty studio, while a harsh voice behind them speaks the prejudice against them. They never hear it, but the viewer does.",
       role: "Head of Production & Art Director",
       roleDetail: "Ran production and set the visual approach across the series: casting, studio, lighting, and the decision to hold a single figure in frame.",
       credits: [
         ["Films by", "Diskont films"],
         ["Produced by", "Top Stories"]
       ],
-      context: "The Advocate of the Principle of Equality is Slovenia's independent body for discrimination complaints. Campaigns on this subject usually illustrate the category rather than the person, which is the same mistake the discrimination makes.",
+      context: "The Advocate of the Principle of Equality is Slovenia's independent state body for discrimination complaints. Its communication had been mostly legal: decisions, constitutional reviews, expert events. This campaign moved it to stories about people, for television, radio and social media.",
       approach: [
-        "Three films, one for each ground: pregnancy, disability, ethnic origin.",
-        "Each holds a single person in a plain studio. No set, no props, nothing to read except them, so the viewer meets the person first and the protected characteristic second.",
-        "The films are titled plainly. The work of the campaign is done by who you are looking at, not by what the voiceover claims."
+        "Everything rests on one contrast: a calm, warm person in soft light, and a judging voice saying the kind of thing people say behind someone's back. The viewer hears what the person cannot, and may recognise themselves in it.",
+        "Every role was cast through an open call and then live. We looked for people who come across as natural on camera and do not play the victim.",
+        "The look is the same in all six: a play of light, neutral tones and close portraits. Each film is a 20-second TV ad, and in a longer version for the web the Advocate explains what the law says and how to get help."
       ],
       outcome: [
-        "347,000+ views of the campaign's films on YouTube",
+        "347,000+ views of the six films on YouTube",
+        "About four in ten YouTube views lasted to the end of the film",
         "2.5 million+ ad impressions across YouTube, Facebook and Instagram"
       ],
-      /* Vimeo hides its poster frames behind hashed URLs, so these three are
-         saved locally. Without a poster the films would sit as black boxes. */
+      /* Vimeo hides its poster frames behind hashed URLs, so the portraits are
+         saved locally. Two of the six are only on the client's YouTube, in the
+         longer version: `end` stops them where the 20-second ad ends. The
+         captions say in English what the voice says in Slovenian. */
       videos: [
-        { provider: "vimeo", id: "907477362", title: "Discrimination: Pregnancy",
+        { provider: "vimeo", id: "907476423", title: "Disability",
+          caption: "Disability: the voice complains about what lifts and ramps cost.",
+          poster: "assets/zagovornik/disability-portrait.jpg" },
+        { provider: "vimeo", id: "907477880", title: "Ethnic origin",
+          caption: "Ethnic origin: the voice says people like him never finish school.",
+          poster: "assets/zagovornik/ethnic-origin.jpg" },
+        { provider: "vimeo", id: "907476853", title: "Religion",
+          caption: "Religion: the voice does not want her looking after its mother.",
+          poster: "assets/zagovornik/religion.jpg" },
+        { provider: "youtube", id: "7w2j-piY8A4", end: 20, title: "Sexual orientation",
+          caption: "Sexual orientation: the voice says he brings it on himself by going to Pride.",
+          poster: "assets/zagovornik/sexual-orientation.jpg" },
+        { provider: "vimeo", id: "907477362", title: "Pregnancy",
+          caption: "Pregnancy: the voice doubts that she can run a department.",
           poster: "assets/zagovornik/pregnancy.jpg" },
-        { provider: "vimeo", id: "907476423", title: "Discrimination: Disability",
-          poster: "assets/zagovornik/disability.jpg" },
-        { provider: "vimeo", id: "907477880", title: "Discrimination: Ethnic origin",
-          poster: "assets/zagovornik/ethnic-origin.jpg" }
+        { provider: "youtube", id: "-EBMPkoeDaY", end: 20, title: "Age",
+          caption: "Age: the voice tells him to buy a computer if he wants to see a doctor.",
+          poster: "assets/zagovornik/age.jpg" }
       ],
-      /* The frame is a still from the third film, so it earns nothing on the
-         project page under three films that already show it moving. Kept as a
+      /* The frame is a still from one of the films, so it earns nothing on the
+         project page under the films that already show it moving. Kept as a
          homeImage: it is what represents the project on the home page and in a
          shared link, and nothing else. */
       images: [],

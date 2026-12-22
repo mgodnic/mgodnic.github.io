@@ -508,7 +508,15 @@ window.IMAGES = {
    2000
   ]
  },
- "assets/zagovornik/disability.jpg": {
+ "assets/zagovornik/age.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "assets/zagovornik/disability-portrait.jpg": {
   "r": 1.7778,
   "w": [
    640,
@@ -525,6 +533,22 @@ window.IMAGES = {
   ]
  },
  "assets/zagovornik/pregnancy.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "assets/zagovornik/religion.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "assets/zagovornik/sexual-orientation.jpg": {
   "r": 1.7778,
   "w": [
    640,

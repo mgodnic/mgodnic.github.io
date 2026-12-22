@@ -520,7 +520,9 @@
         still + '<span class="playbtn" aria-label="Watch on ' + (vimeo ? "Vimeo" : "YouTube") + '">' + PLAY_SIGN + "</span></a>";
     }
     return '<div class="embed facade" data-provider="' + (vimeo ? "vimeo" : "youtube") +
-      '" data-id="' + esc(v.id) + '" data-title="' + esc(name) + '">' + still +
+      '" data-id="' + esc(v.id) + '" data-title="' + esc(name) + '"' +
+      // end: the second at which a longer YouTube upload stops
+      (v.end ? ' data-end="' + Number(v.end) + '"' : "") + ">" + still +
       playButton("Play: " + name) + "</div>";
   }
 
@@ -855,7 +857,7 @@
   // single film after the lead picture, then the captioned pictures.
   function caseMedia(p) {
     var m = [];
-    (p.videos || []).forEach(function (v) { m.push({ kind: "film", v: v, caption: v.title || "" }); });
+    (p.videos || []).forEach(function (v) { m.push({ kind: "film", v: v, caption: v.caption || v.title || "" }); });
     var imgs = (p.images || []).map(function (src, i) {
       return { kind: "img", src: src, caption: "", lead: i === 0 && !(p.videos || []).length };
     });
@@ -1193,6 +1195,31 @@
   }
 
 
+  /* When a film ends, its own still comes back in place of the player's end
+     screen with other people's videos. Both players report the end by message. */
+  function whenEnded(frame, vimeo, done) {
+    var over = false;
+    function say(m) { if (frame.contentWindow) frame.contentWindow.postMessage(JSON.stringify(m), "*"); }
+    function ask() {
+      if (vimeo) return say({ method: "addEventListener", value: "ended" });
+      say({ event: "listening", id: 1, channel: "widget" });
+      say({ event: "command", func: "addEventListener", args: ["onStateChange"], id: 1, channel: "widget" });
+    }
+    frame.addEventListener("load", ask);
+    on(window, "message", function (e) {
+      if (over || !frame.contentWindow || e.source !== frame.contentWindow) return;
+      var d = e.data;
+      if (typeof d === "string") { try { d = JSON.parse(d); } catch (x) { return; } }
+      if (!d) return;
+      if (d.event === "ready" || d.event === "onReady") ask();
+      // Vimeo answers "ended" with its older name for it, "finish"
+      if (vimeo ? d.event === "ended" || d.event === "finish"
+                : (d.event === "onStateChange" && d.info === 0) || (d.info && d.info.playerState === 0)) {
+        over = true; done();
+      }
+    });
+  }
+
   /* ---------- behaviour ---------- */
   function wire() {
     document.querySelectorAll(".facade").forEach(function (fa) {
@@ -1222,11 +1249,18 @@
         if (radioOn()) { radio.audio.pause(); radioLabel("idle"); }
         var src = vimeo
           ? "https://player.vimeo.com/video/" + id + "?autoplay=1&badge=0&autopause=0&player_id=0&app_id=58479"
-          : "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+          : "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&enablejsapi=1&origin=" +
+            encodeURIComponent(location.origin) + (fa.dataset.end ? "&end=" + fa.dataset.end : "");
         fa.classList.remove("facade");
+        var kept = [].slice.call(fa.childNodes);
         fa.innerHTML = '<iframe src="' + src + '" title="' + (fa.dataset.title || "Film") +
           '" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" ' +
           'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+        whenEnded(fa.firstChild, vimeo, function () {
+          fa.textContent = "";
+          kept.forEach(function (n) { fa.appendChild(n); });
+          fa.classList.add("facade");
+        });
       });
       // the whole picture starts the film, not only the sign
       fa.addEventListener("click", function (e) {
