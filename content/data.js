@@ -82,10 +82,10 @@ window.SITE = {
     field: "Brand systems, campaigns, live events and film",
     achievements: [
       /* Words between slashes are set in the title face, Excon. {years} counts
-         itself: full years since 16 Dec 2017, so it read 9 on 16 Dec 2026 and
-         goes up by one on that date every year. */
+         itself: full years since 20 Feb 2018, the day the company was
+         registered, so it goes up by one on that date every year. */
       { text: "/{years}+/ years as co-founder, bringing together production, creative direction and leadership",
-        since: "2017-12-16" },
+        since: "2018-02-20" },
       "/Silver & Bronze/ for Triglav Insurance Group",
       "/4+/ years running in producing SAP Central and Eastern Europe's annual events",
       "/130+/ clients in my career, across the private and public sectors, from corporations to start-ups"
