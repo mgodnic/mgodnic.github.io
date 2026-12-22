@@ -172,11 +172,31 @@ window.IMAGES = {
    1600
   ]
  },
- "assets/nds-master.jpg": {
-  "r": 1.415,
+ "assets/nds/board.jpg": {
+  "r": 1.5004,
   "w": [
    640,
-   1190
+   1280,
+   1920,
+   2000
+  ]
+ },
+ "assets/nds/bookmarks.jpg": {
+  "r": 1.5004,
+  "w": [
+   640,
+   1280,
+   1920,
+   2000
+  ]
+ },
+ "assets/nds/citylight.jpg": {
+  "r": 1.5004,
+  "w": [
+   640,
+   1280,
+   1920,
+   2000
   ]
  },
  "assets/nds/identity-system.png": {
@@ -192,6 +212,32 @@ window.IMAGES = {
    640,
    1280,
    1920
+  ]
+ },
+ "assets/nds/newspaper.jpg": {
+  "r": 1.5005,
+  "w": [
+   640,
+   1280,
+   1496
+  ]
+ },
+ "assets/nds/poster.jpg": {
+  "r": 1.5004,
+  "w": [
+   640,
+   1280,
+   1920,
+   2000
+  ]
+ },
+ "assets/nds/totem.jpg": {
+  "r": 1.5004,
+  "w": [
+   640,
+   1280,
+   1920,
+   2000
   ]
  },
  "assets/photographs/01.jpg": {

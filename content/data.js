@@ -453,7 +453,7 @@ window.SITE = {
 
     {
       id: "nacionalni-dan-stripa",
-      homeImage: "assets/nds/live-illustration.jpg",
+      homeImage: "assets/nds/citylight.jpg", homeFocus: "60% 50%",
       pageTitle: "National Comics Day (Nacionalni dan stripa)",
       pageDescription: "Slovenia's first National Comics Day for the Ministry of Culture: one campaign across print, outdoor, film and three live events. Executive Producer, 2025.",
       title: "National Comics Day",
@@ -496,8 +496,13 @@ window.SITE = {
       ],
       video: "M1DhEM2jUIM",
       links: [["Case study (in Slovenian)", "https://dobrezgodbe.si/nacionalni-dan-stripa-kako-smo-praznemu-okvirju-dali-znacaj/"]],
-      images: ["assets/nds-master.jpg"], fit: "contain",
+      images: ["assets/nds/citylight.jpg"],
       gallery: [
+        { src: "assets/nds/board.jpg", caption: "Display board for featured titles in libraries and bookshops" },
+        { src: "assets/nds/poster.jpg", caption: "How do we read comics?, the educational poster for libraries and schools" },
+        { src: "assets/nds/totem.jpg", caption: "The totem for events, stacked from printed boxes" },
+        { src: "assets/nds/newspaper.jpg", caption: "Newspaper advertisement: A comic is …, completed by the bubbles" },
+        { src: "assets/nds/bookmarks.jpg", caption: "Bookmarks and stickers, one with an empty panel to fill in" },
         { src: "assets/nds/identity-system.png", caption: "The identity system: mark, slogan, type and the comic-panel grid" },
         { src: "assets/nds/live-illustration.jpg", caption: "Live illustration in the brand launch film" }
       ],
