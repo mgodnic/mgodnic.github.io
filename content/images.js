@@ -376,23 +376,6 @@ window.IMAGES = {
    1456
   ]
  },
- "assets/sap/quality-awards-looks.jpg": {
-  "r": 1.7778,
-  "w": [
-   640,
-   1280,
-   1920,
-   2000
-  ]
- },
- "assets/sap/quality-awards-us-steel.jpg": {
-  "r": 1.7778,
-  "w": [
-   640,
-   1280,
-   1920
-  ]
- },
  "assets/sap/spacetime-traveler.jpg": {
   "r": 1.5004,
   "w": [

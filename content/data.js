@@ -458,9 +458,7 @@ window.SITE = {
       /* Pictures with a caption, shown under Material after the images. */
       gallery: [
         { src: "assets/sap/titles-frames.jpg", caption: "Frames from the opening titles: Einstein's relativity as a three-day mission" },
-        { src: "assets/sap/quality-awards-2021.jpg", caption: "Opening animation, Quality Awards 2021" },
-        { src: "assets/sap/quality-awards-looks.jpg", caption: "Quality Awards, a new concept and look for every edition" },
-        { src: "assets/sap/quality-awards-us-steel.jpg", caption: "Still from the case study film about U. S. Steel Košice, Quality Awards 2025" }
+        { src: "assets/sap/quality-awards-2021.jpg", caption: "Opening animation, Quality Awards 2021" }
       ],
     },
 
