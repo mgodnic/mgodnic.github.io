@@ -205,12 +205,6 @@ APP = re.compile(r'<div id="app">(?:<!-- built -->.*?<!-- /built -->)?</div>', r
 # Down the menu the pages move up, back up it they move down; Previous and Next
 # say their own way. It has to run in the head, before the first paint.
 EARLY_JS = """<script>document.documentElement.className += " js";
-try {
-  var type = /[?&]type=([a-z-]+)/.exec(location.search);
-  if (type) sessionStorage.setItem("type", type[1]);
-  type = sessionStorage.getItem("type");
-  if (type === "excon" || type === "excon-bold") document.documentElement.className += " type-" + type;
-} catch (x) {}
 window.pageTurn = function (a, b) {
   var r = function (p) { p = (p || "").split("?")[0].split("/").pop() || "index.html";
     return p === "index.html" ? 0 : p === "work.html" ? 1 : /^work-/.test(p) ? 2 : p === "video.html" ? 3 : p === "profile.html" ? 4 : 5; };

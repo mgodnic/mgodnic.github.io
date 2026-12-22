@@ -13,6 +13,11 @@
 /* The fonts are linked from each page's <head>, next to their preconnects. An
    @import here would duplicate that request and serialise it behind this file. */
 
+/* Excon and Ranade, both from Fontshare. Only the thinnest cut of each is
+   fetched, and it answers for every weight, so nothing can turn bold. Ranade
+   runs wide and is brought down a little to match Excon's size. */
+@font-face{font-family:"Excon";font-weight:100 900;font-display:swap;src:url("https://cdn.fontshare.com/wf/442SBKTBT4TQ2VOI6Q6AHNVIHH3MPQIH/4TW7E7SF4FG3UI4XA3QGYH2ESKPLBZP7/WVXGRJSIWZMMU3GMCECSMS25K4A7IYJ6.woff2") format("woff2");}
+@font-face{font-family:"Ranade";font-weight:100 900;font-display:swap;size-adjust:92%;src:url("https://cdn.fontshare.com/wf/TOJMQKO2ZZ7CXPKDWV5DBVNWKWG5V5NA/LPJG5EU63TWNXXRADQHIRQ2Y5ETOLGCU/4RNSW3A6MNUOPSHX3ZUDPSOVUBV2CNHJ.woff2") format("woff2");}
 :root{
   /* ——— paper, ink, and the greys between. Colour enters only through photography. ——— */
   --white:#ffffff;
@@ -42,20 +47,18 @@
   --selection-bg:var(--ink);
   --selection-fg:var(--paper);
 
-  /* ——— type: serif for the name and all titles, sans for everything else ——— */
-  /* headings are set in a joined school hand; the text stays in Public Sans */
-  --font-serif:"Edu NSW ACT Cursive","Bradley Hand",cursive;
-  --font-sans:"Public Sans","Helvetica Neue",Helvetica,sans-serif;
-  --font-display:var(--font-serif);
+  /* ——— type: Excon for titles, Ranade for everything read as text ——— */
+  --font-title:"Excon","Helvetica Neue",Helvetica,sans-serif;
+  --font-sans:"Ranade","Helvetica Neue",Helvetica,sans-serif;
   --font-body:var(--font-sans);
-  /* one weight only: Public Sans at its thinnest; the hand has no lighter cut than 400 */
+  /* one weight only, the thinnest of each */
   --weight-light:100; --weight-regular:100; --weight-medium:100; --weight-semibold:100;
   --fs-11:11px; --fs-12:12px; --fs-13:13px; --fs-14:14px; --fs-16:16px; --fs-18:18px;
   --fs-21:21px; --fs-26:26px; --fs-32:32px; --fs-38:38px; --fs-46:46px; --fs-56:56px; --fs-72:72px;
   --fs-lede:clamp(38px,5.4vw,72px);
   --fs-title:clamp(26px,3vw,38px);
-  --lh-display:1.3; --lh-title:1.3; --lh-heading:1.35; --lh-body:1.75; --lh-dense:1.62;
-  --track-display:0em; --track-title:0em; --track-heading:0em;
+  --lh-display:1.14; --lh-title:1.18; --lh-heading:1.22; --lh-body:1.75; --lh-dense:1.62;
+  --track-display:-.01em; --track-title:-.005em; --track-heading:-.005em;
   --track-body:0em; --track-serif:0em;
 
   /* ——— space: 4px base, worked rather than empty ——— */
@@ -147,7 +150,7 @@ a{color:inherit;text-decoration:none;}
   }
 }
 .nav .id{
-  /* the one exception to the hand: the name is set in the text face */
+  /* in the bar the name is set in the text face, like the menu beside it */
   font-family:var(--font-sans);font-weight:var(--weight-regular);
   font-size:var(--fs-18);letter-spacing:var(--track-serif);line-height:1.2;white-space:nowrap;
 }
@@ -191,7 +194,7 @@ a{color:inherit;text-decoration:none;}
 /* The hero line. Only ever an h1 — a paragraph that merely wants to be
    a little larger uses .lede on a <p>, which is a different thing. */
 h1.display,h1.lede,.lede.opening{
-  font-family:var(--font-serif);font-weight:var(--weight-regular);
+  font-family:var(--font-title);font-weight:var(--weight-regular);
   font-size:var(--fs-lede);line-height:var(--lh-display);letter-spacing:var(--track-display);
   max-width:20ch;margin:0;text-wrap:balance;
 }
@@ -200,7 +203,7 @@ p.lede{font-size:var(--fs-18);line-height:var(--lh-dense);color:var(--text-secon
 /* h1.pagehead: a page's title set at section size, where the page is a list
    and a display-size title would only push the work down */
 h2,h1.pagehead{
-  font-family:var(--font-serif);font-weight:var(--weight-regular);font-size:var(--fs-26);
+  font-family:var(--font-title);font-weight:var(--weight-regular);font-size:var(--fs-26);
   letter-spacing:var(--track-heading);line-height:var(--lh-heading);
   color:var(--text-secondary);margin:0 0 var(--space-6);
 }
@@ -208,11 +211,11 @@ h3{font-size:var(--fs-16);font-weight:var(--weight-medium);margin:0 0 var(--spac
 p{margin:0 0 var(--space-4);max-width:var(--measure-prose);font-size:var(--fs-16);line-height:var(--lh-body);}
 .statement,.intro p{color:var(--text-secondary);}
 .premise{
-  font-family:var(--font-serif);font-weight:var(--weight-regular);
+  font-family:var(--font-title);font-weight:var(--weight-regular);
   font-size:var(--fs-title);line-height:var(--lh-title);letter-spacing:var(--track-title);
   max-width:26ch;margin:0;color:var(--text-primary);text-wrap:balance;
 }
-.serif-note{font-family:var(--font-serif);font-style:normal;color:var(--text-tertiary);}
+.serif-note{font-family:var(--font-title);font-style:normal;color:var(--text-tertiary);}
 .small{font-size:var(--fs-13);color:var(--text-quiet);line-height:1.67;}
 
 /* ---------- home ---------- */
@@ -236,7 +239,7 @@ p{margin:0 0 var(--space-4);max-width:var(--measure-prose);font-size:var(--fs-16
    the intro and its aside — it is not a label rail. */
 .cols{display:block;}
 .cols > .eyebrow{
-  font-family:var(--font-serif);font-weight:var(--weight-regular);font-size:var(--fs-26);
+  font-family:var(--font-title);font-weight:var(--weight-regular);font-size:var(--fs-26);
   letter-spacing:var(--track-heading);line-height:var(--lh-heading);
   color:var(--text-secondary);margin:0 0 var(--space-6);text-transform:none;
 }
@@ -252,7 +255,7 @@ p{margin:0 0 var(--space-4);max-width:var(--measure-prose);font-size:var(--fs-16
   .wentry .wy{text-align:left;}
 }
 .wentry .wt{
-  font-family:var(--font-serif);font-weight:var(--weight-regular);font-size:var(--fs-title);
+  font-family:var(--font-title);font-weight:var(--weight-regular);font-size:var(--fs-title);
   letter-spacing:var(--track-title);line-height:var(--lh-title);color:var(--text-primary);
 }
 .wentry .wd{font-size:var(--fs-16);line-height:1.67;color:var(--text-quiet);max-width:62ch;}
@@ -266,7 +269,7 @@ p{margin:0 0 var(--space-4);max-width:var(--measure-prose);font-size:var(--fs-16
 @media(max-width:900px){.results{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:520px){.results{grid-template-columns:1fr;}}
 .result{display:block;color:inherit;text-decoration:none;}
-.result .rf{display:block;font-family:var(--font-serif);font-weight:var(--weight-regular);
+.result .rf{display:block;font-family:var(--font-title);font-weight:var(--weight-regular);
   font-size:clamp(2.6rem,5vw,4rem);line-height:1;letter-spacing:var(--track-display);
   color:var(--text-primary);margin-bottom:var(--space-4);}
 .result .rt{display:block;font-size:var(--fs-14);line-height:1.67;color:var(--text-quiet);max-width:36ch;
@@ -276,7 +279,7 @@ a.result:hover .rt,a.result:focus-visible .rt{color:var(--text-secondary);}
 p.lede.positioning{color:var(--text-primary);margin:0 0 var(--space-5);}
 
 /* ---------- filters — text, not chips ---------- */
-.filters{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);padding:0 0 var(--space-6);}
+.filters{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-2) var(--space-6);padding:0 0 var(--space-6);}
 .filters button{
   font-family:var(--font-body);font-size:var(--fs-13);background:none;border:0;padding:0;
   cursor:pointer;color:var(--text-tertiary);text-transform:none;letter-spacing:var(--track-body);
@@ -322,7 +325,7 @@ figure{margin:0;}
 .plate.field img{object-fit:contain;}
 .plateFull.contain img{object-fit:contain;height:auto;}
 .cap{margin-top:var(--space-3);font-size:var(--fs-13);color:var(--text-secondary);}
-.cred{margin-top:2px;font-family:var(--font-serif);font-style:normal;font-size:var(--fs-12);
+.cred{margin-top:2px;font-family:var(--font-title);font-style:normal;font-size:var(--fs-12);
   color:var(--text-tertiary);max-width:52ch;}
 
 /* ---------- film ---------- */
@@ -433,7 +436,7 @@ ul.plain li{margin-bottom:var(--space-2);}
 .cfacts .cn{display:block;color:var(--text-quiet);font-size:var(--fs-13);margin-top:2px;}
 .cfacts.ccred{margin-top:0;}
 /* the index: the section being read is in ink, the rest in sage */
-.cindex{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-5);font-size:var(--fs-13);}
+.cindex{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-1) var(--space-5);font-size:var(--fs-13);}
 .cindex a{color:var(--text-tertiary);transition:color var(--dur-fast) var(--ease-precise);}
 .cindex a:hover,.cindex a[aria-current]{color:var(--text-primary);}
 .cstep{display:flex;gap:var(--space-5);align-items:baseline;font-size:var(--fs-13);color:var(--text-tertiary);margin:0;max-width:none;}
@@ -449,7 +452,7 @@ ul.plain li{margin-bottom:var(--space-2);}
 /* the outcome: a figure, then each result as a sentence of its own */
 .cfig{margin:0 0 var(--space-5);}
 .couts{list-style:none;margin:0;padding:0;max-width:none;}
-.couts li{font-family:var(--font-serif);font-size:clamp(19px,1.5vw,23px);line-height:1.4;letter-spacing:var(--track-title);
+.couts li{font-family:var(--font-title);font-size:clamp(19px,1.5vw,23px);line-height:1.4;letter-spacing:var(--track-title);
   color:var(--text-primary);padding:var(--space-3) 0;max-width:34ch;}
 /* The card: the title across the two columns; the premise in the first, the
    facts and the index of the page in the second. */
@@ -534,7 +537,7 @@ html.zoomed{overflow:hidden;}
 .agroup{display:grid;grid-template-columns:minmax(200px,1fr) 4fr;
   gap:var(--space-6);background:none;padding:var(--gap-row) 0;align-items:baseline;}
 @media(max-width:800px){.agroup{grid-template-columns:1fr;gap:var(--space-2);}}
-.agroup h3{background:none;padding:0;margin:0;font-family:var(--font-serif);
+.agroup h3{background:none;padding:0;margin:0;font-family:var(--font-title);
   font-weight:var(--weight-regular);font-size:var(--fs-18);letter-spacing:var(--track-heading);
   color:var(--text-primary);text-transform:none;}
 .alist{background:none;padding:0;display:block;font-size:var(--fs-16);
@@ -551,13 +554,13 @@ html.zoomed{overflow:hidden;}
 .tl .yr{background:none;padding:0;font-size:var(--fs-13);color:var(--text-tertiary);
   font-variant-numeric:tabular-nums;}
 .tl li > div{background:none;padding:0;}
-.tl .org{font-family:var(--font-serif);font-weight:var(--weight-medium);font-size:var(--fs-18);
+.tl .org{font-family:var(--font-title);font-weight:var(--weight-medium);font-size:var(--fs-18);
   letter-spacing:var(--track-serif);color:var(--text-primary);}
 .tl .rl{font-size:var(--fs-14);color:var(--text-quiet);}
 .tl .nt{font-size:var(--fs-14);margin-top:var(--space-2);max-width:none;color:var(--text-quiet);}
 .clientline{display:block;max-width:none;font-size:var(--fs-16);line-height:1.82;color:var(--text-quiet);}
 .clientline span:not(:last-child)::after{content:", ";}
-.todo{font-size:var(--fs-12);font-style:normal;font-family:var(--font-serif);
+.todo{font-size:var(--fs-12);font-style:normal;font-family:var(--font-title);
   color:var(--text-tertiary);background:none;padding:0;margin-left:var(--space-2);text-transform:none;}
 body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
 
@@ -586,7 +589,7 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
   transition:opacity var(--dur-fast) var(--ease-precise),color var(--dur-fast) var(--ease-precise);
 }
 .nav a:hover,.radio-mini:hover,.fcol a:hover,.filters button:hover,.go:hover,.wentry:hover .u,.cindex a:hover{opacity:.5;}
-.nav a[aria-current="page"],.filters button[aria-pressed="true"],.cindex a[aria-current]{font-family:var(--font-serif);font-weight:400;font-size:1.15em;line-height:1;}
+.nav a[aria-current="page"],.filters button[aria-pressed="true"],.cindex a[aria-current]{font-family:var(--font-title);font-size:1.08em;line-height:1;}
 .filters button{display:inline;padding-top:0;}
 .go{display:inline;margin-top:0;color:var(--text-primary);white-space:nowrap;}
 .csend:hover{color:var(--stone);}
@@ -609,12 +612,12 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
 }
 @media(max-width:800px){.vmeta{grid-template-columns:1fr;gap:var(--space-2);}}
 .vtitle{
-  font-family:var(--font-serif);font-weight:var(--weight-regular);
+  font-family:var(--font-title);font-weight:var(--weight-regular);
   font-size:var(--fs-21);letter-spacing:var(--track-heading);line-height:var(--lh-heading);
   color:var(--text-primary);margin:0;
 }
 .vorig{
-  font-family:var(--font-serif);font-style:normal;font-size:var(--fs-15);
+  font-family:var(--font-title);font-style:normal;font-size:var(--fs-15);
   color:var(--text-tertiary);margin:var(--space-1) 0 0;max-width:none;
 }
 .vclient{font-size:var(--fs-13);color:var(--text-quiet);margin:var(--space-2) 0 0;max-width:none;}
@@ -642,7 +645,7 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
 }
 .radio-btn{
   margin-top:var(--space-2);
-  font-family:var(--font-serif);font-weight:var(--weight-regular);
+  font-family:var(--font-title);font-weight:var(--weight-regular);
   font-size:var(--fs-26);line-height:var(--lh-heading);letter-spacing:var(--track-heading);
   color:var(--text-inverse);background-color:transparent;border:0;padding:0 0 .1em;
   cursor:pointer;text-align:left;white-space:nowrap;
@@ -701,7 +704,7 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
 }
 .chead{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-5);}
 #contact-dialog h2{
-  font-family:var(--font-serif);font-weight:var(--weight-regular);font-size:var(--fs-26);
+  font-family:var(--font-title);font-weight:var(--weight-regular);font-size:var(--fs-26);
   letter-spacing:var(--track-heading);line-height:var(--lh-heading);
   color:var(--text-inverse);margin:0;
 }
@@ -763,7 +766,7 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
 
 /* errors are stated in words, in italic serif — never in red */
 .cerror{
-  margin:var(--space-4) 0 0;font-family:var(--font-serif);font-style:normal;
+  margin:var(--space-4) 0 0;font-family:var(--font-title);font-style:normal;
   font-size:var(--fs-16);color:var(--paper);max-width:none;
 }
 .cactions{margin-top:var(--space-6);}
@@ -771,7 +774,7 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
   display:inline;border:0;background:none;padding:0;cursor:pointer;
   font-family:var(--font-body);color:var(--paper);
 }
-.csend{font-family:var(--font-serif);font-size:var(--fs-21);}
+.csend{font-family:var(--font-title);font-size:var(--fs-21);}
 .cclose{font-size:var(--fs-13);color:var(--sage);}
 .cclose:hover{color:var(--paper);}
 .cdone p{margin:var(--space-3) 0 var(--space-6);color:var(--sage);font-size:var(--fs-16);}
@@ -788,7 +791,7 @@ body[data-todo="off"] .todo,body[data-todo="off"] .todo-row{display:none;}
 footer{margin-top:clamp(96px,15vh,170px);padding-block:0 var(--space-9);background:none;border:0;}
 .fgrid{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-7);flex-wrap:wrap;}
 @media(max-width:760px){.fgrid{flex-direction:column;align-items:flex-start;gap:var(--space-6);}}
-.fgrid h2{font-family:var(--font-serif);font-weight:var(--weight-regular);font-size:var(--fs-26);
+.fgrid h2{font-family:var(--font-title);font-weight:var(--weight-regular);font-size:var(--fs-26);
   letter-spacing:var(--track-heading);line-height:var(--lh-heading);max-width:24ch;
   margin:0;color:var(--text-secondary);}
 .fcol{display:flex;flex-direction:column;gap:5px;margin-left:auto;}
@@ -949,8 +952,8 @@ html.zoomed{scroll-snap-type:none;}
 .pp-credit{margin-top:var(--space-2);font-size:var(--fs-12);line-height:1.4;}
 .p2 .pc-b:empty{display:none;}
 .pp-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;}
-.pp-h1{margin:0;font-family:var(--font-serif);font-weight:var(--weight-regular);
-  font-size:clamp(28px,min(2.6vw,5.2vh),46px);line-height:1.25;max-width:14ch;}
+.pp-h1{margin:0;font-family:var(--font-title);font-weight:var(--weight-regular);
+  font-size:clamp(28px,min(2.6vw,5.2vh),46px);line-height:1.12;max-width:14ch;}
 .pp-about{margin:var(--space-6) 0 0;max-width:none;font-size:clamp(14px,min(1.45vw,2.4vh),19px);line-height:1.62;}
 .pp-sub{margin:var(--space-6) 0 var(--space-3);font-size:var(--fs-21);}
 .pp-list{list-style:none;margin:0;padding:0;max-width:none;font-size:clamp(13px,min(1.3vw,2vh),16px);line-height:1.57;}
@@ -1041,9 +1044,9 @@ html.zoomed{scroll-snap-type:none;}
 .cmine{margin-top:var(--space-6);}
 .cwith{margin-top:var(--space-7);}
 .cwith h3{margin:0 0 var(--space-3);font-family:var(--font-body);font-size:var(--fs-13);font-weight:var(--weight-regular);}
-.cbig{font-family:var(--font-serif);font-size:clamp(22px,min(2vw,3.6vh),32px);line-height:1.4;letter-spacing:var(--track-title);
+.cbig{font-family:var(--font-title);font-size:clamp(22px,min(2vw,3.6vh),32px);line-height:1.4;letter-spacing:var(--track-title);
   color:var(--text-primary);max-width:26ch;margin:0;}
-.cmid{font-family:var(--font-serif);font-size:clamp(19px,min(1.6vw,3vh),26px);line-height:1.45;letter-spacing:var(--track-title);
+.cmid{font-family:var(--font-title);font-size:clamp(19px,min(1.6vw,3vh),26px);line-height:1.45;letter-spacing:var(--track-title);
   color:var(--text-primary);max-width:40ch;margin:0;}
 /* the outcome: each result a short sentence, set a step under the figure */
 .slide .couts li{font-size:clamp(17px,min(1.35vw,2.6vh),21px);padding:var(--space-2) 0;max-width:44ch;}
@@ -1068,7 +1071,7 @@ html.zoomed{scroll-snap-type:none;}
 @media(max-width:480px){.radio-mini{font-size:var(--fs-13);}}
 @media(max-width:380px){.radio-mini{font-size:var(--fs-12);}}
 
-/* The hand is for headings and names only. Anything read as sentences, and
+/* Excon is for headings and names only. Anything read as sentences, and
    anything small, is set in the text face. */
 .premise,.serif-note,.cred,.couts li,.todo,.vorig,.cerror,.pp-about,.cbig,.cmid{font-family:var(--font-sans);}
 
@@ -1078,7 +1081,7 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
 /* A small laptop has the least room: there the lines close up a little, so
    every screen still holds what it was given. */
 @media(min-width:1001px) and (max-width:1199px){
-  :root{--lh-display:1.2; --lh-title:1.2; --lh-heading:1.25; --lh-body:1.62; --lh-dense:1.5;}
+  :root{--lh-display:1.14; --lh-title:1.18; --lh-heading:1.22; --lh-body:1.62; --lh-dense:1.5;}
   .ptl .org{line-height:1.2;}
   .ptl .rl{line-height:1.35;}
   .cfacts dd,.cby{line-height:1.5;}
@@ -1100,7 +1103,7 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
   .pp-list{line-height:1.45;font-size:13.5px;}
   .pp-h1{font-size:26px;}
   /* the bar above is taller on a phone; a short one takes it out of the margins */
-  :root{--sp-pad:20px; --lh-display:1.2; --lh-title:1.2; --lh-heading:1.25; --lh-body:1.62; --lh-dense:1.5;}
+  :root{--sp-pad:20px; --lh-display:1.14; --lh-title:1.18; --lh-heading:1.22; --lh-body:1.62; --lh-dense:1.5;}
   .sp-home .worklist .wentry{padding:var(--space-3) 0;}
   .sp-home .worklist .wt{font-size:var(--fs-18);}
   .tl.brief li{grid-template-columns:76px minmax(0,1fr);gap:var(--space-3);padding:var(--space-2) 0;}
@@ -1137,12 +1140,12 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
    menu, on a phone too */
 .nav.nav-bare{left:auto;}
 
-/* the greeting above the opening line, in the hand, in black. The two
+/* the greeting above the opening line, in black. The two
    trade sizes: the greeting takes the display size, the opening line under it
    the smaller one. */
 .hello{
   margin:0 0 var(--space-4);
-  font-family:var(--font-serif);font-weight:var(--weight-regular);
+  font-family:var(--font-title);font-weight:var(--weight-regular);
   font-size:clamp(30px,2.9vw,46px);line-height:var(--lh-display);letter-spacing:var(--track-display);
   color:var(--text-primary);
 }
@@ -1153,9 +1156,6 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
 /* on a wide window the greeting is there on every page, so the bar holds only
    the menu; on a phone it keeps the name, the way home */
 @media(min-width:1001px){.nav .id{display:none;}}
-/* the current page is set in the hand, whose letters stand taller than the
-   text face's; it is lowered a little so it sits level with the others */
-.nav a[aria-current]{position:relative;top:.25em;}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .nav{
     background:color-mix(in srgb, var(--paper-light) 58%, transparent);
@@ -1246,8 +1246,8 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
   .hwpair .plate img{width:100%;height:100%;object-fit:cover;}
 }
 
-/* a figure in the highlights, written by hand (words between slashes in data.js) */
-.pp-list .hand{font-family:var(--font-serif);font-weight:var(--weight-regular);font-size:1.2em;line-height:1;}
+/* a figure in the highlights, in the title face (words between slashes in data.js) */
+.pp-list .fig{font-family:var(--font-title);font-weight:var(--weight-regular);font-size:1.08em;line-height:1;}
 
 /* ---------- work: the title opens the first project's screen ---------- */
 .wfirst{
@@ -1262,29 +1262,3 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
 /* profile: the opening text keeps a reading width on a wide window rather than
    running to the edge of its half */
 .pcol.pc-about > *{max-width:36rem;}
-
-/* ---------- type trial: Excon and Ranade ----------
-   Not what visitors see. Adding ?type=excon to any address shows the site in
-   this pairing, in that tab only; ?type=excon-bold is the same in the weights
-   of the specimen; ?type=off goes back. The class is set by the script in each
-   page's head, and the fonts are fetched only when it is there. To drop the
-   trial, delete this block and the "type" lines in build.py. */
-@font-face{font-family:"Excon Thin";font-weight:100 900;font-display:swap;src:url("https://cdn.fontshare.com/wf/442SBKTBT4TQ2VOI6Q6AHNVIHH3MPQIH/4TW7E7SF4FG3UI4XA3QGYH2ESKPLBZP7/WVXGRJSIWZMMU3GMCECSMS25K4A7IYJ6.woff2") format("woff2");}
-@font-face{font-family:"Excon Bold";font-weight:100 900;font-display:swap;src:url("https://cdn.fontshare.com/wf/BIWQLIHJUNQAWJNLVN577F24MHF3MY3K/RDNOCBFZDTYBBOMUVZPUDO427QS3HVRB/X2THLDOFEBLY3EKHLTXTZUTM5NBVJJHA.woff2") format("woff2");}
-@font-face{font-family:"Ranade Thin";font-weight:100 900;font-display:swap;size-adjust:92%;src:url("https://cdn.fontshare.com/wf/TOJMQKO2ZZ7CXPKDWV5DBVNWKWG5V5NA/LPJG5EU63TWNXXRADQHIRQ2Y5ETOLGCU/4RNSW3A6MNUOPSHX3ZUDPSOVUBV2CNHJ.woff2") format("woff2");}
-@font-face{font-family:"Ranade Regular";font-weight:100 900;font-display:swap;size-adjust:89%;src:url("https://cdn.fontshare.com/wf/VTABUNXESC35DOCRFNLIWPSTHJEOCY4Q/GIHU5SZ7WYPXDURVYYYDCWYCQVT4M3H6/RXZ46KOEDGXL7HVIXMJIAZICDYUR5QZJ.woff2") format("woff2");}
-:root.type-excon,:root.type-excon-bold{
-  --font-serif:"Excon Thin","Helvetica Neue",Helvetica,sans-serif;
-  --font-sans:"Ranade Thin","Helvetica Neue",Helvetica,sans-serif;
-  --lh-display:1.14;--lh-title:1.18;--lh-heading:1.22;
-  --track-display:-.01em;--track-title:-.005em;--track-heading:-.005em;
-}
-:root.type-excon-bold{
-  --font-serif:"Excon Bold","Helvetica Neue",Helvetica,sans-serif;
-  --font-sans:"Ranade Regular","Helvetica Neue",Helvetica,sans-serif;
-}
-/* the hand stood taller than the text face and was lowered to suit; Excon sits level */
-:root[class*="type-excon"] .nav a[aria-current]{top:0;font-size:1.08em;}
-:root[class*="type-excon"] .pp-list .hand{font-size:1.08em;}
-:root[class*="type-excon"] .pp-h1{line-height:1.12;}
-:root.type-excon-bold{--lh-title:1.12;--lh-heading:1.15;}

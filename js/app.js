@@ -109,9 +109,9 @@
     if (m < p[1] || (m === p[1] && now.getDate() < p[2])) y--;
     return y;
   }
-  // "/Silver/ for Triglav": what sits between slashes is set in the handwriting font
+  // "/Silver/ for Triglav": what sits between slashes is set in the title face, Excon
   function handMarks(text) {
-    return esc(text).replace(/\/([^\/]+)\//g, '<span class="hand">$1</span>');
+    return esc(text).replace(/\/([^\/]+)\//g, '<span class="fig">$1</span>');
   }
   function achievement(t) {
     return typeof t === "string" ? t : String(t.text).replace("{years}", yearsSince(t.since));

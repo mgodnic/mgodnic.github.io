@@ -81,7 +81,7 @@ window.SITE = {
        line: the screen has to hold all of it. */
     field: "Brand systems, campaigns, live events and film",
     achievements: [
-      /* Words between slashes are set in the handwriting font. {years} counts
+      /* Words between slashes are set in the title face, Excon. {years} counts
          itself: full years since 16 Dec 2017, so it read 9 on 16 Dec 2026 and
          goes up by one on that date every year. */
       { text: "/{years}+/ years as co-founder, bringing together production, creative direction and leadership",
@@ -189,7 +189,7 @@ window.SITE = {
     /* What the home page shows above the work. Keep it short — this is the
        thirty-second version for someone deciding whether to keep reading. */
     home: {
-      /* set in the hand, above the opening line, in the first third of every page */
+      /* set above the opening line, in the first third of every page */
       greeting: "Hi, I’m Mitja.",
       statement: "I'm an art director and executive producer, eight years a partner at a design, communication and production studio, for ministries, national museums and companies across the region. Before that, a journalist, and four years inside European institutions.",
       capabilities: [

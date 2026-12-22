@@ -105,7 +105,7 @@ To make a new one, copy a block in `lenses:` and list the project ids you want, 
 
 ## Metadata, favicon and sharing
 
-The mark is an **M set in Shippori Mincho**, the site's own serif — a letterform, not a drawn logo, which is the only kind of mark the design system allows.
+The mark is an **M set in Excon**, the site's own title face: a letterform, not a drawn logo, which is the only kind of mark the design system allows.
 
 ```
 favicon.ico               16 / 32 / 48 / 64, for every browser and feed reader
@@ -121,7 +121,7 @@ site.webmanifest · robots.txt · sitemap.xml
 
 Every page carries a title, description, canonical link, Open Graph and Twitter
 card tags, a `theme-color`, and — on the home and profile pages — JSON-LD
-`Person` markup so search engines read the role, the languages and the city.
+`Person` markup so search engines read the role and the languages.
 
 **Before going live, set the domain.** Absolute URLs are unavoidable in Open
 Graph tags — a crawler will not resolve a relative one — so they are written
