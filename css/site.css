@@ -1262,3 +1262,29 @@ b,strong,th,dt,h1,h2,h3,h4,h5,h6,button,input,textarea,select,legend{font-weight
 /* profile: the opening text keeps a reading width on a wide window rather than
    running to the edge of its half */
 .pcol.pc-about > *{max-width:36rem;}
+
+/* ---------- type trial: Excon and Ranade ----------
+   Not what visitors see. Adding ?type=excon to any address shows the site in
+   this pairing, in that tab only; ?type=excon-bold is the same in the weights
+   of the specimen; ?type=off goes back. The class is set by the script in each
+   page's head, and the fonts are fetched only when it is there. To drop the
+   trial, delete this block and the "type" lines in build.py. */
+@font-face{font-family:"Excon Thin";font-weight:100 900;font-display:swap;src:url("https://cdn.fontshare.com/wf/442SBKTBT4TQ2VOI6Q6AHNVIHH3MPQIH/4TW7E7SF4FG3UI4XA3QGYH2ESKPLBZP7/WVXGRJSIWZMMU3GMCECSMS25K4A7IYJ6.woff2") format("woff2");}
+@font-face{font-family:"Excon Bold";font-weight:100 900;font-display:swap;src:url("https://cdn.fontshare.com/wf/BIWQLIHJUNQAWJNLVN577F24MHF3MY3K/RDNOCBFZDTYBBOMUVZPUDO427QS3HVRB/X2THLDOFEBLY3EKHLTXTZUTM5NBVJJHA.woff2") format("woff2");}
+@font-face{font-family:"Ranade Thin";font-weight:100 900;font-display:swap;size-adjust:92%;src:url("https://cdn.fontshare.com/wf/TOJMQKO2ZZ7CXPKDWV5DBVNWKWG5V5NA/LPJG5EU63TWNXXRADQHIRQ2Y5ETOLGCU/4RNSW3A6MNUOPSHX3ZUDPSOVUBV2CNHJ.woff2") format("woff2");}
+@font-face{font-family:"Ranade Regular";font-weight:100 900;font-display:swap;size-adjust:89%;src:url("https://cdn.fontshare.com/wf/VTABUNXESC35DOCRFNLIWPSTHJEOCY4Q/GIHU5SZ7WYPXDURVYYYDCWYCQVT4M3H6/RXZ46KOEDGXL7HVIXMJIAZICDYUR5QZJ.woff2") format("woff2");}
+:root.type-excon,:root.type-excon-bold{
+  --font-serif:"Excon Thin","Helvetica Neue",Helvetica,sans-serif;
+  --font-sans:"Ranade Thin","Helvetica Neue",Helvetica,sans-serif;
+  --lh-display:1.14;--lh-title:1.18;--lh-heading:1.22;
+  --track-display:-.01em;--track-title:-.005em;--track-heading:-.005em;
+}
+:root.type-excon-bold{
+  --font-serif:"Excon Bold","Helvetica Neue",Helvetica,sans-serif;
+  --font-sans:"Ranade Regular","Helvetica Neue",Helvetica,sans-serif;
+}
+/* the hand stood taller than the text face and was lowered to suit; Excon sits level */
+:root[class*="type-excon"] .nav a[aria-current]{top:0;font-size:1.08em;}
+:root[class*="type-excon"] .pp-list .hand{font-size:1.08em;}
+:root[class*="type-excon"] .pp-h1{line-height:1.12;}
+:root.type-excon-bold{--lh-title:1.12;--lh-heading:1.15;}
