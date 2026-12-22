@@ -723,7 +723,14 @@ window.SITE = {
       ],
       outcome: [],
       links: [["Website", "https://www.schwarzbartlkinderlab.com/en"]],
-      images: ["assets/schwarzbartl-key.png"], fit: "contain",
+      homeImage: "assets/schwarzbartl/tiles.jpg",
+      images: ["assets/schwarzbartl/tiles.jpg"],
+      gallery: [
+        { src: "assets/schwarzbartl/box.jpg", caption: "The TileTak set in its beech box with a sliding lid" },
+        { src: "assets/schwarzbartl/marks.png", caption: "One mark for three sub-brands, rotated for each" },
+        { src: "assets/schwarzbartl/hand.jpg", caption: "A single tile, engraved in untreated beech" },
+        { src: "assets/schwarzbartl/symbols.png", caption: "Twelve of the drawn symbols" }
+      ],
     },
 
     {

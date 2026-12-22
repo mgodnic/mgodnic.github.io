@@ -344,13 +344,49 @@ window.IMAGES = {
    1692
   ]
  },
- "assets/schwarzbartl-key.png": {
-  "r": 1.9977,
+ "assets/schwarzbartl/box.jpg": {
+  "r": 1.5004,
   "w": [
    640,
    1280,
    1920,
-   2560
+   2000
+  ]
+ },
+ "assets/schwarzbartl/hand.jpg": {
+  "r": 1.5004,
+  "w": [
+   640,
+   1280,
+   1920,
+   2000
+  ]
+ },
+ "assets/schwarzbartl/marks.png": {
+  "r": 1.5004,
+  "w": [
+   640,
+   1280,
+   1920,
+   2000
+  ]
+ },
+ "assets/schwarzbartl/symbols.png": {
+  "r": 1.5004,
+  "w": [
+   640,
+   1280,
+   1920,
+   2000
+  ]
+ },
+ "assets/schwarzbartl/tiles.jpg": {
+  "r": 1.5004,
+  "w": [
+   640,
+   1280,
+   1920,
+   2000
   ]
  },
  "assets/tonemo/01.jpg": {
