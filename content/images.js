@@ -8,6 +8,47 @@ window.IMAGES = {
    1080
   ]
  },
+ "assets/bienale/installation.jpg": {
+  "r": 1.5,
+  "w": [
+   640,
+   1200
+  ]
+ },
+ "assets/bienale/podcast-phone.jpg": {
+  "r": 1.5004,
+  "w": [
+   640,
+   1280,
+   1920,
+   2000
+  ]
+ },
+ "assets/bienale/podcast-recording.jpg": {
+  "r": 1.5004,
+  "w": [
+   640,
+   1280,
+   1920,
+   2000
+  ]
+ },
+ "assets/bienale/print-workshop.jpg": {
+  "r": 1.5,
+  "w": [
+   640,
+   1200
+  ]
+ },
+ "assets/bienale/tiktok.jpg": {
+  "r": 1.6872,
+  "w": [
+   640,
+   1280,
+   1920,
+   2001
+  ]
+ },
  "assets/ekultura/cloth.jpg": {
   "r": 1.5,
   "w": [
@@ -186,28 +227,6 @@ window.IMAGES = {
    1280,
    1920,
    2000
-  ]
- },
- "assets/key-images/mglc.jpg": {
-  "r": 1.6667,
-  "w": [
-   640,
-   1080
-  ]
- },
- "assets/mglc-podcast.png": {
-  "r": 0.8,
-  "w": [
-   640,
-   1080
-  ]
- },
- "assets/mglc.png": {
-  "r": 1.3333,
-  "w": [
-   640,
-   1280,
-   1600
   ]
  },
  "assets/nds/board.jpg": {

@@ -546,9 +546,9 @@ window.SITE = {
     {
       id: "graficni-bienale",
       pageTitle: "35th Biennial of Graphic Arts",
-      pageDescription: "A video podcast and daily TikTok films that made the 35th Biennial of Graphic Arts legible to people outside it. Executive Producer, 2023.",
+      pageDescription: "A video podcast and a TikTok channel that made the 35th Biennial of Graphic Arts legible to people outside it. Executive Producer, 2023.",
       title: "35th Biennial of Graphic Arts",
-      headline: "A video podcast and daily TikTok videos for a graphic arts biennial",
+      headline: "A video podcast and a TikTok channel for a graphic arts biennial",
       byline: "35th Biennial of Graphic Arts, founded 1955",
       titleOriginal: "35. graficni bienale Ljubljana",
       client: "International Centre of Graphic Arts",
@@ -570,18 +570,23 @@ window.SITE = {
       context: "The Biennial of Graphic Arts, founded in 1955, is one of the oldest international exhibitions of graphic art in the world. Specialist art writing is hermetic by default. The biennial needed to reach people who would enjoy it but would never get past the first paragraph.",
       approach: [
         "Produced a four-episode podcast, To ni nobena umetnost (That's Not Art At All), hosted by the centre's own director. Audio and video, transcripts and subtitles, titles, music, and cut-downs for every channel.",
-        "Built a TikTok channel from nothing on a single format: one artist, three questions, one video a day from mid-August through to the opening.",
+        "Built a TikTok channel from nothing. It put a visitor's questions to the artists, showed the biennial as an idea for a date, and toured its six venues.",
         "Ran a workshop with the team and named the audiences honestly: the cultural tourist, the cultural snob, the Instagram culture-follower, the scenester, the merely curious, the collector of experiences. Naming them accurately is what made the writing possible."
       ],
       outcome: [
-        "Four podcast episodes, published across podcast platforms, YouTube, social and the biennial's own site",
-        "A daily film from mid-August through to the opening",
+        "Four podcast episodes, made for podcast platforms, YouTube, social and the biennial's own site",
+        "Ten TikTok videos, from the idea and filming to the captions",
         "The channel took hold, and the centre now runs and makes content for it themselves"
       ],
       links: [["Case study (in Slovenian)", "https://dobrezgodbe.si/35-graficni-bienale-ljubljana-umetnost-pripovedovanja-zgodb-za-mglc/"]],
-      images: ["assets/key-images/mglc.jpg", "assets/mglc-podcast.png", "assets/mglc.png"],
-      fit: "contain", plateBg: "#e5c439",
-      homeImage: "assets/mglc.png",
+      homeImage: "assets/bienale/podcast-phone.jpg",
+      images: ["assets/bienale/podcast-recording.jpg"],
+      gallery: [
+        { src: "assets/bienale/podcast-phone.jpg", caption: "The podcast, That's Not Art At All" },
+        { src: "assets/bienale/tiktok.jpg", caption: "Stills from three of the TikTok videos" },
+        { src: "assets/bienale/print-workshop.jpg", caption: "A guided visit to the print workshop" },
+        { src: "assets/bienale/installation.jpg", caption: "An installation you could step into" }
+      ],
     },
 
     {
