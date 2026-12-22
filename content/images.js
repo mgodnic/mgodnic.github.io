@@ -296,20 +296,13 @@ window.IMAGES = {
    1170
   ]
  },
- "assets/sap/award-animation-2024.jpg": {
-  "r": 1.7778,
+ "assets/sap/event-app.jpg": {
+  "r": 1.5004,
   "w": [
    640,
    1280,
-   1920
-  ]
- },
- "assets/sap/eventee-app.jpg": {
-  "r": 1.7778,
-  "w": [
-   640,
-   1280,
-   1920
+   1920,
+   2000
   ]
  },
  "assets/sap/partner-kickoff-2023.jpg": {
@@ -320,7 +313,16 @@ window.IMAGES = {
    1920
   ]
  },
- "assets/sap/quality-awards-2021.jpg": {
+ "assets/sap/quality-awards-looks.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280,
+   1920,
+   2000
+  ]
+ },
+ "assets/sap/quality-awards-us-steel.jpg": {
   "r": 1.7778,
   "w": [
    640,
@@ -328,20 +330,13 @@ window.IMAGES = {
    1920
   ]
  },
- "assets/sap/quality-awards-2024.jpg": {
-  "r": 1.7778,
+ "assets/sap/spacetime-traveler.jpg": {
+  "r": 1.5004,
   "w": [
    640,
    1280,
-   1920
-  ]
- },
- "assets/sap_key.png": {
-  "r": 1.6719,
-  "w": [
-   640,
-   1280,
-   1692
+   1920,
+   2000
   ]
  },
  "assets/schwarzbartl/box.jpg": {

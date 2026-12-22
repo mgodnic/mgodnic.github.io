@@ -402,7 +402,7 @@ window.SITE = {
 
     {
       id: "sap",
-      homeImage: "assets/sap/partner-kickoff-2023.jpg",
+      homeImage: "assets/sap/spacetime-traveler.jpg",
       pageTitle: "SAP CEE annual events, film and art direction",
       pageDescription: "Three annual events for SAP Central and Eastern Europe, each built on one idea across film, stage, print and an app. Head of Production and Art Direction.",
       title: "SAP CEE",
@@ -440,14 +440,13 @@ window.SITE = {
         { provider: "youtube", id: "ccrP13En2GM", title: "Opening titles, Customer Success Kick-off 2024" },
         { provider: "youtube", id: "mAi2_clKbFs", title: "Reportage film, Partner Kick-off 2023, Bratislava" }
       ],
-      images: ["assets/sap_key.png"],
+      images: ["assets/sap/spacetime-traveler.jpg"],
       /* Pictures with a caption, shown under Material after the images. */
       gallery: [
+        { src: "assets/sap/event-app.jpg", caption: "Posts in the event app, before and during the kick-off" },
         { src: "assets/sap/partner-kickoff-2023.jpg", caption: "On stage at the Partner Kick-off, 2023" },
-        { src: "assets/sap/award-animation-2024.jpg", caption: "Award animation for the LED wall, Customer Success Kick-off 2024" },
-        { src: "assets/sap/eventee-app.jpg", caption: "Posts in the event app, before and during the kick-off" },
-        { src: "assets/sap/quality-awards-2021.jpg", caption: "Quality Awards on LinkedIn, the 2021 look" },
-        { src: "assets/sap/quality-awards-2024.jpg", caption: "Quality Awards, the 2024 look (a new one every year)" }
+        { src: "assets/sap/quality-awards-looks.jpg", caption: "Quality Awards films, with a new look every year" },
+        { src: "assets/sap/quality-awards-us-steel.jpg", caption: "Still from a winner's film for the Quality Awards, U. S. Steel Košice" }
       ],
     },
 
@@ -722,7 +721,7 @@ window.SITE = {
         "The tiles carry a drawn symbol set (figures, gestures, marks), so the method can be taught to a child before the child can read."
       ],
       outcome: [],
-      links: [["Website", "https://www.schwarzbartlkinderlab.com/en"]],
+      links: [],
       homeImage: "assets/schwarzbartl/tiles.jpg",
       images: ["assets/schwarzbartl/tiles.jpg"],
       gallery: [
