@@ -134,13 +134,58 @@ window.IMAGES = {
    2560
   ]
  },
- "assets/key-images/go2insure.png": {
-  "r": 1.7859,
+ "assets/go2insure/grid.jpg": {
+  "r": 1.7778,
   "w": [
    640,
    1280,
    1920,
-   2560
+   2000
+  ]
+ },
+ "assets/go2insure/hands.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280,
+   1920,
+   2000
+  ]
+ },
+ "assets/go2insure/head.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280,
+   1920,
+   2000
+  ]
+ },
+ "assets/go2insure/healthier.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280,
+   1920,
+   2000
+  ]
+ },
+ "assets/go2insure/stacks.jpg": {
+  "r": 1.7778,
+  "w": [
+   640,
+   1280,
+   1920,
+   2000
+  ]
+ },
+ "assets/go2insure/thumbnail.jpg": {
+  "r": 1.4993,
+  "w": [
+   640,
+   1280,
+   1920,
+   2000
   ]
  },
  "assets/key-images/mglc.jpg": {

@@ -587,9 +587,9 @@ window.SITE = {
     {
       id: "go2insure",
       pageTitle: "Go2insure, explaining dynamic pricing",
-      pageDescription: "A film explaining dynamic pricing in insurance without a single stock photograph of a happy family. Creative direction and production, 2023.",
+      pageDescription: "An animated film explaining dynamic pricing in insurance through shapes, patterns and moving type. Creative direction and production, 2023.",
       title: "Go2insure",
-      headline: "A 3D animated film explaining dynamic insurance pricing",
+      headline: "An animated film explaining dynamic insurance pricing",
       byline: "Go2insure, insurance",
       client: "Go2insure",
       clientNote: "Insurance",
@@ -598,17 +598,24 @@ window.SITE = {
       strand: "independent", evidence: "strong", visible: true, home: false,
       disciplines: ["art direction", "motion", "production"],
       sectors: ["insurance"],
-      premise: "Explaining dynamic pricing in insurance without a single stock photograph of a happy family.",
+      premise: "Explaining dynamic pricing in insurance through shapes, patterns and moving type.",
       role: "Creative direction, production",
       credits: [],
-      context: "Insurance sells an abstraction, and its advertising almost always reaches for people instead of the idea. Dynamic pricing is a mechanism, so the film shows the mechanism.",
+      context: "Insurance sells an abstraction that is hard to picture. Dynamic pricing is a mechanism, so the film shows the mechanism.",
       approach: [
-        "Built the whole thing from 3D objects, diagrammatic marks and kinetic type. No cast, no location.",
+        "Built the explanation from animated objects, diagrammatic marks and kinetic type. Short clips of everyday life run between the animated scenes.",
         "Type does the emotional work: LIVE HEALTHIER repeating across the frame until a heart lands inside it."
       ],
       outcome: [],
       video: "3h5o0qgANFQ",
-      images: ["assets/key-images/go2insure.png"],
+      homeImage: "assets/go2insure/thumbnail.jpg",
+      images: ["assets/go2insure/grid.jpg"],
+      gallery: [
+        { src: "assets/go2insure/head.jpg", caption: "A head in profile, facing a page of shapes" },
+        { src: "assets/go2insure/healthier.jpg", caption: "Live healthier, set as moving type" },
+        { src: "assets/go2insure/stacks.jpg", caption: "Stacks rising from long sheets of paper" },
+        { src: "assets/go2insure/hands.jpg", caption: "Raised hands, each holding a heart" }
+      ],
     },
 
     {
