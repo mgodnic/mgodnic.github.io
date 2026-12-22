@@ -662,7 +662,7 @@ window.SITE = {
       pageDescription: "Three years of formats that moved Triglav's strategy off paper and into how several thousand people behave. Executive Producer, 2022–2025.",
       tile: "#3d8574",
       title: "Triglav",
-      headline: "Three years of internal films and events for an insurance group",
+      headline: "Turning an insurance group's strategy into everyday behaviour",
       byline: "Triglav, leading insurance group in the Adriatic region",
       client: "Triglav Group",
       clientNote: "Leading insurance group in the Adriatic region",
