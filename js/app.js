@@ -977,7 +977,8 @@
 
     var right = card + secs.map(function (x, i) {
       return '<section id="' + x.id + '" class="csec">' + x.slides.map(function (h, j) {
-        return slide((i && !j ? "<h2>" + x.title + "</h2>" : "") + h);
+        // a case that opens with words instead of a picture keeps its title
+        return slide(((i || x.id !== "c-work") && !j ? "<h2>" + x.title + "</h2>" : "") + h);
       }).join("") + "</section>";
     }).join("");
 

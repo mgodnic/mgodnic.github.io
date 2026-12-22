@@ -657,7 +657,7 @@ window.SITE = {
 
     {
       id: "triglav",
-      homeImage: "assets/triglav/podcast.jpg",
+      homeImage: "assets/triglav/thumbnail.jpg", // Work list and share card only: the page itself has no pictures
       pageTitle: "Triglav culture programme",
       pageDescription: "Three years of formats that moved Triglav's strategy off paper and into how several thousand people behave. Executive Producer, 2022–2025.",
       tile: "#3d8574",
@@ -696,14 +696,6 @@ window.SITE = {
         "Finalist, Marketing Excellence"
       ],
       links: [["Case study", "https://capital-h.eu/triglav_case_study/Triglav%20Case%20Study.dc.html"]],
-      images: ["assets/key-images/triglav.jpg"], fit: "contain", plateBg: "#434a9a",
-      gallery: [
-        { src: "assets/triglav/festival-of-ideas-final.jpg", caption: "The Festival of Ideas final, at Triglav Lab" },
-        { src: "assets/triglav/festival-of-ideas-finalists.jpg", caption: "Festival of Ideas finalists" },
-        { src: "assets/triglav/triglav-express.jpg", caption: "Triglav Ekspres, the monthly internal video newsletter" },
-        { src: "assets/triglav/podcast.jpg", caption: "A podcast with employees" },
-        { src: "assets/triglav/recruitment-film.jpg", caption: "A recruitment film, shot from the employee's point of view" }
-      ],
     },
 
     {

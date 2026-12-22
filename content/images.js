@@ -150,13 +150,6 @@ window.IMAGES = {
    1080
   ]
  },
- "assets/key-images/triglav.jpg": {
-  "r": 0.8125,
-  "w": [
-   640,
-   650
-  ]
- },
  "assets/mglc-podcast.png": {
   "r": 0.8,
   "w": [
@@ -411,39 +404,13 @@ window.IMAGES = {
    2400
   ]
  },
- "assets/triglav/festival-of-ideas-final.jpg": {
-  "r": 1.7778,
+ "assets/triglav/thumbnail.jpg": {
+  "r": 1.5004,
   "w": [
    640,
-   1280
-  ]
- },
- "assets/triglav/festival-of-ideas-finalists.jpg": {
-  "r": 1.7778,
-  "w": [
-   640,
-   1280
-  ]
- },
- "assets/triglav/podcast.jpg": {
-  "r": 1.7778,
-  "w": [
-   640,
-   1280
-  ]
- },
- "assets/triglav/recruitment-film.jpg": {
-  "r": 1.7778,
-  "w": [
-   640,
-   1280
-  ]
- },
- "assets/triglav/triglav-express.jpg": {
-  "r": 1.7778,
-  "w": [
-   640,
-   1280
+   1280,
+   1920,
+   2000
   ]
  },
  "assets/zagovornik/disability.jpg": {
