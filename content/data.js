@@ -89,7 +89,7 @@ window.SITE = {
          itself, from partnerSince above. */
       "/{years}+/ years as co-founder, bringing together production, creative direction and leadership",
       "/Silver & Bronze/ for Triglav Insurance Group",
-      "/4+/ years running in producing SAP Central and Eastern Europe's annual events",
+      "/4+/ years running in creating and producing SAP Central and Eastern Europe's annual events",
       "/130+/ clients in my career, across the private and public sectors, from corporations to start-ups"
     ],
     skills: ["Concept and art direction", "Brand identity and naming",
@@ -210,8 +210,6 @@ window.SITE = {
           text: "Average viewership of Triglav's monthly internal films, against about 20% for standard internal communication." },
         { figure: "700+", project: "nacionalni-dan-stripa",
           text: "Attendees at Slovenia's first National Comics Day, with 60+ media placements." },
-        { figure: "450", project: "sap",
-          text: "People at SAP's Customer Success Kick-off in Zagreb, one of three events a year for SAP Central and Eastern Europe." },
         { figure: "130", project: null,
           text: "Client organisations in all, across culture, government, pharma, finance, retail and technology." }
       ],
@@ -420,50 +418,49 @@ window.SITE = {
     {
       id: "sap",
       homeImage: "assets/sap/spacetime-traveler.jpg",
-      pageTitle: "SAP CEE annual events, film and art direction",
-      pageDescription: "Three annual events for SAP Central and Eastern Europe, each built on one idea across film, stage, print and an app. Head of Production and Art Direction.",
+      pageTitle: "SAP CEE annual events, creative concept and production",
+      pageDescription: "Creative concepts and production for SAP Central and Eastern Europe's annual events: opening titles, award animations, films, sound effects and case studies.",
       title: "SAP CEE",
-      headline: "Concept, films and stage content for SAP's annual events",
+      headline: "Creative concepts, films and animation for SAP's annual events",
       byline: "SAP Central and Eastern Europe, global software company",
       client: "SAP Central and Eastern Europe",
       clientNote: "Regional unit of the global software company",
       year: "2024",
-      years: "2021–2024",
-      category: "Events, film, concept, copywriting",
+      years: "2021–now",
+      category: "Creative direction, film, animation",
       strand: "studio", evidence: "strong", visible: true, home: false,
       disciplines: ["production", "art direction", "film", "editorial"],
       sectors: ["technology"],
-      premise: "Three annual events for a market unit of one of the world's largest software companies, each year built on a single idea, then made to work across film, stage, print and an app in six hundred hands.",
-      role: "Head of Production & Art Direction",
-      roleDetail: "Led production and art direction across all three annual events, every year: concept development with the client, animated titles, awards films, event reportage, and the technical team on site.",
+      premise: "Every year, one creative idea for SAP's kick-offs in Central and Eastern Europe, and another for its customer awards. I shape the idea, direct it and run the production: films, animation and sound.",
+      role: "Creative Direction & Production",
+      roleDetail: "The creative concept and direction of every edition, and the production that carries it: opening titles, award animations, videos and sound effects for the hall, and case study films for the Quality Awards. The events were delivered by the Top Stories team.",
       credits: [
         ["Produced by", "Top Stories"]
       ],
-      context: "SAP is among the twenty-five most successful companies in the world by Forbes's count, and is large enough to be split into market units. SAP Central and Eastern Europe is one of them, run in part from Slovenia, and since a 2022 reorganisation it reaches into Western and Central Asia too. The relationship began small: when Top Stories could still count its staff on one hand, SAP asked whether the market unit's annual reports could stop being annual reports and become short films instead. It grew from there into three events a year.",
+      context: "SAP Central and Eastern Europe first asked Top Stories to turn annual reports into short films. It grew into three events a year: one kick-off for employees, one for partners, and the Quality Awards for customers.",
       approach: [
-        "Customer Success Kick-off: the internal one. Several days, held each year in a different Central or Eastern European capital, where the unit reports its results, awards its best people and sets out the strategy for the year ahead. We help build the governing concept. The most recent ran on Einstein's relativity: a month before, staff were invited on a three-day mission, expeditions to points in space and time to gather intelligence they would need for what was coming. The concept then had to hold across animated titles that opened each section, print, static graphics and the host's script.",
-        "A large part of the work every year is writing. The client runs the event through Eventee, an app that is the main channel to everyone in the room: push notifications for sessions, transport, meals and every change of plan. It runs both ways, so we write to draw people onto the social wall and keep quizzes running through the talks, with results appearing live on stage for the host to react to. We also write the host's linking script and every film script, including the nominee and winner announcements.",
-        "Partner Kick-off: the external one, a month or two later, for the partners who sell SAP software with their own tools built on top and account for a substantial share of its revenue. The content is close enough to the internal event that each year's concept can be worked again rather than started again. In Bratislava in 2023 we reworked the idea that had run internally on the unit's cultural range, which mattered that year: it made the newly joined Asian countries part of the room rather than guests in it. Alongside the titles, awards animations and app copy, we ran the technical team on site, and cut a reportage film afterwards that the client's team and the attendees posted to their own LinkedIn.",
-        "Quality Awards: the customer one, for the companies that implemented SAP fastest, most efficiently or most inventively. We first made it during Covid, when it could not be held. Rather than move it online as a virtual or hybrid event, we turned it into two series of films on LinkedIn: the first revealing the nominees in each category, the second telling the winning project in full. Client, partners and customers all shared them."
+        "Customer Success Kick-off, for employees. The 2024 edition was built on Einstein's relativity: a month before the event, people were invited on a three-day mission through space and time. The idea then ran through the opening titles, award animations, videos and sound effects in the hall.",
+        "Partner Kick-off, for business partners, a month or two later. The same concept is reworked for a new audience. In Bratislava in 2023 it was the cultural range of the region, so the countries of Asia that had just joined could see themselves in it.",
+        "Quality Awards, for customers. When Covid ruled out a live ceremony, they moved to LinkedIn as two series of films: one reveals the nominees, the other tells the winning projects as case studies. Every edition has a creative concept and a look of its own."
       ],
       outcome: [
-        "Four consecutive Customer Success Kick-offs",
-        "Events staged in five capitals: Vienna, Budapest, Bratislava, Zagreb and Belgrade",
-        "Around 450 people at the most recent, in Zagreb",
-        "The Quality Awards reached beyond the room for the first time, with client, partners and customers all posting the films",
-        "The client kept the LinkedIn format after the pandemic ended, and reuses the films for internal best practice and for selling"
+        "Four consecutive Customer Success Kick-offs, each on a new creative idea",
+        "Six editions of the Quality Awards, each with its own concept and look",
+        "SAP kept the film format after the pandemic, and uses the case studies to share best practice and to sell"
       ],
       videos: [
-        { provider: "youtube", id: "ccrP13En2GM", title: "Opening titles, Customer Success Kick-off 2024" },
-        { provider: "youtube", id: "mAi2_clKbFs", title: "Reportage film, Partner Kick-off 2023, Bratislava" }
+        { provider: "youtube", id: "ccrP13En2GM", title: "Opening titles, Customer Success Kick-off 2024",
+          poster: "assets/sap/opening-titles.jpg" },
+        { provider: "youtube", id: "-O5IIguc4tI", title: "Quality Awards 2021, nominees and a case study for Asahi",
+          poster: "assets/sap/quality-awards-2021.jpg" }
       ],
       images: ["assets/sap/spacetime-traveler.jpg"],
       /* Pictures with a caption, shown under Material after the images. */
       gallery: [
-        { src: "assets/sap/event-app.jpg", caption: "Posts in the event app, before and during the kick-off" },
-        { src: "assets/sap/partner-kickoff-2023.jpg", caption: "On stage at the Partner Kick-off, 2023" },
-        { src: "assets/sap/quality-awards-looks.jpg", caption: "Quality Awards films, with a new look every year" },
-        { src: "assets/sap/quality-awards-us-steel.jpg", caption: "Still from a winner's film for the Quality Awards, U. S. Steel Košice" }
+        { src: "assets/sap/titles-frames.jpg", caption: "Frames from the opening titles: Einstein's relativity as a three-day mission" },
+        { src: "assets/sap/quality-awards-2021.jpg", caption: "Opening animation, Quality Awards 2021" },
+        { src: "assets/sap/quality-awards-looks.jpg", caption: "Quality Awards, a new concept and look for every edition" },
+        { src: "assets/sap/quality-awards-us-steel.jpg", caption: "Still from the case study film about U. S. Steel Košice, Quality Awards 2025" }
       ],
     },
 

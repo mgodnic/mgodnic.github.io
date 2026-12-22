@@ -360,21 +360,20 @@ window.IMAGES = {
    1170
   ]
  },
- "assets/sap/event-app.jpg": {
-  "r": 1.5004,
+ "assets/sap/opening-titles.jpg": {
+  "r": 1.78,
   "w": [
    640,
    1280,
-   1920,
-   2000
+   1456
   ]
  },
- "assets/sap/partner-kickoff-2023.jpg": {
-  "r": 1.7778,
+ "assets/sap/quality-awards-2021.jpg": {
+  "r": 1.78,
   "w": [
    640,
    1280,
-   1920
+   1456
   ]
  },
  "assets/sap/quality-awards-looks.jpg": {
@@ -396,6 +395,15 @@ window.IMAGES = {
  },
  "assets/sap/spacetime-traveler.jpg": {
   "r": 1.5004,
+  "w": [
+   640,
+   1280,
+   1920,
+   2000
+  ]
+ },
+ "assets/sap/titles-frames.jpg": {
+  "r": 1.7513,
   "w": [
    640,
    1280,
