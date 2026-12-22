@@ -503,7 +503,7 @@ window.SITE = {
         { src: "assets/nds/totem.jpg", caption: "The totem for events, stacked from printed boxes" },
         { src: "assets/nds/newspaper.jpg", caption: "Newspaper advertisement: A comic is …, completed by the bubbles" },
         { src: "assets/nds/bookmarks.jpg", caption: "Bookmarks and stickers, one with an empty panel to fill in" },
-        { src: "assets/nds/identity-system.png", caption: "The identity system: mark, slogan, type and the comic-panel grid" },
+        { src: "assets/nds/identity-sheet.png", caption: "The identity system: mark, slogan, type and the comic-panel grid" },
         { src: "assets/nds/live-illustration.jpg", caption: "Live illustration in the brand launch film" }
       ],
     },

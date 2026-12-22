@@ -199,7 +199,7 @@ window.IMAGES = {
    2000
   ]
  },
- "assets/nds/identity-system.png": {
+ "assets/nds/identity-sheet.png": {
   "r": 1.415,
   "w": [
    640,
