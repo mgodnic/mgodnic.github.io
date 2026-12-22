@@ -102,7 +102,7 @@
   }
 
   /* Full years from a date (YYYY-MM-DD) to today: a figure that keeps itself
-     up to date, as in "More than {years} years". */
+     up to date, as in "{years}+ years as co-founder". */
   function yearsSince(iso) {
     var p = String(iso).split("-").map(Number), now = new Date();
     var y = now.getFullYear() - p[0], m = now.getMonth() + 1;
@@ -113,8 +113,17 @@
   function handMarks(text) {
     return esc(text).replace(/\/([^\/]+)\//g, '<span class="fig">$1</span>');
   }
-  function achievement(t) {
-    return typeof t === "string" ? t : String(t.text).replace("{years}", yearsSince(t.since));
+  // {years}, {yearsWord}, {YearsWord}: the years of the partnership, counted today
+  var WORDS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen " +
+    "fourteen fifteen sixteen seventeen eighteen nineteen twenty").split(" ");
+  function counted(text) {
+    var n = yearsSince(S.profile.partnerSince), w = WORDS[n] || String(n);
+    return String(text || "").replace(/\{years\}/g, n).replace(/\{yearsWord\}/g, w)
+      .replace(/\{YearsWord\}/g, w.charAt(0).toUpperCase() + w.slice(1));
+  }
+  // the last year of a career entry; "now" is still running, so it comes first
+  function endOf(x) {
+    return x.to === "now" ? 9999 : parseInt(x.to, 10) || parseInt(x.from, 10) || 0;
   }
 
   /* ---------- contact dialog ---------- */
@@ -660,12 +669,11 @@
     var hello = H.greeting ? (isHome ? esc(H.greeting) : '<a href="index.html">' + esc(H.greeting) + "</a>") : "";
     return '<header class="hero">' + (hello ? '<p class="hello">' + hello + "</p>" : "") +
       thesisHTML(pr, isHome ? "h1" : "div") +
-      '<p class="sp-statement">' + esc(H.statement || "") + "</p>" + radioLine(pr) + "</header>";
+      '<p class="sp-statement">' + esc(counted(H.statement)) + "</p>" + radioLine(pr) + "</header>";
   }
 
   /* ---------- home ---------- */
   function careerBrief(n) {
-    var endOf = function (c) { return parseInt(c.to, 10) || parseInt(c.from, 10) || 0; };
     return S.career.slice().sort(function (a, b) {
       return endOf(b) - endOf(a) || (parseInt(b.from, 10) || 0) - (parseInt(a.from, 10) || 0);
     }).slice(0, n).map(function (c) {
@@ -1110,7 +1118,6 @@
      and education; how I work and background; the photographs. */
   function profile() {
     var pr = S.profile, c = pr.contact || {};
-    var endOf = function (x) { return parseInt(x.to, 10) || parseInt(x.from, 10) || 0; };
     var row = function (yr, head, sub) {
       return '<li><span class="yr">' + esc(yr || "") + "</span><div>" +
         '<div class="org">' + esc(head) + "</div>" +
@@ -1130,9 +1137,9 @@
         (pr.portraitCredit ? '<figcaption class="pp-credit">' + esc(pr.portraitCredit) + "</figcaption>" : "") + "</figure>" : "") +
       col("pc-about",
         '<h1 class="pp-h1"><span class="pp-name">' + esc(pr.name) + ", </span>" + esc(pr.role) + "</h1>" +
-        (pr.positioning ? '<p class="pp-about">' + esc(pr.positioning) + "</p>" : "") +
+        (pr.positioning ? '<p class="pp-about">' + esc(counted(pr.positioning)) + "</p>" : "") +
         ((pr.achievements || []).length ? '<h2 class="pp-sub">Highlights</h2><ul class="pp-list">' +
-          pr.achievements.map(function (t) { return "<li>" + handMarks(achievement(t)) + "</li>"; }).join("") + "</ul>" : "") +
+          pr.achievements.map(function (t) { return "<li>" + handMarks(counted(t)) + "</li>"; }).join("") + "</ul>" : "") +
         '<p class="plinks">' +
         (pr.cv ? '<a class="go" href="' + esc(pr.cv) + '" download>Download CV (PDF)</a>' : "") + "</p>"));
 

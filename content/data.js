@@ -72,9 +72,13 @@ window.SITE = {
       apiUrl: "https://www.nts.live/api/v2/live",
       channel: "1"
     },
-    now: "Closing eight years as partner at Top Stories. Looking for the next thing, in design, art, architecture and fashion.",
+    now: "Partner at Top Stories since 2018. Looking for the next thing, in design, art, architecture and fashion.",
     /* The first lines of the profile page: what I do, for whom, and how. */
-    positioning: "I take an idea from concept to the finished thing and run the production that gets it made. Eight years as partner of a studio, for SAP, Novartis, Triglav, ministries and national cultural institutions.",
+    /* The start of the partnership. In the texts below, {years} is the number
+       of full years since this day as a figure, {yearsWord} as a word and
+       {YearsWord} as a word with a capital. All of them go up by themselves. */
+    partnerSince: "2018-02-20",
+    positioning: "I take an idea from concept to the finished thing and run the production that gets it made. {YearsWord} years as partner of a studio, for SAP, Novartis, Triglav, ministries and national cultural institutions.",
     /* The first screen of the profile: the portrait on the left; on the right
        the positioning above, the title and field of work in the middle, and
        the main achievements and skills below. Keep each achievement to one
@@ -82,10 +86,8 @@ window.SITE = {
     field: "Brand systems, campaigns, live events and film",
     achievements: [
       /* Words between slashes are set in the title face, Excon. {years} counts
-         itself: full years since 20 Feb 2018, the day the company was
-         registered, so it goes up by one on that date every year. */
-      { text: "/{years}+/ years as co-founder, bringing together production, creative direction and leadership",
-        since: "2018-02-20" },
+         itself, from partnerSince above. */
+      "/{years}+/ years as co-founder, bringing together production, creative direction and leadership",
       "/Silver & Bronze/ for Triglav Insurance Group",
       "/4+/ years running in producing SAP Central and Eastern Europe's annual events",
       "/130+/ clients in my career, across the private and public sectors, from corporations to start-ups"
@@ -191,7 +193,7 @@ window.SITE = {
     home: {
       /* set above the opening line, in the first third of every page */
       greeting: "Hi, I’m Mitja.",
-      statement: "I'm an art director and executive producer, eight years a partner at a design, communication and production studio, for ministries, national museums and companies across the region. Before that, a journalist, and four years inside European institutions.",
+      statement: "I'm an art director and executive producer, {yearsWord} years a partner at a design, communication and production studio, for ministries, national museums and companies across the region. Before that, a journalist, and four years inside European institutions.",
       capabilities: [
         { title: "Direction", text: "Concept, art direction and brand architecture: naming, identity systems, campaign ideas that hold across print, screen, film and space." },
         { title: "Production", text: "The whole chain: script, storyboard, shoot, post, rollout. Crews, budgets and schedules on simultaneous projects, delivered on fixed public-sector budgets." },
@@ -301,7 +303,7 @@ window.SITE = {
   },
 
   career: [
-    { from: "2018", to: "2026", org: "Top Stories",
+    { from: "2018", to: "now", org: "Top Stories",
       role: "Co-founder and Partner, Executive Producer & Creative Direction", strand: "studio",
       note: "Founded with two colleagues from journalism, out of a demand nobody was serving: video made with a reporter's method rather than an advertiser's. Grew from production into an editorial desk for business content, relationships and process. Clients across culture, government, pharma, finance, retail, energy and EU institutions." },
     { from: "2021", to: "2022", org: "Zemanta (Outbrain)", place: "Remote",
@@ -836,7 +838,7 @@ window.SITE = {
      ------------------------------------------------------------------ */
 
   archive: {
-    note: "Selected clients through Top Stories, 2018–2026, and earlier roles. Around 130 organisations in total.",
+    note: "Selected clients through Top Stories since 2018, and earlier roles. Around 130 organisations in total.",
     groups: [
       { name: "Culture, museums, architecture", items: ["Museum of Architecture and Design", "Centre for Creativity (national platform for the creative sector)", "International Centre of Graphic Arts", "Ministry of Culture", "Slovenian Philharmonic", "Chamber of Architecture and Spatial Planning", "Creative Europe Desk Slovenia", "Association of Arts and Culture NGOs", "Ljubljana Exhibition and Convention Centre", "Expo 2025", "Slovenian Olympic Committee", "Kamnik Music School", "Gigodesign (brand design agency)"] },
       { name: "European & international", items: ["European Parliament", "Renew Europe", "DW Akademie", "Thomson Foundation", "Internews", "Transparency International", "Ostro (investigative journalism centre)", "Fortenova (food and retail group, Croatia)", "Fraport (airport operator)", "IBM", "SAP", "Wusthof", "Seascape Beneteau", "Advantage Austria", "GIZ", "AmCham"] },
